@@ -102,3 +102,39 @@ html.adaptive-v4-live #coursesTrack .cx-toolbar{
 }
 
 .av4-side{display:flex;flex-direction:column}.av4-side-foot{margin-top:auto;padding-top:18px}.av4-side-card{padding:14px;border:1px solid var(--av4-line);border-radius:14px;background:rgba(127,127,127,.06)}.av4-side-label{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--av4-sub)}.av4-side-num{display:flex;align-items:baseline;gap:7px;margin:8px 0 10px;color:var(--av4-ink)}.av4-side-num strong{font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}.av4-side-num span{font-size:.78rem;color:var(--av4-sub)}.av4-side-bar{height:7px;border-radius:99px;background:rgba(127,127,127,.2);overflow:hidden}.av4-side-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--av4-purple),var(--av4-teal,#55ded1))}.av4-side-meta{margin:8px 0 12px;font-size:.76rem;color:var(--av4-sub)}.av4-side-card .av4-btn{width:100%;justify-content:center}
+
+/* Keep the primary routes within reach when the desktop sidebar is hidden. */
+.av4-mobile-nav{display:none}
+@media(max-width:880px){
+  html.adaptive-v4-live body.av4-shell .av4-mobile-nav{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+    position:fixed;inset:0 0 auto;z-index:2147483001;padding:8px 12px;
+    color:var(--av4-ink);background:var(--av4-panel);border-bottom:1px solid var(--av4-line);
+  }
+  /* The fixed catalog has its own scroll container; reserve room for the same nav. */
+  html.adaptive-v4-live:has(body.av4-shell){scroll-padding-top:61px}
+  html.adaptive-v4-live body.av4-shell{--av4-mobile-nav-height:61px;padding-top:var(--av4-mobile-nav-height)!important;overflow-anchor:none}
+  html.adaptive-v4-live body.av4-shell .av4-mobile-nav{height:var(--av4-mobile-nav-height);box-sizing:border-box}
+  html.adaptive-v4-live body.av4-shell #csai-catalog-recovery{top:var(--av4-mobile-nav-height)!important}
+  .av4-mobile-nav button,.av4-mobile-nav summary{
+    width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;
+    padding:6px;box-sizing:border-box;border:1px solid transparent;border-radius:10px;
+    background:transparent;color:inherit;font:inherit;font-size:.88rem;font-weight:700;
+    cursor:pointer;text-align:center;
+  }
+  .av4-mobile-nav summary{list-style:none;gap:6px}
+  .av4-mobile-nav summary::-webkit-details-marker{display:none}
+  .av4-mobile-nav button:hover,.av4-mobile-nav summary:hover,
+  .av4-mobile-nav [aria-current="page"],.av4-mobile-nav summary.on{
+    background:var(--st-accent-soft,var(--av4-bg2));color:var(--st-accent-text,var(--av4-ink));
+  }
+  .av4-mobile-nav button:focus-visible,.av4-mobile-nav summary:focus-visible{
+    outline:2px solid var(--st-accent,var(--av4-blue));outline-offset:-2px;
+  }
+  .av4-mobile-paths{position:absolute;right:12px;top:calc(100% - 4px);
+    width:min(255px,calc(100% - 24px));padding:6px;box-sizing:border-box;
+    background:var(--av4-panel);border:1px solid var(--av4-line);border-radius:12px;
+    box-shadow:var(--av4-shadow-soft);
+  }
+  .av4-mobile-paths button{justify-content:flex-start;text-align:left;padding-inline:10px}
+}

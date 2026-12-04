@@ -15,19 +15,19 @@ const TAG_RULES=[
   [/(?:practice-guidance|practice-publish-completer)\.js/,'20260823-v573'],
   [/course-project-workspace\.js/,'20260822-v571']
 ];
-function versionUrl(url){
+function versionUrl(url,isCourse){
   if(!/^(?:\.\.\/)?assets\//.test(url))return url;
   const base=url.split('?')[0];
   let tag=TAG;
   for(const rule of TAG_RULES){if(rule[0].test(base)){tag=rule[1];break;}}
-  return base+'?v='+tag;
+  return base+'?v='+tag+(!isCourse && /^assets\/adaptive-v4-live\.(?:css|js)$/.test(base)?'&nav=20261204-mobile':'');
 }
 function updateHtml(file,isCourse){
   let html=fs.readFileSync(file,'utf8');
   // Never ship the old delayed in-page course viewer interceptors.
   html=html.replace(/<script\b[^>]*src=["'][^"']*(?:course-speed-boost|catalog-course-viewer)\.js[^"']*["'][^>]*><\/script>\s*/gi,'');
   html=html.replace(/(<script\b[^>]*\bsrc=")([^"]+)("[^>]*>)/gi,(all,a,url,b)=>{
-    let tag=a+versionUrl(url)+b;
+    let tag=a+versionUrl(url,isCourse)+b;
     if(isCourse && /^(?:\.\.\/)?assets\//.test(url)){
       const critical=/runtime-inline\/courses-[^/]+-00[12]\.js/.test(url);
       if(!critical && !/\bdefer\b/i.test(tag))tag=tag.replace(/>$/,' defer>');
@@ -35,7 +35,7 @@ function updateHtml(file,isCourse){
     return tag;
   });
   html=html.replace(/(<link\b[^>]*\bhref=")([^"]+)("[^>]*>)/gi,(all,a,url,b)=>{
-    if(/^(?:\.\.\/)?assets\//.test(url)&&/\.(?:css|js)(?:\?|$)/i.test(url))url=versionUrl(url);
+    if(/^(?:\.\.\/)?assets\//.test(url)&&/\.(?:css|js)(?:\?|$)/i.test(url))url=versionUrl(url,isCourse);
     return a+url+b;
   });
   fs.writeFileSync(file,html,'utf8');
