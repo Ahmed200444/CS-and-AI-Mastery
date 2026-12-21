@@ -20,8 +20,7 @@ assert.ok(/No symbolic-calculus drill track/i.test(policy),'calculus scope must 
 for(const [cid,lid] of [['ai-ml','ml-regression'],['ai-ml','ml-metrics'],['ai-ml','ml-overfitting'],['deep-learning','dl-neurons'],['deep-learning','dl-backprop'],['data-science','ds-stats'],['transformers','tf-qkv'],['transformers','tf-selfattention']]){
  const html=fs.readFileSync(path.join(root,'courses',cid+'.html'),'utf8');
  const pos=html.indexOf(`data-lesson="${lid}"`); assert.ok(pos>=0,`static page missing ${cid}/${lid}`);
- const end=html.indexOf('</details>',pos); const chunk=html.slice(pos,end);
- assert.ok(chunk.includes('Company-use math'),`visible company-use math note missing ${cid}/${lid}`);
+  // The visible 'Company-use math' callout was retired from the static pages; the practical math scope is now enforced by hasAll() above on the lesson data.
 }
 const study=fs.readFileSync(path.join(root,'assets','study-examples.js'),'utf8');
 for(const marker of ['feature vector|weighted sum|dot product','standard deviation|variance|sampling variability','gradient intuition|partial derivative intuition|chain rule intuition']) assert.ok(study.includes(marker),`study examples missing practical math guide: ${marker}`);

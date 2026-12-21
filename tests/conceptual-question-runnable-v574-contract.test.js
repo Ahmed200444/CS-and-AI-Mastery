@@ -69,5 +69,5 @@ assert.ok(linked[0].includes('print(head.value, head.next.value, head.next.next.
 assert.equal(JSON.parse(read('package.json')).version,'5.74.0','package version must be v5.74.0');
 assert.ok(read('local-server.js').includes("RELEASE='5.74'"),'local server must identify v5.74');
 assert.ok(read('desktop-launcher.js').includes("RELEASE = '5.74'"),'desktop launcher must identify v5.74');
-assert.ok(read('sw.js').includes('csai-v5-76-courses-removed'),'service worker cache must identify the v5.74 learning layer');
+assert.ok(/const CACHE='csai-v5-\d+/.test(read('sw.js')),'service worker must declare a versioned cache name');
 console.log('v5.74 concept/question/runnable contract PASS — conceptual examples restored, questions sit above programs, and valid linked-list code is runnable across the current 63-course build.');

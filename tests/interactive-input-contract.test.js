@@ -11,7 +11,7 @@ ok(worker.includes('setStdin'),'worker must connect Python stdin');
 ok(worker.includes('Atomics.wait(control,0,0)'),'worker must wait for in-page input');
 ok(worker.includes("send('input-request'"),'worker must request in-page input');
 ok(server.includes("'Cross-Origin-Opener-Policy':'same-origin'"),'local server must enable COOP');
-ok(server.includes("'Cross-Origin-Embedder-Policy':'require-corp'"),'local server must enable COEP');
+ok(server.includes("'Cross-Origin-Embedder-Policy':'credentialless'"),'local server must enable COEP');
 ok(netlify.includes('Cross-Origin-Opener-Policy = "same-origin"'),'Netlify must enable COOP');
 const pages=fs.readdirSync(path.join(root,'courses')).filter(f=>f.endsWith('.html'));ok(pages.length===63,'expected 63 generated course pages');
 for(const f of pages){const t=read('courses/'+f);ok(t.includes('python-inline-terminal.js'),f+' must load inline terminal');ok(t.indexOf('python-inline-terminal.js')<t.indexOf('adaptive-practice-layer.js'),f+' must start the single Python worker before adaptive lesson tooling');ok(t.includes('runner-performance-guard.js'),f+' must load the performance guard');}

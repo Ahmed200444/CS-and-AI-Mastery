@@ -2,6 +2,8 @@
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto'),{exec}=require('child_process');
 const localGitHub=require('./local-github-backend'),runtimeCache=require('./runtime-cache');
 const ROOT=path.resolve(__dirname),PORT=5711,RELEASE='5.74';
+const BIND_HOST=process.env.HOST||'127.0.0.1';
+const ALLOWED_HOSTS=new Set(['127.0.0.1:'+PORT,'localhost:'+PORT].concat(String(process.env.CSAI_ALLOWED_HOSTS||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean)));
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.cjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.ico':'image/x-icon','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8','.md':'text/markdown; charset=utf-8','.woff':'font/woff','.woff2':'font/woff2'};
 const MEM=new Map();
 function norm(p){return p.split(path.sep).join('/').replace(/^\/+/, '');}
@@ -13,13 +15,21 @@ const BUILD_ID=buildHash.digest('hex').slice(0,12);
 let cachePurgeSent=false;
 function pathnameFor(url){try{return decodeURIComponent(new URL(url,'http://localhost').pathname)}catch{return null}}
 function keyFor(url){let pn=pathnameFor(url);if(!pn)return null;if(pn==='/')pn='/index.html';if(pn.includes('..'))return null;if(MEM.has(pn))return pn;if(pn.endsWith('/')&&MEM.has(pn+'index.html'))return pn+'index.html';return pn}
-function baseHeaders(key,entry){const ext=path.extname(key).toLowerCase(),html=ext==='.html';return{'Content-Type':MIME[ext]||'application/octet-stream','Cache-Control':html?'no-cache, max-age=0, must-revalidate':'public, max-age=31536000, immutable','ETag':entry.etag,'Connection':'keep-alive','X-Content-Type-Options':'nosniff','Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Embedder-Policy':'require-corp','X-CSAI-Build':BUILD_ID};}
+function baseHeaders(key,entry){const ext=path.extname(key).toLowerCase(),html=ext==='.html';return{'Content-Type':MIME[ext]||'application/octet-stream','Cache-Control':html?'no-cache, max-age=0, must-revalidate':'public, max-age=31536000, immutable','ETag':entry.etag,'Connection':'keep-alive','X-Content-Type-Options':'nosniff','Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Embedder-Policy':'credentialless','X-CSAI-Build':BUILD_ID};}
 async function serve(req,res){
   const pn=pathnameFor(req.url||'/')||'';
+  /* DNS-rebinding / wrong-Host guard: only answer for the exact local origins. */
+  if(!ALLOWED_HOSTS.has(String(req.headers.host||'').toLowerCase())){
+    res.writeHead(421,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'});return res.end('Misdirected request');}
   if(pn==='/__health'){
     const body=Buffer.from(JSON.stringify({ok:true,release:RELEASE,build:BUILD_ID,files:MEM.size,localGitHub:true}));
     res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Content-Length':String(body.length)});
     return res.end(body);
+  }
+  /* Browsers ask for /favicon.ico on pages that declare no icon (course pages, github-setup.html): answer with icon.svg. */
+  if(pn==='/favicon.ico'&&(req.method==='GET'||req.method==='HEAD')){
+    const icon=MEM.get('/icon.svg');
+    if(icon){const h=baseHeaders('/icon.svg',icon);h['Content-Type']='image/svg+xml';h['Content-Length']=String(icon.data.length);res.writeHead(200,h);return res.end(req.method==='HEAD'?undefined:icon.data);}
   }
   if(await localGitHub.route(req,res,pn,ROOT))return;
   if(await runtimeCache.route(req,res,pn))return;
@@ -38,7 +48,7 @@ async function serve(req,res){
 const s=http.createServer((req,res)=>{serve(req,res).catch(error=>{console.error(error);if(!res.headersSent){const body=Buffer.from(JSON.stringify({error:error.message||'Local server error'}));res.writeHead(500,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Content-Length':String(body.length)});res.end(body);}else res.end();});});
 s.keepAliveTimeout=65000;s.headersTimeout=66000;
 s.on('error',e=>{if(e.code==='EADDRINUSE'){console.error('\nAnother CS & AI Mastery study server is already using port '+PORT+'.');console.error('Close the OLD black START_SITE window first, then double-click START_SITE.bat again.');console.error('This prevents your browser from accidentally opening an older ZIP.\n');process.exit(2)}console.error(e);process.exit(1)});
-s.listen(PORT, process.env.HOST || '0.0.0.0', () => {
+s.listen(PORT, BIND_HOST, () => {
   const url=`http://127.0.0.1:${PORT}/index.html?build=${BUILD_ID}`;
   const ghInstalled=localGitHub.commandExists('gh'),ghConnected=!!localGitHub.getToken(),runtimeStats=runtimeCache.stats();
   console.log('\nCS & AI Mastery - instant local study server');

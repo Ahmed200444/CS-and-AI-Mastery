@@ -242,8 +242,13 @@
     var mode = modeEl ? modeEl.value : 'merge';
     var importPrefs = document.getElementById('mlImportPrefs');
     var doPrefs = importPrefs ? importPrefs.checked : false;
-    window.cxApplyImport(_pendingImport, mode, doPrefs);
+    var applied = window.cxApplyImport(_pendingImport, mode, doPrefs);
     var el = document.getElementById('mlImportPreview');
+    if(applied === false){
+      // The automatic "Undo restore" safety backup could not be saved (browser storage full), so nothing was changed.
+      if(el) el.innerHTML = '<p class="ml-empty" style="color:#ff9d9d">Import cancelled: your browser has no room left to save the automatic undo backup, so nothing was changed. Free some space (for example export your progress, then clear old site data) and try again.</p>';
+      return;
+    }
     if(el) el.innerHTML = '<p class="ml-empty" style="color:#7ee0a0">Import applied. Reloading to refresh every panel with the new state&hellip;</p>';
     setTimeout(function(){ location.reload(); }, 900);
   };

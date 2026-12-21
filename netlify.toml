@@ -4,6 +4,12 @@
   functions = "netlify/functions"
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF . ':(exclude)student-code/**'"
 
+# Course pages and github-setup.html declare no icon link; browsers then request /favicon.ico.
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/icon.svg"
+  status = 200
+
 [[redirects]]
   from = "/api/github/authorize"
   to = "/.netlify/functions/github-authorize"
@@ -36,7 +42,7 @@
 #
 # These are PROXY redirects (status = 200), not 301/302: the browser keeps the
 # same-origin /runtime/... URL while Netlify fetches the pinned upstream. That also
-# keeps them compatible with the Cross-Origin-Embedder-Policy: require-corp header
+# keeps them compatible with the Cross-Origin-Embedder-Policy: credentialless header
 # declared in [[headers]] below, which would otherwise block cross-origin fetches.
 #
 # Versions are pinned exactly. `force` is deliberately NOT set: if a real runtime/
@@ -65,4 +71,8 @@
   for = "/*"
   [headers.values]
     Cross-Origin-Opener-Policy = "same-origin"
-    Cross-Origin-Embedder-Policy = "require-corp"
+    Cross-Origin-Embedder-Policy = "credentialless"
+    Content-Security-Policy = "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -114,8 +114,27 @@ async function gh(apiPath, token, options = {}) {
 
 function originAllowed(req) {
   const origin = String(req.headers.origin || '');
-  if (!origin) return true;
+  if (!origin) return false;            // state-changing requests must carry an Origin (browsers always send it on POST)
   return /^http:\/\/(127\.0\.0\.1|localhost):5711$/i.test(origin);
+}
+
+// Reads (GET /status) never carry Origin in same-origin browsers, so use Sec-Fetch-Site there.
+function sameOriginRead(req) {
+  const site = String(req.headers['sec-fetch-site'] || '');
+  if (site) return site === 'same-origin';
+  return originAllowed(req);
+}
+
+// Top-level navigation guard for GET /api/github/authorize: same-origin (the app's own "Connect GitHub" link),
+// or a user-initiated navigation (typed URL, bookmark, launcher: Sec-Fetch-Site "none"). Cross-site / same-site
+// requests are refused so another web page can never flip sessionEnabled or start the GitHub login.
+function sameOriginNavigation(req) {
+  const site = String(req.headers['sec-fetch-site'] || '');
+  if (site) return site === 'same-origin' || site === 'none';
+  if (req.headers.origin) return originAllowed(req);
+  const referer = String(req.headers.referer || '');
+  if (referer) return /^http:\/\/(127\.0\.0\.1|localhost):5711(\/|\?|#|$)/i.test(referer);
+  return true;   // no provenance headers at all: not a browser-initiated cross-site request
 }
 
 function csrfOk(req) {
@@ -220,11 +239,17 @@ function authPage({ launched, ghInstalled }) {
 }
 
 async function handleStatus(req, res) {
-  try { json(res, 200, await localStatus()); }
+  try {
+    const status = await localStatus();
+    json(res, 200, sameOriginRead(req) ? status : { ...status, csrf: null });   // never hand the token to a non-same-origin caller
+  }
   catch (error) { json(res, error.status || 500, { connected: false, local: true, error: error.message }); }
 }
 
 async function handleAuthorize(req, res, rootDir) {
+  if (!sameOriginNavigation(req)) {
+    return html(res, 403, '<!doctype html><meta charset="utf-8"><title>Blocked</title><p>This GitHub connection request did not come from this app. Open <a href="/github-setup.html">the GitHub page</a> and press Connect GitHub.</p>');
+  }
   sessionEnabled = true;
   try {
     const token = getToken();
@@ -369,6 +394,8 @@ async function route(req, res, pathname, rootDir) {
   if (pathname === '/api/github/sync') { await handleSync(req, res); return true; }
   if (pathname === '/api/github/disconnect') {
     if (req.method !== 'POST') { json(res, 405, { error: 'Method not allowed.' }); return true; }
+    // With no live session there is nothing to protect; with one, require the CSRF token + a real Origin.
+    if (sessionEnabled && getToken() && !csrfOk(req)) { json(res, 403, { error: 'Invalid or expired local request. Refresh the page and try again.' }); return true; }
     sessionEnabled = false;
     json(res, 200, { ok: true, local: true });
     return true;

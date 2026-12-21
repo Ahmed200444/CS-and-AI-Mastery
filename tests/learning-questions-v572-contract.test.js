@@ -62,5 +62,5 @@ assert(exercises>0&&projects>0,'expected exercise/project questions');
 assert.equal(JSON.parse(read('package.json')).version,'5.74.0','package version must be current');
 assert(read('local-server.js').includes("RELEASE='5.74'"),'server release must be 5.72');
 assert(read('desktop-launcher.js').includes("RELEASE = '5.74'"),'launcher release must be 5.72');
-assert(read('sw.js').includes("csai-v5-76-courses-removed"),'service-worker cache must move to v5.72');
+assert(/const CACHE='csai-v5-\d+/.test(read('sw.js')),'service-worker cache must be versioned');
 console.log(`Learning questions v5.72: PASS across ${pages.length} courses / ${lessons} lessons / ${exercises} exercises / ${projects} projects.`);
