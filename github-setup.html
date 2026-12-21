@@ -448,7 +448,7 @@ addBtn.onclick=()=>{
 };
 disconnect.onclick=async()=>{
   try{
-    await fetch(DISCONNECT,{method:'POST'});
+    await fetch(DISCONNECT,{method:'POST',headers:{'X-CSAI-CSRF':(data&&data.csrf)||''}});
     try{localStorage.removeItem(STORE)}catch(_){}
     setMessage('GitHub disconnected from this app session.');
     await load();

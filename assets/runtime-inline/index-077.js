@@ -10,8 +10,52 @@
   };
   var PRE_IMPORT_BACKUP_KEY = 'platform_pre_import_backup_v1';
 
+  // Extra per-feature progress keys (track checklists, *_done_ flags, pp_*, csai-*/cs-ai-* state) that are not in PLATFORM_KEYS.
+  var EXTRA_KEY_RE = /^(?:csai[-_][A-Za-z0-9_.:-]+|cs-ai-[A-Za-z0-9_.:-]+|pp_[A-Za-z0-9_.:-]+|[A-Za-z0-9]+track:[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+|[A-Za-z0-9]+_done_[A-Za-z0-9_.:-]+)$/;
+  // csai-github-preferred-repo is device-specific (which repo this browser publishes to), so it is never exported/imported.
+  var EXTRA_KEY_DENY = { 'csai-core-id-migration-v1':1, 'csai-github-preferred-repo':1, 'platform_pre_import_backup_v1':1, 'platform_last_export_v1':1, 'platform_last_import_v1':1 };
+  // Explicitly allowed resume/activity keys (also matched by the csai[-_] pattern above; listed so they stay exported even if the pattern is tightened).
+  var EXTRA_KEY_ALLOW = { 'csai_resume_v1':1, 'csai_activity_v1':1, 'csai_safe_course_progress_v1':1 };
+  // Keys that would write into Object.prototype (or shadow it) if used as a dictionary key; never imported, merged or iterated.
+  function isUnsafeKey(k){ return k === '__proto__' || k === 'constructor' || k === 'prototype'; }
+  function hasOwn(o, k){ return o != null && Object.prototype.hasOwnProperty.call(o, k); }
+  // Deep copy that drops unsafe keys at every level (own enumerable data only, same as a JSON round-trip for legitimate data).
+  function scrub(v){
+    if(Array.isArray(v)) return v.map(scrub);
+    if(v && typeof v === 'object'){
+      var o = {};
+      Object.keys(v).forEach(function(k){ if(!isUnsafeKey(k)) o[k] = scrub(v[k]); });
+      return o;
+    }
+    return v;
+  }
+  var EXTRA_MAX_VALUE = 256 * 1024, EXTRA_MAX_TOTAL = 1536 * 1024;
+  function platformKnownKeys(){
+    var known = {};
+    PLATFORM_KEYS.progress.concat(PLATFORM_KEYS.quizAnswers, PLATFORM_KEYS.preferences).forEach(function(k){ known[k] = 1; });
+    return known;
+  }
+  function isExtraKeyAllowed(k){
+    return typeof k === 'string' && !isUnsafeKey(k) && (EXTRA_KEY_RE.test(k) || hasOwn(EXTRA_KEY_ALLOW, k)) && !hasOwn(EXTRA_KEY_DENY, k) && !platformKnownKeys()[k];
+  }
+  function collectExtraKeys(){
+    var out = {}, total = 0;
+    try{
+      for(var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if(!isExtraKeyAllowed(k)) continue;
+        var v = localStorage.getItem(k);
+        if(typeof v !== 'string' || v.length > EXTRA_MAX_VALUE) continue;
+        if(total + k.length + v.length > EXTRA_MAX_TOTAL) continue;
+        total += k.length + v.length;
+        out[k] = v;
+      }
+    }catch(e){}
+    return out;
+  }
+
   function safeGetJSON(key, fallback){
-    try{ var r = localStorage.getItem(key); return r != null ? JSON.parse(r) : fallback; }catch(e){ return fallback; }
+    try{ var r = localStorage.getItem(key); return r != null ? scrub(JSON.parse(r)) : fallback; }catch(e){ return fallback; }
   }
   function safeGetRaw(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
   function safeSetJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); return true; }catch(e){ return false; } }
@@ -48,7 +92,8 @@
       progress: progress,
       quizAnswers: quizAnswers,
       achievements: { earnedSnapshot: computeEarnedSnapshot() },
-      preferences: preferences
+      preferences: preferences,
+      extraKeys: collectExtraKeys()
     };
 
     var blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
@@ -83,7 +128,7 @@
     }
 
     var knownIds = new Set(getCourses().map(function(c){return c.id;}));
-    var progress = (parsed.progress && typeof parsed.progress === 'object') ? JSON.parse(JSON.stringify(parsed.progress)) : {};
+    var progress = (parsed.progress && typeof parsed.progress === 'object') ? scrub(parsed.progress) : {};
     if(parsed.progress !== undefined && (typeof parsed.progress !== 'object' || parsed.progress === null)){
       warnings.push('The "progress" section was present but malformed -- ignored.');
       progress = {};
@@ -114,7 +159,7 @@
     }
 
     // validate adaptive_quiz_log_v1 is an array of well-formed entries
-    var quizAnswers = (parsed.quizAnswers && typeof parsed.quizAnswers === 'object') ? JSON.parse(JSON.stringify(parsed.quizAnswers)) : {};
+    var quizAnswers = (parsed.quizAnswers && typeof parsed.quizAnswers === 'object') ? scrub(parsed.quizAnswers) : {};
     if(quizAnswers.adaptive_quiz_log_v1 !== undefined){
       if(!Array.isArray(quizAnswers.adaptive_quiz_log_v1)){
         warnings.push('"adaptive_quiz_log_v1" was present but not an array -- ignored.');
@@ -129,8 +174,23 @@
       }
     }
 
-    var preferences = (parsed.preferences && typeof parsed.preferences === 'object') ? JSON.parse(JSON.stringify(parsed.preferences)) : {};
+    var preferences = (parsed.preferences && typeof parsed.preferences === 'object') ? scrub(parsed.preferences) : {};
     var achievements = (parsed.achievements && typeof parsed.achievements === 'object') ? parsed.achievements : {earnedSnapshot:[]};
+
+    // extraKeys (optional; absent in backups made before this change): allowlisted keys, string values, size-capped
+    var extraKeys = {}, skippedExtra = 0, extraTotal = 0;
+    if(parsed.extraKeys !== undefined){
+      if(typeof parsed.extraKeys !== 'object' || parsed.extraKeys === null || Array.isArray(parsed.extraKeys)){
+        warnings.push('"extraKeys" was present but malformed -- ignored.');
+      } else {
+        Object.keys(parsed.extraKeys).forEach(function(k){
+          var v = parsed.extraKeys[k];
+          if(!isExtraKeyAllowed(k) || typeof v !== 'string' || v.length > EXTRA_MAX_VALUE || extraTotal + k.length + v.length > EXTRA_MAX_TOTAL){ skippedExtra++; return; }
+          extraTotal += k.length + v.length; extraKeys[k] = v;
+        });
+        if(skippedExtra) warnings.push(skippedExtra + ' extra progress entr' + (skippedExtra === 1 ? 'y' : 'ies') + ' skipped (unknown name or too large).');
+      }
+    }
 
     // build a human-readable preview
     var lessonsCompleted = 0, exercisesCompleted = 0, quizAnswered = 0, coursesWithProgress = 0;
@@ -152,7 +212,7 @@
       unknownCourseIds: unknownCourseIds,
       appVersion: parsed.appVersion || 'unknown',
       exportedAt: parsed.exportedAt || null,
-      data: { progress: progress, quizAnswers: quizAnswers, preferences: preferences, achievements: achievements },
+      data: { progress: progress, quizAnswers: quizAnswers, preferences: preferences, achievements: achievements, extraKeys: extraKeys },
       preview: {
         coursesWithProgress: coursesWithProgress,
         lessonsCompleted: lessonsCompleted,
@@ -160,6 +220,7 @@
         quizAnswered: quizAnswered,
         earnedAchievements: (achievements.earnedSnapshot||[]).length,
         quizHistoryEntries: (quizAnswers.adaptive_quiz_log_v1||[]).length,
+        extraKeyCount: Object.keys(extraKeys).length,
         hasRoadmap: !!(progress.roadmap_progress_v1 && Object.keys(progress.roadmap_progress_v1).length),
         hasSql: !!(progress.sqlmastery_all_v1 && Object.keys(progress.sqlmastery_all_v1).length),
         hasPython: !!(progress.pp_solved && Object.keys(progress.pp_solved).length)
@@ -169,37 +230,48 @@
 
   // ============ MERGE LOGIC ============
   function mergeCoursesProgress(current, imported){
-    var out = JSON.parse(JSON.stringify(current || {}));
+    var out = scrub(current || {});
     Object.keys(imported || {}).forEach(function(cid){
-      var imp = imported[cid], cur = out[cid];
-      if(!cur){ out[cid] = imp; return; }
+      if(isUnsafeKey(cid)) return;
+      var imp = imported[cid], cur = hasOwn(out, cid) ? out[cid] : undefined;
+      if(!cur){ out[cid] = scrub(imp); return; }
       ['lessons','exercises','projects'].forEach(function(sub){
         cur[sub] = cur[sub] || {}; imp[sub] = imp[sub] || {};
-        Object.keys(imp[sub]).forEach(function(k){ if(imp[sub][k]) cur[sub][k] = true; }); // completion is monotonic -- union
+        Object.keys(imp[sub]).forEach(function(k){ if(!isUnsafeKey(k) && imp[sub][k]) cur[sub][k] = true; }); // completion is monotonic -- union
       });
       // quiz: fill gaps only (non-conflicting) -- never overwrite an existing answer in merge mode
       cur.quiz = cur.quiz || {}; imp.quiz = imp.quiz || {};
-      Object.keys(imp.quiz).forEach(function(k){ if(cur.quiz[k] === undefined) cur.quiz[k] = imp.quiz[k]; });
+      Object.keys(imp.quiz).forEach(function(k){ if(!isUnsafeKey(k) && !hasOwn(cur.quiz, k)) cur.quiz[k] = imp.quiz[k]; });
     });
     return out;
   }
   function replaceCoursesProgress(current, imported){
-    var out = JSON.parse(JSON.stringify(current || {}));
-    Object.keys(imported || {}).forEach(function(cid){ out[cid] = imported[cid]; }); // imported entry wins wholesale where present
+    var out = scrub(current || {});
+    Object.keys(imported || {}).forEach(function(cid){ if(!isUnsafeKey(cid)) out[cid] = scrub(imported[cid]); }); // imported entry wins wholesale where present
+    return out;
+  }
+  // Own-key, unsafe-key-free shallow copy / overlay helpers (replace Object.assign on imported data).
+  function shallowSafe(){
+    var out = {};
+    for(var i = 0; i < arguments.length; i++){
+      var src = arguments[i];
+      if(src && typeof src === 'object') Object.keys(src).forEach(function(k){ if(!isUnsafeKey(k)) out[k] = src[k]; });
+    }
     return out;
   }
   function mergeSimpleDoneMap(current, imported){
     // for pp_solved-style {id: true} maps -- union, completion is monotonic
-    var out = Object.assign({}, current || {});
-    Object.keys(imported || {}).forEach(function(k){ if(imported[k]) out[k] = imported[k]; });
+    var out = shallowSafe(current);
+    Object.keys(imported || {}).forEach(function(k){ if(!isUnsafeKey(k) && imported[k]) out[k] = imported[k]; });
     return out;
   }
   var ROADMAP_ORDER = {todo:0, doing:1, done:2};
   function mergeRoadmap(current, imported){
-    var out = Object.assign({}, current || {});
+    var out = shallowSafe(current);
     Object.keys(imported || {}).forEach(function(k){
-      var curVal = out[k], impVal = imported[k];
-      if(curVal === undefined || (ROADMAP_ORDER[impVal]||0) > (ROADMAP_ORDER[curVal]||0)) out[k] = impVal;
+      if(isUnsafeKey(k)) return;
+      var curVal = hasOwn(out, k) ? out[k] : undefined, impVal = imported[k];
+      if(curVal === undefined || (hasOwn(ROADMAP_ORDER, impVal) ? ROADMAP_ORDER[impVal] : 0) > (hasOwn(ROADMAP_ORDER, curVal) ? ROADMAP_ORDER[curVal] : 0)) out[k] = impVal;
     });
     return out;
   }
@@ -207,10 +279,11 @@
     // date-keyed per-day counters -- take the MAX per counter per day, never sum (avoids
     // double-counting) and never compare a derived "streak number" directly (none is ever
     // stored; the streak is always recomputed fresh from this raw log after merge).
-    var out = JSON.parse(JSON.stringify(current || {}));
+    var out = scrub(current || {});
     Object.keys(imported || {}).forEach(function(date){
-      var imp = imported[date], cur = out[date];
-      if(!cur){ out[date] = imp; return; }
+      if(isUnsafeKey(date)) return;
+      var imp = imported[date], cur = hasOwn(out, date) ? out[date] : undefined;
+      if(!cur){ out[date] = scrub(imp); return; }
       ['lessons','exercises','quiz','quizCorrect','projects','minutes'].forEach(function(k){
         cur[k] = Math.max(cur[k]||0, imp[k]||0);
       });
@@ -233,11 +306,17 @@
   // ============ APPLY (atomic: fully computed in memory first, written last) ============
   window.cxApplyImport = function(validated, mode, importPreferences){
     // Step 1: automatic pre-import backup (in-browser safety net, no user action needed)
+    var extra = (validated && validated.data && validated.data.extraKeys) || {};
     var backup = {};
     PLATFORM_KEYS.progress.concat(PLATFORM_KEYS.quizAnswers).concat(PLATFORM_KEYS.preferences).forEach(function(k){
       backup[k] = safeGetRaw(k);
     });
-    safeSetJSON(PRE_IMPORT_BACKUP_KEY, { backedUpAt: new Date().toISOString(), keys: backup });
+    Object.keys(extra).forEach(function(k){ if(isExtraKeyAllowed(k)) backup[k] = safeGetRaw(k); });   // so "Undo restore" reverts these too
+    // If the safety-net backup cannot be stored (e.g. storage quota), abort BEFORE any write so no data is lost
+    // and the user is never left without the "Undo restore" option. Callers must check for a false return.
+    if(!safeSetJSON(PRE_IMPORT_BACKUP_KEY, { backedUpAt: new Date().toISOString(), keys: backup })){
+      return false;
+    }
 
     // Step 2: compute the FULL new state in memory (nothing written yet)
     var d = validated.data;
@@ -249,29 +328,30 @@
       : mergeCoursesProgress(curCP, d.progress.courses_progress_v1 || {});
 
     newState.roadmap_progress_v1 = mode === 'replace'
-      ? Object.assign({}, safeGetJSON('roadmap_progress_v1', {}), d.progress.roadmap_progress_v1 || {})
+      ? shallowSafe(safeGetJSON('roadmap_progress_v1', {}), d.progress.roadmap_progress_v1 || {})
       : mergeRoadmap(safeGetJSON('roadmap_progress_v1', {}), d.progress.roadmap_progress_v1 || {});
 
     newState.pp_solved = mode === 'replace'
-      ? Object.assign({}, safeGetJSON('pp_solved', {}), d.progress.pp_solved || {})
+      ? shallowSafe(safeGetJSON('pp_solved', {}), d.progress.pp_solved || {})
       : mergeSimpleDoneMap(safeGetJSON('pp_solved', {}), d.progress.pp_solved || {});
 
     // pp_attempts: informational counters, not completion -- safe to just take the max per id
     var curAttempts = safeGetJSON('pp_attempts', {});
     var impAttempts = d.progress.pp_attempts || {};
-    newState.pp_attempts = Object.assign({}, curAttempts);
-    Object.keys(impAttempts).forEach(function(k){ newState.pp_attempts[k] = Math.max(curAttempts[k]||0, impAttempts[k]||0); });
+    newState.pp_attempts = shallowSafe(curAttempts);
+    Object.keys(impAttempts).forEach(function(k){ if(isUnsafeKey(k)) return; newState.pp_attempts[k] = Math.max((hasOwn(curAttempts, k) ? curAttempts[k] : 0)||0, impAttempts[k]||0); });
 
     // sqlmastery_all_v1 has its own {stats, solved} shape -- solved is a done-map (union),
     // stats are informational attempt counters (max per topic per field, same reasoning as pp_attempts)
     var curSql = safeGetJSON('sqlmastery_all_v1', {stats:{},solved:{}});
     var impSql = d.progress.sqlmastery_all_v1 || {stats:{},solved:{}};
     var mergedSolved = mode === 'replace'
-      ? Object.assign({}, curSql.solved||{}, impSql.solved||{})
+      ? shallowSafe(curSql.solved, impSql.solved)
       : mergeSimpleDoneMap(curSql.solved||{}, impSql.solved||{});
-    var mergedStats = Object.assign({}, curSql.stats||{});
+    var mergedStats = shallowSafe(curSql.stats);
     Object.keys(impSql.stats||{}).forEach(function(topic){
-      var c = mergedStats[topic] || {att:0,correct:0,recent:[]};
+      if(isUnsafeKey(topic)) return;
+      var c = (hasOwn(mergedStats, topic) && mergedStats[topic]) || {att:0,correct:0,recent:[]};
       var i = impSql.stats[topic] || {att:0,correct:0,recent:[]};
       mergedStats[topic] = { att: Math.max(c.att||0,i.att||0), correct: Math.max(c.correct||0,i.correct||0), recent: c.recent||[] };
     });
@@ -281,10 +361,10 @@
     var curAIPath = safeGetJSON('ai_path_resume_v1', {courses:{},milestones:{}});
     var impAIPath = d.progress.ai_path_resume_v1 || {courses:{},milestones:{}};
     newState.ai_path_resume_v1 = mode === 'replace'
-      ? Object.assign({courses:{},milestones:{}}, impAIPath)
+      ? shallowSafe({courses:{},milestones:{}}, impAIPath)
       : { lastCourseId: impAIPath.lastCourseId || curAIPath.lastCourseId || null,
-          courses: Object.assign({}, curAIPath.courses||{}, impAIPath.courses||{}),
-          milestones: Object.assign({}, curAIPath.milestones||{}, impAIPath.milestones||{}) };
+          courses: shallowSafe(curAIPath.courses, impAIPath.courses),
+          milestones: shallowSafe(curAIPath.milestones, impAIPath.milestones) };
     newState.adaptive_quiz_log_v1 = mergeAdaptiveLog(safeGetJSON('adaptive_quiz_log_v1', []), d.quizAnswers.adaptive_quiz_log_v1 || []);
 
     if(importPreferences){
@@ -292,7 +372,7 @@
       newState.courses_recent_v1 = d.preferences.courses_recent_v1 || safeGetJSON('courses_recent_v1', []);
       newState.learning_planner_v1 = mode === 'replace'
         ? (d.preferences.learning_planner_v1 || safeGetJSON('learning_planner_v1', {}))
-        : Object.assign({}, safeGetJSON('learning_planner_v1', {}), d.preferences.learning_planner_v1 || {});
+        : shallowSafe(safeGetJSON('learning_planner_v1', {}), d.preferences.learning_planner_v1 || {});
     }
 
     // Step 3: write everything (no async gaps between validation/compute and write --
@@ -311,6 +391,12 @@
       safeSetJSON('courses_recent_v1', newState.courses_recent_v1);
       safeSetJSON('learning_planner_v1', newState.learning_planner_v1);
     }
+    // extra keys: merge = fill gaps only (never overwrite local); replace = imported value wins
+    Object.keys(extra).forEach(function(k){
+      if(!isExtraKeyAllowed(k)) return;
+      if(mode !== 'replace' && safeGetRaw(k) !== null) return;
+      try{ localStorage.setItem(k, extra[k]); }catch(e){}
+    });
     try{ localStorage.setItem('platform_last_import_v1', new Date().toISOString()); }catch(e){}
 
     return true;
