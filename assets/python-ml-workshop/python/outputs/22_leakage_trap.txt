@@ -1,0 +1,3 @@
+honest features (known at opening)   test accuracy: 0.920
+TRAP: + closing_receipts             test accuracy: 0.947
+correlation of closing_receipts with sales_eur: 0.985

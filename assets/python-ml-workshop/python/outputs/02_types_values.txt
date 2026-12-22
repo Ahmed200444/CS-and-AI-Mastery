@@ -1,0 +1,6 @@
+int float str bool
+sales per visitor: 5.7
+whole-number division: 14 remainder: 2
+'5' + '5' = 55   but  5 + 5 = 10
+Sun: 142 visitors, 809.60 EUR, busy=True
+13 7.0 7 days

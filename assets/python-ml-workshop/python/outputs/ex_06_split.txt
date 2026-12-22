@@ -1,0 +1,2 @@
+plain       busy share  train: 0.467  test: 0.400  (all: 0.450)
+stratified  busy share  train: 0.449  test: 0.453  (all: 0.450)

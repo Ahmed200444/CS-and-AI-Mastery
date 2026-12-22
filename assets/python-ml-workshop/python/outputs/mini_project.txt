@@ -1,0 +1,52 @@
+1. DATA
+  rows: 300   busy days: 135 (45.0%)
+  missing values  temp_c: 18  morning_visitors: 9
+  features: ['temp_c', 'rain_mm', 'promo', 'event', 'is_weekend', 'morning_visitors']
+
+2. SPLIT (random_state=42, stratified)  train: 225 rows   test: 75 rows
+  busy share  train: 0.449   test: 0.453
+
+3. BASELINE (always predict the most common class)
+baseline
+  confusion matrix (rows = actual, columns = predicted)
+                    predicted not busy   predicted busy
+  actual not busy                   41                0   (TN, FP)
+  actual busy                       34                0   (FN, TP)
+  accuracy : 0.547
+  precision: 0.000   (of the days we called busy, how many were)
+  recall   : 0.000   (of the busy days, how many we caught)
+  F1       : 0.000
+
+4. CHOOSING k FOR KNN with 5-fold cross-validation on TRAIN only
+  k=1   mean CV accuracy: 0.893
+  k=3   mean CV accuracy: 0.880
+  k=5   mean CV accuracy: 0.862
+  k=9   mean CV accuracy: 0.867
+  k=15  mean CV accuracy: 0.853
+  k=25  mean CV accuracy: 0.858
+  chosen k: 1
+
+5. FINAL COMPARISON on the test set (opened once)
+logistic regression
+  confusion matrix (rows = actual, columns = predicted)
+                    predicted not busy   predicted busy
+  actual not busy                   38                3   (TN, FP)
+  actual busy                        8               26   (FN, TP)
+  accuracy : 0.853
+  precision: 0.897   (of the days we called busy, how many were)
+  recall   : 0.765   (of the busy days, how many we caught)
+  F1       : 0.825
+KNN (k=1)
+  confusion matrix (rows = actual, columns = predicted)
+                    predicted not busy   predicted busy
+  actual not busy                   37                4   (TN, FP)
+  actual busy                        8               26   (FN, TP)
+  accuracy : 0.840
+  precision: 0.867   (of the days we called busy, how many were)
+  recall   : 0.765   (of the busy days, how many we caught)
+  F1       : 0.812
+
+6. TRAP (do not copy): adding closing_receipts, which is only known AFTER closing
+  logistic accuracy without the trap column: 0.853
+  logistic accuracy WITH closing_receipts  : 0.867   <- looks better, but it cannot be used at opening time
+  The honest score is the first one. A feature you cannot know when you predict is leakage.

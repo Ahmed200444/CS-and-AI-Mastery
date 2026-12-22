@@ -1,0 +1,22 @@
+weekday
+Mon     726.2
+Tue     742.8
+Wed     734.2
+Thu     729.4
+Fri     709.4
+Sat    1010.0
+Sun     983.7
+Name: sales_eur, dtype: float64
+       days  mean_sales  busy_rate
+promo                             
+0       237      765.20       0.37
+1        63      952.33       0.76
+promo effect on weekdays only:
+promo
+0    695.4
+1    868.2
+Name: sales_eur, dtype: float64
+promo               0.40
+morning_visitors    0.92
+closing_receipts    0.99
+dtype: float64

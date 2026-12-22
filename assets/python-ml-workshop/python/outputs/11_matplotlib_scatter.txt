@@ -1,0 +1,3 @@
+points drawn: 165 circles + 126 triangles = 291
+x label: morning visitors | y label: sales (EUR)
+figure saved

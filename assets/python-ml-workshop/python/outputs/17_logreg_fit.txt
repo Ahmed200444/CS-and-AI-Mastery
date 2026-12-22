@@ -1,0 +1,8 @@
+confusion matrix  TN: 40  FP: 5  FN: 1  TP: 29
+accuracy : 0.92
+precision: 0.853 = TP / (TP + FP) = 29 / 34
+recall   : 0.967 = TP / (TP + FN) = 29 / 30
+F1       : 0.906
+first three probabilities: [0.008 0.004 1.   ]
+sigmoid of the score     : [0.008 0.004 1.   ]
+scaled coefficients: {'temp_c': 0.11, 'rain_mm': -0.11, 'promo': 0.88, 'event': 0.35, 'is_weekend': 0.79, 'morning_visitors': 3.46}

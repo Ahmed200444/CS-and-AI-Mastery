@@ -1,0 +1,3 @@
+mean of z: 0.0  std of z: 1.0
+days more than 2 std from the mean: 9
+highest z-score: 2.75 on day 111

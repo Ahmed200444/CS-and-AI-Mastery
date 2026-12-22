@@ -1,0 +1,8 @@
+temp_c              18
+morning_visitors     9
+dtype: int64
+days with at least one gap: 27
+mean skips the gaps: 137.4 from 291 values
+median used to fill: 134.0 -> values now: 300
+mean after filling: 137.3
+rows left if we drop every gap: 273

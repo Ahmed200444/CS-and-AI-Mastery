@@ -1,0 +1,14 @@
+     visitors  actual  predicted  residual
+86      160.0  985.00      911.3      73.7
+265     148.0  996.02      849.3     146.7
+45      128.0  587.13      746.0    -158.9
+182     151.0  900.90      864.8      36.1
+148     164.0  992.16      931.9      60.2
+mean residual on train (always ~0 for a line with an intercept): -0.0
+mean residual on test, by promo day (a pattern the line missed):
+promo
+0     3.0
+1    65.3
+Name: sales_eur, dtype: float64
+test R2, visitors only      : 0.825
+test R2, visitors + promo   : 0.856

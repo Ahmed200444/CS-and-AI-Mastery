@@ -1,0 +1,5 @@
+very busy days: 22 of 300 = 0.073
+accuracy of 'always say not very busy': 0.933
+recall (very busy days found): 0.0
+precision: 0.0 (no positive predictions at all)
+baseline accuracy for 'busy' (always no): 0.55

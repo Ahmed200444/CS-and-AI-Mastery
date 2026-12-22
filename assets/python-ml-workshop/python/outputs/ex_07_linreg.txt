@@ -1,0 +1,3 @@
+morning_visitors                           test MAE  61.76   test R2 0.825
+morning_visitors + promo                   test MAE  56.42   test R2 0.856
+morning_visitors + promo + is_weekend      test MAE  55.44   test R2 0.860

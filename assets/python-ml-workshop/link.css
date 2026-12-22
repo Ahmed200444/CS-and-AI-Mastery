@@ -1,0 +1,21 @@
+/* Scoped styles for the "Python & ML Workshop" entry points on existing pages.
+   Every selector is prefixed .pmw-link / .pmw-hub-link so nothing else on the page is affected. */
+.pmw-link{margin:16px 0;padding:14px 16px;border:1px solid var(--border,#d8e1ea);border-left:4px solid var(--accent,#17649a);border-radius:10px;background:var(--panel,#fff);color:var(--text,#172231)}
+.pmw-link h2{margin:0 0 4px;font-size:1.05rem;line-height:1.3}
+.pmw-link p{margin:0 0 10px;color:var(--muted,#5d6c7c)}
+.pmw-link .pmw-link-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pmw-link a.pmw-link-main{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;background:var(--accent,#17649a);color:#fff;font-weight:600;text-decoration:none}
+.pmw-link a.pmw-link-main:hover{filter:brightness(1.08)}
+.pmw-link a.pmw-link-main:focus-visible,.pmw-link a.pmw-link-sub:focus-visible{outline:3px solid var(--accent,#17649a);outline-offset:2px}
+.pmw-link a.pmw-link-sub{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;color:var(--accent,#17649a);text-decoration:underline}
+.pmw-link .pmw-link-meta{font-size:.85rem;color:var(--muted,#5d6c7c)}
+a.pmw-hub-link{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:16px 0 0;padding:16px 20px;border:1px solid #d8e1ea;border-radius:15px;background:#fff;color:#172231;text-decoration:none}
+a.pmw-hub-link .pmw-hub-text{display:grid;gap:2px;flex:1 1 16rem;min-width:0}
+a.pmw-hub-link .pmw-hub-text>span{font-size:.9rem;color:#5d6c7c}
+a.pmw-hub-link .pmw-hub-go{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+a.pmw-hub-link:hover{border-color:#17649a}
+a.pmw-hub-link:focus-visible{outline:3px solid #17649a;outline-offset:2px}
+html[data-theme="dark"] a.pmw-hub-link{background:#17212c;border-color:#344352;color:#edf3f8}
+html[data-theme="dark"] a.pmw-hub-link .pmw-hub-text>span{color:#c6d1da}
+html[data-theme="dark"] a.pmw-hub-link:hover,html[data-theme="dark"] a.pmw-hub-link:focus-visible{border-color:#4da3df;outline-color:#4da3df}
+@media (prefers-reduced-motion:reduce){.pmw-link a{transition:none}}

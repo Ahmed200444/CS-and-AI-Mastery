@@ -1,0 +1,10 @@
+[False, False, False, False, False, True, True]
+weekend days: 85
+mean sales, weekend: 997.0
+mean sales, weekday: 728.4
+promo days that are not weekends: 41
+    day_id weekday  sales_eur
+11      11     Fri     883.48
+14      14     Mon     522.41
+17      17     Thu     791.49
+very rainy days (rain_mm > 10): 19

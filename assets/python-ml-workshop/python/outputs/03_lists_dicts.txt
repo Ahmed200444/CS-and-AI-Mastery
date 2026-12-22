@@ -1,0 +1,6 @@
+how many: 7  first: 719.93  last: 809.6
+Tue and Wed: [745.43, 610.98]
+Sat -> 643.73
+best day: Sun
+days at or above 700: 3 [719.93, 745.43, 809.6]
+average: 695.84

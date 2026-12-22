@@ -1,0 +1,4 @@
+same answer: True
+first five, in hundreds of EUR: [7.2  7.45 6.11 6.62 6.79]
+busy days: 135 of 300
+mean, std: 804.5 188.43

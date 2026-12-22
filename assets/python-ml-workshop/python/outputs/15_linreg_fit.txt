@@ -1,0 +1,8 @@
+sales = intercept + slope * visitors
+intercept: 85.17  slope: 5.163
+test MAE : 61.76 EUR
+test MSE : 6048.1
+test RMSE: 77.77 EUR
+test R2  : 0.825
+R2 by hand: 0.826
+MAE if we always guess the train mean: 154.1

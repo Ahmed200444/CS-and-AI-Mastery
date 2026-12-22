@@ -1,0 +1,153 @@
+/* Base element rules, all scoped under .pmw. */
+.pmw {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  background-color: var(--bg);
+  /* cool graph paper from gradients (no images) */
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.pmw *,
+.pmw *::before,
+.pmw *::after {
+  box-sizing: border-box;
+}
+
+.pmw h1,
+.pmw h2,
+.pmw h3 {
+  margin: 0 0 var(--s3);
+  font-family: var(--font-display);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.pmw h1 { font-size: clamp(1.6rem, 1.2rem + 2vw, 2.4rem); font-weight: 700; }
+.pmw h2 { font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem); font-weight: 650; }
+.pmw h3 { font-size: 1.1rem; font-weight: 650; }
+
+.pmw p,
+.pmw ul,
+.pmw ol,
+.pmw dl,
+.pmw figure {
+  margin: 0 0 var(--s4);
+}
+
+.pmw ul,
+.pmw ol { padding-left: 1.4em; }
+.pmw li { margin-bottom: var(--s1); }
+
+.pmw a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+.pmw a:hover { text-decoration-thickness: 2px; }
+
+.pmw code,
+.pmw pre,
+.pmw kbd {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+.pmw :not(pre) > code {
+  padding: 0.05em 0.35em;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+}
+
+.pmw pre {
+  margin: 0;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.pmw strong { font-weight: 650; }
+.pmw svg { max-width: 100%; }
+
+.pmw [hidden] { display: none !important; }
+
+.pmw :focus:not(:focus-visible) { outline: none; }
+
+.pmw :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.pmw .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pmw .skip-link {
+  position: absolute;
+  left: var(--s3);
+  top: -100px;
+  z-index: 10;
+  padding: var(--s2) var(--s4);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: var(--radius-sm);
+}
+
+.pmw .skip-link:focus { top: var(--s3); }
+
+.pmw .muted { color: var(--muted); }
+.pmw .lead { font-size: 1.15rem; color: var(--ink-2); max-width: 66ch; }
+
+.pmw .notice {
+  padding: var(--s3) var(--s4);
+  background: var(--warn-soft);
+  color: var(--ink);
+  border-left: 4px solid var(--warn);
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pmw .btn,
+  .pmw .ruler-fill,
+  .pmw a {
+    transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pmw *,
+  .pmw *::before,
+  .pmw *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Learners must see the characters they have to type: no >= or != ligatures in code. */
+.pmw code,
+.pmw pre,
+.pmw .dg-mono,
+.pmw .lab-mono,
+.pmw .run-terminal { font-variant-ligatures: none; }
+
+/* Headings that receive focus from a page change get no visible box; high-contrast modes still show it. */
+.pmw h1[tabindex="-1"]:focus-visible { outline-color: transparent; }

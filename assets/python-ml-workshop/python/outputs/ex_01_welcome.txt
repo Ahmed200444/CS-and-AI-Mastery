@@ -1,0 +1,4 @@
+promo days: 63 of 300
+share of promo days: 0.21
+busy share on promo days: 0.762
+busy share on other days: 0.367
