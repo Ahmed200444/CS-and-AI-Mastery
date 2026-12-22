@@ -1,0 +1,403 @@
+/* Components, all scoped under .pmw. */
+
+/* ---------- buttons and form controls (44px minimum targets) ---------- */
+.pmw button,
+.pmw .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--s4);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pmw button:hover,
+.pmw .btn:hover { background: var(--surface-2); }
+.pmw .btn-small { padding: 0 var(--s3); font-size: 0.92rem; }
+.pmw .btn-quiet { border-color: var(--line); }
+.pmw .btn-primary { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.pmw .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+.pmw button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.pmw button:disabled,
+.pmw .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+
+.pmw input[type="text"],
+.pmw input[type="number"],
+.pmw select,
+.pmw textarea {
+  min-height: 44px;
+  max-width: 100%;
+  padding: var(--s2) var(--s3);
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--ink-2);
+  border-radius: var(--radius-sm);
+}
+
+.pmw input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--accent); }
+.pmw input[type="checkbox"],
+.pmw input[type="radio"] { flex: none; width: 1.3rem; height: 1.3rem; accent-color: var(--accent); }
+
+/* ---------- honesty badges ---------- */
+.pmw .badge {
+  margin: 0 0 var(--s3);
+  padding: var(--s2) var(--s3);
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--ink-2);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+}
+
+.pmw .badge-trained { background: var(--good-soft); border-left-color: var(--good); }
+.pmw .badge-toy { background: var(--warn-soft); border-left-color: var(--warn); border-left-style: double; border-left-width: 8px; }
+.pmw .badge-static { background: var(--accent-soft); border-left-color: var(--accent); border-left-style: dashed; }
+
+/* ---------- the 120-minute ruler ---------- */
+.pmw .ruler { position: relative; margin: var(--s5) 0 var(--s4); padding-top: 10px; }
+.pmw .ruler-compact { margin: var(--s2) 0 0; }
+
+.pmw .ruler-track {
+  position: relative;
+  display: flex;
+  height: 64px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.pmw .ruler-compact .ruler-track { height: 36px; }
+
+/* minute ticks: one per minute, taller every 5 minutes, drawn over the segments */
+.pmw .ruler-track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, var(--ink-2) 0 1px, transparent 1px calc(100% / 120)),
+    repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px calc(100% / 24));
+  background-size: 100% 9px, 100% 24px;
+  background-repeat: no-repeat;
+  background-position: left bottom, left bottom;
+}
+
+.pmw .ruler-compact .ruler-track::after { height: 14px; background-size: 100% 6px, 100% 14px; }
+
+.pmw .ruler-seg {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 6px 26px;
+  overflow: hidden;
+  border-right: 2px solid var(--ink);
+}
+
+.pmw .ruler-seg:last-child { border-right: 0; }
+.pmw .ruler-seg.is-break { background-image: repeating-linear-gradient(135deg, transparent 0 5px, var(--line) 5px 7px); }
+.pmw .ruler-seg.is-current { box-shadow: inset 0 4px 0 var(--accent); }
+.pmw .ruler-seg[data-id] { cursor: default; }
+
+.pmw .ruler-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--accent-soft); }
+.pmw .ruler-seg.is-done .ruler-fill { background: var(--good-soft); }
+
+.pmw .ruler-label {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pmw .ruler-seg.is-done .ruler-label::before { content: "\2713\00a0"; color: var(--good); font-weight: 700; }
+.pmw .ruler-compact .ruler-label { display: none; }
+
+.pmw .ruler-scale { position: relative; height: 1.4rem; margin-top: 2px; }
+
+.pmw .ruler-num {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.pmw .ruler-num:first-child { transform: none; }
+.pmw .ruler-num:last-child { transform: translateX(-100%); }
+
+.pmw .ruler-marker { position: absolute; top: 0; bottom: 1.4rem; width: 0; pointer-events: none; }
+.pmw .marker-planned { color: var(--ink); }
+.pmw .marker-elapsed { color: var(--accent); }
+.pmw .ruler-marker::before { content: ""; position: absolute; left: -1px; top: 4px; bottom: 0; width: 3px; background: currentColor; }
+.pmw .marker-shape { position: absolute; left: -7px; width: 14px; height: 14px; background: currentColor; border: 2px solid var(--surface); }
+.pmw .marker-planned .marker-shape { top: -2px; transform: rotate(45deg); }
+.pmw .marker-elapsed .marker-shape { bottom: -2px; border-radius: 50%; }
+
+@media (max-width: 640px) {
+  .pmw .ruler-label { display: none; }
+  .pmw .ruler-track { height: 48px; }
+}
+
+/* ---------- callouts, prose, details ---------- */
+.pmw .block-callout { padding: 0; background: none; border: 0; box-shadow: none; }
+
+.pmw .callout {
+  padding: var(--s4);
+  color: var(--ink);
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.pmw .callout h1,
+.pmw .callout h3 { font-size: 1.1rem; }
+.pmw .callout p:last-child { margin-bottom: 0; }
+.pmw .callout-warn { background: var(--warn-soft); border-left-color: var(--warn); border-left-style: double; border-left-width: 8px; }
+.pmw .callout-why { background: var(--good-soft); border-left-color: var(--good); border-left-style: dashed; }
+
+.pmw .callout-tag {
+  display: inline-block;
+  margin-right: var(--s1);
+  padding: 0 0.6em;
+  font-size: 0.8rem;
+  font-weight: 650;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+}
+
+.pmw .bullets { max-width: 60ch; }
+
+.pmw details.reveal,
+.pmw details.alt-text {
+  margin: 0 0 var(--s2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.pmw details summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s3);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.pmw details[open] > summary { border-bottom: 1px solid var(--line); }
+.pmw details > :not(summary) { margin-left: var(--s3); margin-right: var(--s3); }
+.pmw details > p:last-child,
+.pmw details > .code-box:last-child { margin-bottom: var(--s3); }
+.pmw details > summary + * { margin-top: var(--s3); }
+.pmw details.reveal-solution { border-color: var(--accent); }
+.pmw .self-check { padding: var(--s2) var(--s3); background: var(--good-soft); border-radius: var(--radius-sm); }
+
+/* ---------- code ---------- */
+.pmw .code-block { min-width: 0; }
+
+.pmw .code-box {
+  min-width: 0;
+  margin-bottom: var(--s3);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.pmw .code-tools { display: flex; align-items: center; gap: var(--s3); padding: var(--s1) var(--s2); border-bottom: 1px solid var(--line); }
+.pmw .copy-status { color: var(--muted); font-size: 0.85rem; }
+
+.pmw .code-pre {
+  max-height: 30rem;
+  padding: var(--s3);
+  overflow: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  tab-size: 4;
+  white-space: pre;
+}
+
+.pmw .tok-comment { color: var(--muted); font-style: italic; }
+.pmw .tok-string { color: var(--good); }
+.pmw .tok-keyword { color: var(--accent); font-weight: 650; }
+.pmw .tok-number { color: var(--bad); }
+
+.pmw .code-note { max-width: 66ch; }
+.pmw .code-output-label { margin: var(--s3) 0 var(--s1); font-size: 0.9rem; font-weight: 650; color: var(--ink-2); }
+.pmw .code-output .code-pre { background: var(--surface); border: 1px dashed var(--ink-2); border-radius: var(--radius-sm); }
+
+/* ---------- quiz ---------- */
+.pmw .quiz-score { padding: var(--s2) var(--s3); font-weight: 650; background: var(--surface-2); border-radius: var(--radius-sm); }
+
+.pmw .quiz-q {
+  min-width: 0;
+  margin: 0 0 var(--s4);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.pmw .quiz-q legend { padding: 0 var(--s2); font-weight: 650; }
+.pmw .q-num { color: var(--muted); font-weight: 600; }
+.pmw .choices { display: grid; gap: var(--s1); margin-bottom: var(--s3); }
+
+.pmw .choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  min-height: 44px;
+  padding: var(--s2) var(--s3);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.pmw .choice:hover { background: var(--surface-2); }
+.pmw .choice input { margin-top: 0.2rem; }
+.pmw .choice.is-answer { background: var(--good-soft); border-color: var(--good); }
+.pmw .choice.is-wrong { background: var(--bad-soft); border-color: var(--bad); border-style: dashed; }
+.pmw .choice-mark { font-weight: 650; color: var(--good); }
+
+.pmw .feedback { padding: var(--s3); border-left: 6px solid; border-radius: var(--radius-sm); }
+.pmw .feedback.is-good { background: var(--good-soft); border-color: var(--good); }
+.pmw .feedback.is-bad { background: var(--bad-soft); border-color: var(--bad); }
+.pmw .feedback p { margin: 0 0 var(--s2); }
+.pmw .feedback p:last-child { margin-bottom: 0; }
+.pmw .feedback-mark { font-weight: 800; }
+
+/* ---------- labs, diagrams, links, runner ---------- */
+.pmw .lab-steps { max-width: 66ch; }
+
+.pmw .lab-host {
+  min-width: 0;
+  margin: var(--s4) 0;
+  padding: var(--s3);
+  overflow-x: auto;
+  background: var(--bg);
+  border: 2px solid var(--ink-2);
+  border-radius: var(--radius);
+}
+
+.pmw .lab-expect { padding: var(--s3); background: var(--accent-soft); border-radius: var(--radius-sm); max-width: 66ch; }
+
+.pmw .diagram { margin: 0 0 var(--s4); overflow-x: auto; }
+.pmw .diagram svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.pmw .diagram figcaption { margin-top: var(--s2); color: var(--ink-2); max-width: 66ch; }
+
+.pmw .links-block .links-list { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+
+.pmw .links-block .links-list li {
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.pmw .links-block .links-list a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+.pmw .links-block .links-list p { margin: 0 0 var(--s1); color: var(--ink-2); max-width: 66ch; }
+
+.pmw .run-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin: var(--s3) 0; }
+.pmw .run-status { color: var(--muted); font-size: 0.92rem; }
+
+.pmw .run-output {
+  max-height: 20rem;
+  margin: 0 0 var(--s3);
+  padding: var(--s3);
+  overflow: auto;
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.pmw .run-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 var(--s3);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.pmw table { max-width: 100%; border-collapse: collapse; }
+.pmw th,
+.pmw td { padding: var(--s2) var(--s3); text-align: left; border: 1px solid var(--line); }
+.pmw th { background: var(--surface-2); }
+
+/* ---------- diagram drawing classes (colours from CSS variables only) ---------- */
+.pmw .dg-text { font-family: var(--font-body); }
+.pmw .dg-text.dg-mono { font-family: var(--font-mono); white-space: pre; }
+.pmw .dg-bold { font-weight: 700; }
+.pmw .dg-mid { text-anchor: middle; }
+.pmw .dg-end { text-anchor: end; }
+.pmw .dg-ink { fill: var(--ink); }
+.pmw .dg-muted { fill: var(--muted); }
+.pmw .dg-accent { fill: var(--accent); }
+.pmw .dg-good { fill: var(--good); }
+.pmw .dg-bad { fill: var(--bad); }
+.pmw .dg-warn { fill: var(--warn); }
+
+.pmw .dg-box { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.5; }
+.pmw .dg-box-accent { fill: var(--accent-soft); }
+.pmw .dg-box-good { fill: var(--good-soft); stroke: var(--good); }
+.pmw .dg-box-bad { fill: var(--bad-soft); stroke: var(--bad); stroke-dasharray: 5 3; }
+.pmw .dg-train { fill: var(--accent-soft); stroke: var(--c-train); stroke-width: 2; }
+.pmw .dg-test { fill: none; stroke: var(--c-test); stroke-width: 2; stroke-dasharray: 6 3; }
+.pmw .dg-ghost { fill: none; stroke: var(--muted); stroke-dasharray: 3 3; }
+.pmw .dg-plot { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.5; }
+.pmw .dg-stroke { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+.pmw .dg-line { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.pmw .dg-head { fill: var(--ink-2); }
+.pmw .dg-curve { fill: none; stroke: var(--c-line); stroke-width: 2.5; }
+.pmw .dg-thresh { stroke: var(--bad); stroke-width: 2; }
+.pmw .dg-dash { stroke-dasharray: 6 4; }
+.pmw .dg-resid { stroke: var(--bad); stroke-width: 2; stroke-dasharray: 3 2; }
+.pmw .dg-ring { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.pmw .dg-query { fill: var(--warn); stroke: var(--ink); stroke-width: 2; }
+
+.pmw .dg-mark { stroke-width: 2; }
+.pmw .dg-c0 { stroke: var(--c-class0); }
+.pmw .dg-c1 { stroke: var(--c-class1); }
+.pmw .dg-c0.filled { fill: var(--c-class0); }
+.pmw .dg-c1.filled { fill: var(--c-class1); }
+.pmw .dg-mark.hollow { fill: var(--surface); }
+.pmw .dg-train-dot { stroke: var(--c-train); fill: var(--c-train); }
+.pmw .dg-test-dot { stroke: var(--c-test); fill: var(--surface); }
+
+/* Python runner and coverage table */
+.pmw .run-panel { margin-top: var(--s3); }
+.pmw .run-terminal:not(:empty), .pmw .run-picture:not(:empty) { margin-top: var(--s2); }
+.pmw .table-scroll { overflow-x: auto; }
+.pmw .plain-list { margin: 0; padding: 0; list-style: none; }

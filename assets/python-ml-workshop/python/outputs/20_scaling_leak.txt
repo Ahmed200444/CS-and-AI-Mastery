@@ -1,0 +1,5 @@
+k=5 test accuracy, no scaling  : 0.928
+k=5 test accuracy, with scaling: 0.855
+mean of morning_visitors the scaler used   wrong: 137.57  right: 137.06
+test accuracy with scaler fitted on wrong (all data): 0.841
+test accuracy with scaler fitted on right (train only): 0.855

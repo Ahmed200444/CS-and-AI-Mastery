@@ -1,0 +1,3 @@
+days per bin: [6, 27, 46, 60, 50, 39, 32, 26, 9, 5]
+bin edges start at 396.2 and end at 1322.5
+days at or above 800: 135

@@ -1,0 +1,5 @@
+model                      5-fold CV (train only)   test acc  test F1
+baseline (most frequent)            0.533          0.600    0.000
+logistic regression                 0.920          0.920    0.906
+KNN, k=5                            0.862          0.867    0.833
+k chosen by cross-validation: 3 -> one look at the test set: 0.907

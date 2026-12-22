@@ -1,0 +1,5 @@
+train rows: 225  test rows: 75
+busy share  train: 0.467  test: 0.4
+same seed, same split: True
+seed 7 vs seed 42: train rows in common: 169 of 225
+test rows also in train? (should be 0): 0

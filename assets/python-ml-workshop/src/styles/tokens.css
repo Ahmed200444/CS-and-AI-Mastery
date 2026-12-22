@@ -1,0 +1,71 @@
+/* Design tokens, scoped to the app root (.pmw). Light by default; dark via html[data-theme="dark"]. */
+.pmw {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #eaf0f6;
+  --ink: #172231;
+  --ink-2: #2f3f52;
+  --muted: #5d6c7c;
+  --line: #d8e1ea;
+  --accent: #17649a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e1eef8;
+  --good: #0b6b5f;
+  --good-soft: #dcf1ed;
+  --bad: #a8123a;
+  --bad-soft: #fbe3ea;
+  --warn: #855408;
+  --warn-soft: #fbf0d9;
+  --focus: #17649a;
+
+  --radius: 8px;
+  --radius-sm: 4px;
+  --shadow: 0 1px 2px rgba(23, 34, 49, 0.08), 0 4px 14px rgba(23, 34, 49, 0.06);
+
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 40px;
+
+  --c-class0: #00796b;
+  --c-class1: #c2185b;
+  --c-train: #17649a;
+  --c-test: #9a6212;
+  --c-line: #172231;
+  --c-grid: #d8e1ea;
+}
+
+html[data-theme="dark"] .pmw {
+  --bg: #0f1720;
+  --surface: #17212c;
+  --surface-2: #1e2b39;
+  --ink: #e7edf3;
+  --ink-2: #c9d4df;
+  --muted: #9fb0c1;
+  --line: #2c3b4b;
+  --accent: #6bb7ea;
+  --accent-ink: #0b1520;
+  --accent-soft: #1a3a52;
+  --good: #4dd0bf;
+  --good-soft: #12362f;
+  --bad: #ff8aa8;
+  --bad-soft: #3d1424;
+  --warn: #f2b84b;
+  --warn-soft: #3a2c0f;
+  --focus: #ffd166;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
+
+  --c-class0: #4dd0bf;
+  --c-class1: #ff8aa8;
+  --c-train: #6bb7ea;
+  --c-test: #f2b84b;
+  --c-line: #e7edf3;
+  --c-grid: #2c3b4b;
+}

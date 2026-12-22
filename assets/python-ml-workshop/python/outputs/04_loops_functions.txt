@@ -1,0 +1,4 @@
+days read: 300
+busy days: 135
+lowest, highest, mean sales: 396.2 1322.48 804.5
+busy days if the bar were 1000: 51

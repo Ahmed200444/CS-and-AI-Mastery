@@ -1,0 +1,9 @@
+       days  mean_sales  mean_visitors
+rainy                                 
+False   257       819.3          140.8
+True     43       715.8          116.7
+weekdays only:
+rainy
+False    743.2
+True     633.4
+Name: sales_eur, dtype: float64

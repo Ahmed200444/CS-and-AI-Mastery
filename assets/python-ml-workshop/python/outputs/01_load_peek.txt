@@ -1,0 +1,6 @@
+rows, columns: (300, 11)
+  weekday  morning_visitors  sales_eur  busy
+0     Mon             110.0     719.93     0
+1     Tue             128.0     745.43     0
+2     Wed             119.0     610.98     0
+share of busy days: 0.45

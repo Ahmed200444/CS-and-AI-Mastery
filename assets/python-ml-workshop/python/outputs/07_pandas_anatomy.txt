@@ -1,0 +1,14 @@
+shape: (300, 11)
+columns: ['day_id', 'weekday', 'is_weekend', 'temp_c', 'rain_mm', 'promo', 'event', 'morning_visitors', 'sales_eur', 'busy', 'closing_receipts']
+number columns: 10 | text columns: 1
+       temp_c  morning_visitors  sales_eur
+count   282.0             291.0      300.0
+mean     16.5             137.4      804.5
+std       6.0              34.1      188.7
+min       2.9              56.0      396.2
+25%      11.5             112.0      666.5
+50%      17.2             134.0      779.0
+75%      21.5             162.5      943.8
+max      29.6             231.0     1322.5
+one column is a Series: Series
+a list of columns is a DataFrame: DataFrame

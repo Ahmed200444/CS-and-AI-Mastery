@@ -1,0 +1,3 @@
+plain                  accuracy 0.960  precision 0.667  recall 0.800
+class_weight=balanced  accuracy 0.920  precision 0.455  recall 1.000
+always-no baseline accuracy: 0.933
