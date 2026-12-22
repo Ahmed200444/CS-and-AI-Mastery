@@ -21,9 +21,28 @@ function style(){if(document.getElementById('csai-resume-style'))return;var s=do
 function courseProgressState(meta,rows){var done=completed(meta.id),count=rows.filter(function(r){return !!done[r.id]}).length,target=rows.find(function(r){return !done[r.id]})||null;return{done:done,count:count,total:rows.length,target:target,complete:rows.length>0&&count===rows.length,started:count>0}}
 function renderCourseContinue(meta,rows){if(!meta||!rows.length)return;var hero=document.querySelector('.hero');if(!hero)return;var old=document.getElementById('csai-course-continue');if(old)old.remove();var p=courseProgressState(meta,rows),box=document.createElement('div');box.id='csai-course-continue';box.className='csai-course-continue';box.setAttribute('data-csai-course-continue-box','');if(p.complete){box.innerHTML='<div class="csai-course-continue-label">Progress</div><span class="csai-course-continue-complete">✓ Course complete</span><span class="csai-course-continue-sub">'+p.count+' of '+p.total+' lessons completed.</span>'}else{var r=p.target||rows[0],hash=r.el.id||r.id,label=p.started?'Continue':'Start course',verb=p.started?'Continue':'Start';box.innerHTML='<div class="csai-course-continue-label">'+esc(label)+'</div><a class="csai-course-continue-btn" data-csai-course-continue="'+esc(r.id)+'" href="#'+encodeURIComponent(hash)+'">'+esc(verb)+' → Lesson '+(r.index+1)+': '+esc(r.title)+'</a><span class="csai-course-continue-sub">'+p.count+' of '+p.total+' lessons completed.</span>'}var status=hero.querySelector('[data-progress-status]');if(status&&status.parentNode===hero)status.insertAdjacentElement('afterend',box);else hero.appendChild(box)}
 function jumpToLesson(rows,lessonId){var r=rows.find(function(x){return x.id===lessonId||x.el.id===lessonId});if(!r)return false;if(r.el.tagName==='DETAILS')r.el.open=true;var hash=r.el.id||r.id;try{history.replaceState(null,'','#'+encodeURIComponent(hash))}catch(e){location.hash=hash}setTimeout(function(){try{r.el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){r.el.scrollIntoView()}},30);return true}
+/* Other course scripts rebuild the page for several seconds after a lesson link lands, which used to push the lesson
+   thousands of pixels away. Keep it at the top until the page is quiet, and let go as soon as the learner takes over. */
+var HOLD_STEP_MS=100,HOLD_QUIET_MS=2500,HOLD_MAX_MS=15000,HOLD_RELEASE=['wheel','touchstart','pointerdown','mousedown','keydown'];
+function holdLesson(row){
+ var started=Date.now(),lastMove=started,seen=null,timer=null;
+ function stop(){clearInterval(timer);HOLD_RELEASE.forEach(function(t){window.removeEventListener(t,stop,true)})}
+ function tick(){
+  var el=row.el,height=document.documentElement.scrollHeight,now=Date.now();
+  /* Same page height but a new position: something other than the layout scrolled (scroll bar, screen reader). */
+  if(seen&&seen.height===height&&Math.abs(window.scrollY-seen.y)>2){stop();return}
+  var before=el.getBoundingClientRect().top;
+  el.scrollIntoView({block:'start'});
+  if(Math.abs(el.getBoundingClientRect().top-before)>1)lastMove=now;
+  seen={y:window.scrollY,height:height};
+  if(now-started>HOLD_MAX_MS||(document.readyState==='complete'&&now-lastMove>HOLD_QUIET_MS))stop();
+ }
+ HOLD_RELEASE.forEach(function(t){window.addEventListener(t,stop,{capture:true,passive:true})});
+ timer=setInterval(tick,HOLD_STEP_MS);tick();
+}
 function ensureCompletionControls(meta,rows){var done=completed(meta.id);rows.forEach(function(r){var cb=r.el.querySelector('[data-complete]');if(!cb){var sum=r.el.querySelector('summary');if(!sum)return;var label=document.createElement('label');label.className='check csai-progress-check';cb=document.createElement('input');cb.type='checkbox';cb.setAttribute('data-complete','');label.appendChild(cb);label.appendChild(document.createTextNode(' Complete'));sum.appendChild(label)}cb.checked=!!done[r.id]})}
 function setupCourse(){var meta=courseMeta();if(!meta)return false;var rows=lessonRows();if(!rows.length)return false;style();ensureCompletionControls(meta,rows);renderCourseContinue(meta,rows);
- var hash=decodeURIComponent((location.hash||'').slice(1));var target=hash?rows.find(function(r){return r.el.id===hash||r.id===hash}):null;if(target){if(target.el.tagName==='DETAILS')target.el.open=true;setTimeout(function(){target.el.scrollIntoView({block:'start'})},80);saveResume(meta,rows,target.id)}else{saveResume(meta,rows,null)}
+ var hash=decodeURIComponent((location.hash||'').slice(1));var target=hash?rows.find(function(r){return r.el.id===hash||r.id===hash}):null;if(target){if(target.el.tagName==='DETAILS')target.el.open=true;setTimeout(function(){holdLesson(target)},80);saveResume(meta,rows,target.id)}else{saveResume(meta,rows,null)}
  document.addEventListener('toggle',function(e){var row=e.target&&e.target.closest&&e.target.closest('[data-lesson]');if(row&&e.target.open){var id=row.getAttribute('data-lesson');saveResume(meta,rows,id)}},true);
  document.addEventListener('change',function(e){if(!e.target.matches||!e.target.matches('[data-complete]'))return;var row=e.target.closest('[data-lesson]');if(!row)return;var lessonId=row.getAttribute('data-lesson');setLessonDone(meta.id,lessonId,e.target.checked);setTimeout(function(){saveResume(meta,rows,e.target.checked?null:lessonId);renderCourseContinue(meta,rows)},0)},true);
  document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-csai-course-continue]');if(c){var lessonId=c.getAttribute('data-csai-course-continue');if(jumpToLesson(rows,lessonId)){e.preventDefault();saveResume(meta,rows,lessonId)}return}var b=e.target.closest&&e.target.closest('[data-csai-next]');if(b)setTimeout(function(){saveResume(meta,rows,null);renderCourseContinue(meta,rows)},40)},true);
