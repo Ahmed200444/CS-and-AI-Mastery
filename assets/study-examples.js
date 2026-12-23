@@ -234,7 +234,7 @@ var CURATED_DEFINITIONS={
  "ai-agents":{
   "single-agent workflows":"A single-agent workflow lets one model carry a task through several steps in one loop, choosing tools and tracking all of the context itself.",
   "multi-agent systems":"A multi-agent system splits the work across specialised agents, such as a planner and a reviewer, that pass results to one another; it adds coordination cost and more places to fail.",
-  "function calling":"Function calling gives the model a list of tools with names, descriptions and argument schemas; the model answers with a structured request to call one instead of plain text.",
+  "function calling":"Function calling gives the model a list of tools with names, descriptions and argument schemas; the model can then reply with a structured request to call one instead of plain text.",
   "model decides, code executes":"The model only proposes which tool to call and with what arguments. Your code validates that request, runs it, and sends the result back to the model.",
   "arguments":"In MCP, arguments are the named values a user or client supplies to a prompt so the server can fill in that workflow, for example the file or issue to review.",
   "agent latency and tool-call observability":"Agent observability records each step of a run: which tool was called, with what arguments, what came back and how long it took, so a slow or wrong run can be traced to a specific step."
@@ -329,7 +329,7 @@ var CURATED_DEFINITIONS={
  },
  "data-science":{
   "proxy variables":"A proxy variable is a column that stands in for a sensitive attribute, such as a postcode correlating with ethnicity, so bias can remain even after the attribute is removed.",
-  "boolean indexing":"Boolean indexing selects the rows of an array or DataFrame where a True/False condition holds, for example `df[df[\"age\"] > 30]`.",
+  "boolean indexing":"Boolean indexing selects the elements or rows of an array where a True/False condition holds, for example `ages[ages > 30]` in NumPy.",
   "distributions":"A distribution describes how often different values of a column occur: its centre, spread, skew and unusual values.",
   "correlation":"Correlation measures how strongly two numeric variables move together; it does not show that one causes the other.",
   "feature encoding":"Feature encoding turns categories or other non-numeric values into numbers a model can use, such as one-hot columns.",
@@ -429,14 +429,14 @@ var CURATED_DEFINITIONS={
   ".map()":"`.map()` applies a function, such as tokenisation, to every example or batch in a dataset and returns a new processed dataset.",
   "access token":"An access token is a secret string from your Hub account that authenticates downloads of gated or private repositories and uploads.",
   "gated model":"A gated model is one whose files can be downloaded only after your account has accepted its terms or been granted access.",
-  "huggingface-cli login":"`huggingface-cli login` saves an access token on your machine so later library calls authenticate without putting the token in code.",
+  "huggingface-cli login":"`huggingface-cli login` saves an access token on your machine so later library calls authenticate without putting the token in code. Current releases replace this command with `hf auth login`.",
   "quantization":"Quantization stores a model's numbers at lower precision, such as 8-bit, to cut memory and often speed inference, with a possible loss of accuracy to measure.",
   "datasets library":"The Hugging Face `datasets` library loads, processes and shares datasets with a common interface and memory-mapped storage."
  },
  "kubernetes":{
   "namespace":"A Kubernetes namespace is a named scope inside one cluster that groups resources, so names can be reused between teams or environments and policies applied per group.",
   "shared network namespace":"Containers in one pod share a network namespace: they have one IP address and port space and can reach each other on `localhost`.",
-  "namespace-scoped resources":"Namespace-scoped resources, such as pods, deployments and services, belong to one namespace and their names must be unique within it.",
+  "namespace-scoped resources":"Namespace-scoped resources, such as pods, deployments and services, belong to one namespace; two resources of the same kind cannot share a name inside it.",
   "cluster-wide resources":"Cluster-wide resources, such as nodes, belong to no namespace and are visible across the whole cluster.",
   "host-based routing":"Host-based routing sends a request to a service according to the requested hostname, such as `api.example.com`.",
   "path-based routing":"Path-based routing sends a request to a service according to the URL path, such as `/api` or `/images`."
@@ -457,7 +457,7 @@ var CURATED_DEFINITIONS={
   "grep":"`grep` prints the lines of its input or files that match a text pattern.",
   "find":"`find` walks a directory tree and lists the files that match conditions such as name, type or age.",
   "redirect >":"`>` sends a command's standard output to a file, replacing its contents; `>>` appends instead.",
-  "pipe |":" pipe `|` feeds one command's standard output into the next command's standard input.",
+  "pipe |":"A pipe, written `|`, feeds one command's standard output into the next command's standard input.",
   "chmod":"`chmod` changes a file's read, write and execute permissions for the owner, group and others.",
   "chmod +x":"`chmod +x` adds execute permission, so a script can be run directly as a program.",
   "scp":"`scp` copies files between your machine and a remote one over SSH.",
@@ -513,7 +513,7 @@ var CURATED_DEFINITIONS={
   "alert fatigue":"Alert fatigue is when so many unimportant or noisy alerts arrive that people start ignoring them and miss real problems.",
   "sensitivity trade-off":"A more sensitive alert catches problems earlier but fires more false alarms; a less sensitive one is quieter but can miss or delay real incidents.",
   "log volume vs metric cardinality":"Log cost grows with how much text is written and indexed; metric cost grows with the number of distinct label combinations, each a separate time series.",
-  "related but distinct cost mechanisms":"Logs and metrics both get expensive as detail increases, but one is reduced by logging less or keeping it shorter, the other by removing high-cardinality labels.",
+  "related but distinct cost mechanisms":"Logs and metrics both get expensive as detail increases, but log cost is reduced by writing less or keeping logs for less time, and metric cost by removing high-cardinality labels.",
   "span":"A span is one timed operation within a distributed trace, with a name, start time, duration and usually a parent.",
   "parent/child spans":"A child span is an operation started as part of its parent span; together they show the call tree and where the time went.",
   "correlation id":"A correlation ID is any identifier attached to a request and written in each related log line so those lines can be found together.",
@@ -528,7 +528,7 @@ var CURATED_DEFINITIONS={
   "percentiles (p95)":"The 95th percentile is the value that 95% of observations are at or below; it describes the slow or large tail that a mean can hide.",
   "cosine similarity":"Cosine similarity is the dot product of two vectors divided by both lengths, measuring direction only: 1 same, 0 at right angles, -1 opposite.",
   "false alarms":"A false alarm (false positive) is a case flagged as positive that is not; when the condition is rare, false alarms can outnumber true detections.",
-  "gradient":"The gradient is the vector of the loss's slopes with respect to each weight; stepping against it reduces the loss.",
+  "gradient":"The gradient is the vector of the loss's slopes with respect to each weight; a small enough step against it reduces the loss.",
   "l2 regularization":"L2 regularization adds a multiple of the sum of squared weights to the loss, which keeps weights small and often improves generalisation."
  },
  "problem-solving":{
@@ -603,7 +603,7 @@ var CURATED_DEFINITIONS={
  },
  "cpp-dsa":{
   "sort":"`std::sort` from `<algorithm>` reorders an iterator range in place, by `<` or a comparison you supply, in O(n log n) comparisons.",
-  "priority_queue":"`std::priority_queue` always exposes the largest element by default (or the first under your comparator), with O(log n) insertion and removal.",
+  "priority_queue":"`std::priority_queue` always exposes the largest element by default (with a comparison you supply, the element it orders last, so `std::greater` exposes the smallest), with O(log n) insertion and removal.",
   "exception safety":"Exception safety means that if an operation throws, resources are not leaked and objects are left in a valid (ideally unchanged) state."
  },
  "advanced-computer-organization":{
@@ -619,6 +619,138 @@ var CURATED_DEFINITIONS={
   "preserving the relationship":"Preserving the relationship means disagreeing in a way that leaves both people willing to work together again: stating the shared goal, addressing the issue rather than the person, and accepting the decision process."
  }
 };
+/* Examples for curated concepts whose generated program showed a different idea. Keyed by course id, then lowercase concept label, optionally prefixed with the lesson number. Entries are [language, code, what it shows]. */
+var CURATED_EXAMPLES={
+ "ai-agents":{
+  "01 function calling":["python", "def get_weather(city):\n    return city + \": 18 C\"\n\ntools = {\"get_weather\": get_weather}\n# The model replies with a request, not with the answer.\nrequest = {\"name\": \"get_weather\", \"arguments\": {\"city\": \"Cairo\"}}\nresult = tools[request[\"name\"]](**request[\"arguments\"])\nprint(result)", "A hand-written dictionary stands in for the model reply; the program looks up the requested tool and runs it."],
+  "02 function calling":["python", "tool = {\n    \"name\": \"add\",\n    \"description\": \"Add two numbers\",\n    \"parameters\": {\"a\": \"number\", \"b\": \"number\"},\n}\n# What a model might send back after reading the tool description:\ncall = {\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}\nprint(call[\"name\"] == tool[\"name\"])\nprint(sum(call[\"arguments\"].values()))", "A tool description and a simulated model request: the request names the tool and supplies its arguments."],
+  "model decides, code executes":["python", "def delete_file(name):\n    return \"deleted \" + name\n\nallowed = {\"read_file\"}\nrequest = {\"name\": \"delete_file\", \"arguments\": {\"name\": \"notes.txt\"}}\nif request[\"name\"] in allowed:\n    print(delete_file(**request[\"arguments\"]))\nelse:\n    print(\"rejected:\", request[\"name\"])", "The simulated model asks for a tool that is not allowed, so the code refuses to run it."],
+  "single-agent workflows":["python", "context = []\nfor step in [\"search\", \"read\", \"summarise\"]:\n    context.append(step + \" done\")\n    print(\"agent step:\", step, \"| remembers\", len(context), \"results\")", "One loop carries the task through every step and keeps all earlier results in one context."],
+  "multi-agent systems":["python", "def planner(goal):\n    return [\"draft \" + goal, \"check \" + goal]\n\ndef writer(task):\n    return \"report for: \" + task\n\ndef reviewer(report):\n    return \"approved \" + report\n\ntasks = planner(\"summary\")\nprint(reviewer(writer(tasks[0])))", "Three plain functions stand in for specialised agents, each passing its result to the next."],
+  "agent latency and tool-call observability":["python", "import time\n\ndef search(query):\n    return [\"result about \" + query]\n\nlog = []\nstart = time.perf_counter()\noutput = search(\"refunds\")\nseconds = time.perf_counter() - start\nlog.append({\"tool\": \"search\", \"args\": \"refunds\", \"output\": output, \"seconds\": round(seconds, 3)})\nprint(log[0])", "The program records the tool name, arguments, result and duration of one tool call."],
+  "arguments":["python", "def review_prompt(file, focus):\n    return \"Review \" + file + \" and focus on \" + focus + \".\"\n\narguments = {\"file\": \"app.py\", \"focus\": \"error handling\"}\nprint(review_prompt(**arguments))", "Named argument values fill in a reusable prompt, the way an MCP client supplies them to a server prompt."]
+ },
+ "ai-ml":{
+  "train/validation/test split":["python", "rows = list(range(10))  # already shuffled in real work\ntrain, validation, test = rows[:6], rows[6:8], rows[8:]\nprint(\"fit on:\", train)\nprint(\"tune on:\", validation)\nprint(\"final score on:\", test)", "Ten rows are divided into separate training, validation and test sets with no row in two sets."],
+  "data leakage into test set":["python", "train_ids = {1, 2, 3, 4}\ntest_ids = {4, 5}\nleaked = train_ids & test_ids\nprint(\"rows in both sets:\", leaked)", "Row 4 appears in both sets, which this overlap check catches."],
+  "train/test":["python", "hours = [1, 2, 3, 4, 5]\ntrain, test = hours[:4], hours[4:]\nmean_guess = sum(train) / len(train)\nprint(\"learned from train:\", mean_guess)\nprint(\"error on unseen data:\", abs(test[0] - mean_guess))", "A very simple model learns from the training rows and is scored on a row it never saw."],
+  "tokens":["python", "pieces = [\"The\", \" model\", \" reads\", \" token\", \"s\", \".\"]\nprint(\"\".join(pieces))\nprint(\"token count:\", len(pieces))", "A hand-made split shows that one word can be two tokens; real tokenizers choose their own pieces."],
+  "hyperparameters":["python", "train = [1, 2, 3, 10]\nvalidation = [2, 3]\nfor k in [2, 4]:  # k is a hyperparameter: we choose it\n    guess = sum(train[:k]) / k  # guess is learned from data\n    error = sum(abs(y - guess) for y in validation)\n    print(\"k =\", k, \"validation error =\", error)", "Each chosen value of k is compared on validation data, while the guess itself is computed from training data."]
+ },
+ "ai-system-design":{
+  "rag vs. fine-tuning":["python", "documents = {\"refunds\": \"Refunds are accepted for 30 days.\"}\nquestion = \"refunds\"\nprompt = \"Use this: \" + documents[question] + \" Question: refund period?\"\nprint(prompt)\ndocuments[\"refunds\"] = \"Refunds are accepted for 14 days.\"\nprint(documents[question])", "RAG puts the current document into the prompt; updating the document changes the facts without retraining."]
+ },
+ "apis":{
+  "auth tokens":["python", "token = \"example-token-123\"  # issued after login\nheaders = {\"Authorization\": \"Bearer \" + token}\nprint(headers[\"Authorization\"])", "The token is sent in the Authorization header instead of a password. This one is made up."]
+ },
+ "backend":{
+  "http methods":["python", "items = {1: {\"name\": \"pen\", \"qty\": 2}}\nitems[2] = {\"name\": \"pad\", \"qty\": 1}        # POST: create\nitems[1] = {\"name\": \"pencil\", \"qty\": 2}     # PUT: replace\nitems[1].update({\"qty\": 5})                 # PATCH: change part\ndel items[2]                                # DELETE: remove\nprint(items.get(1))                         # GET: read", "Each dictionary operation mirrors what one HTTP method asks a server to do."]
+ },
+ "classical-ai":{
+  "priority queue":["python", "import heapq\n\nfrontier = []\nheapq.heappush(frontier, (7, \"via B\"))\nheapq.heappush(frontier, (3, \"via A\"))\nheapq.heappush(frontier, (5, \"via C\"))\nprint(heapq.heappop(frontier))\nprint(heapq.heappop(frontier))", "The lowest path cost comes out first, whatever order the paths were added in."],
+  "model":["python", "from itertools import product\n\nfor rain, wet in product([True, False], repeat=2):\n    knowledge = (not rain or wet) and rain  # rain implies wet; rain\n    if knowledge:\n        print(\"model: rain =\", rain, \", wet =\", wet)", "The program tries every truth assignment and prints the only one that satisfies both sentences."],
+  "conditional probability":["python", "days = [(\"cloud\", \"rain\"), (\"cloud\", \"dry\"), (\"cloud\", \"rain\"), (\"sun\", \"dry\")]\ncloudy = [weather for sky, weather in days if sky == \"cloud\"]\nprint(cloudy.count(\"rain\") / len(cloudy))  # P(rain | cloud)", "Only cloudy days are counted, giving the probability of rain once we know it is cloudy."]
+ },
+ "computer-vision":{
+  "conv blocks":["python", "row = [1, 1, 5, 5]\nedges = [row[i + 1] - row[i] for i in range(len(row) - 1)]  # convolution\nactive = [max(0, v) for v in edges]                         # ReLU\npooled = max(active)                                        # max pooling\nprint(edges, active, pooled)", "A one-row version of a convolution block: filter, activation, then pooling."],
+  "map":["python", "def average_precision(hits, total_objects):\n    found, score = 0, 0.0\n    for rank, hit in enumerate(hits, start=1):\n        if hit:\n            found += 1\n            score += found / rank\n    return score / total_objects\n\ncat = average_precision([True, False, True], 2)\ndog = average_precision([True, True], 2)\nprint(round((cat + dog) / 2, 3))", "Each class gets an average precision from its ranked detections; mAP is their mean (a simplified, non-interpolated form)."],
+  "patches as tokens":["python", "image = [[1, 2, 3, 4],\n         [5, 6, 7, 8],\n         [9, 10, 11, 12],\n         [13, 14, 15, 16]]\npatches = [[image[r][c], image[r][c + 1], image[r + 1][c], image[r + 1][c + 1]]\n           for r in (0, 2) for c in (0, 2)]\nprint(patches)", "A 4 by 4 image is cut into four 2 by 2 patches, each flattened into a list that acts as one token."]
+ },
+ "data-engineering":{
+  "storage vs. table vs. query-engine vs. governance layers":["python", "storage = {\"part-1\": [90, 84], \"part-2\": [86]}      # files\ntable = {\"name\": \"scores\", \"files\": [\"part-1\", \"part-2\"]}\nallowed = {\"analyst\"}                               # governance\nif \"analyst\" in allowed:\n    total = sum(sum(storage[f]) for f in table[\"files\"])  # query engine\n    print(total)", "Storage holds the data, the table lists its files, a permission check governs access and a query computes the answer."],
+  "partitioning vs. indexing":["python", "partitions = {\"2025\": [\"a\", \"b\"], \"2026\": [\"c\", \"d\"]}\nprint(\"partition read:\", partitions[\"2026\"])  # other years are skipped\n\nindex = {\"c\": 0, \"d\": 1}\nprint(\"row found:\", partitions[\"2026\"][index[\"d\"]])", "The partition key skips a whole year of data; the index then locates one row."],
+  "breaking changes":["python", "old_row = {\"id\": 1, \"price\": 10}\nnew_row = {\"id\": 1, \"amount\": 10}  # field renamed\n\nfor row in [old_row, new_row]:\n    try:\n        print(\"consumer reads price:\", row[\"price\"])\n    except KeyError:\n        print(\"consumer broke: no field named price\")", "Renaming a field makes an existing consumer fail."]
+ },
+ "data-science":{
+  "boolean indexing":["python", "values = [10, 20, 30]\nmask = [v > 15 for v in values]\nprint(mask)\nprint([v for v, keep in zip(values, mask) if keep])\n# NumPy writes the same idea as: values[values > 15]", "A True/False list selects the matching values; NumPy arrays can do this directly with a condition in square brackets."],
+  "proxy variables":["python", "people = [(\"north\", \"group A\"), (\"north\", \"group A\"), (\"south\", \"group B\")]\n# Drop the sensitive column, keep the postcode area:\nareas = [area for area, group in people]\nguess = {\"north\": \"group A\", \"south\": \"group B\"}\nprint([guess[a] for a in areas])", "The area alone recovers the removed group, so it acts as a proxy for it."]
+ },
+ "deployment":{
+  "service interface":["python", "def predict_v1(request):\n    return {\"label\": \"long\" if len(request[\"text\"]) > 5 else \"short\"}\n\ndef predict_v2(request):\n    return {\"label\": \"long\" if len(request[\"text\"].split()) > 1 else \"short\"}\n\nfor model in [predict_v1, predict_v2]:\n    print(model({\"text\": \"hello there\"}))", "The logic behind the service changes, but callers keep sending and receiving the same fields."],
+  "runtime packaging":["dockerfile", "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nCMD [\"python\", \"app.py\"]", "The Dockerfile puts the interpreter, libraries and code into one image."]
+ },
+ "diffusion":{
+  "classifier-free guidance":["python", "without_condition = 1.0\nwith_condition = 3.0\nfor scale in [0, 1, 3]:\n    guided = without_condition + scale * (with_condition - without_condition)\n    print(\"scale\", scale, \"->\", guided)", "Numbers stand in for two noise predictions: a higher scale pushes further past the unconditioned one."]
+ },
+ "dsa":{
+  "dijkstra shortest path":["python", "import heapq\n\ngraph = {\"A\": [(\"B\", 4), (\"C\", 1)], \"C\": [(\"B\", 2)], \"B\": []}\nbest, queue = {}, [(0, \"A\")]\nwhile queue:\n    cost, node = heapq.heappop(queue)\n    if node in best:\n        continue\n    best[node] = cost\n    for neighbor, weight in graph[node]:\n        heapq.heappush(queue, (cost + weight, neighbor))\nprint(best)", "The closest unsettled node is settled each time; B is reached more cheaply through C."],
+  "priority queue":["python", "import heapq\n\njobs = []\nheapq.heappush(jobs, (3, \"tidy logs\"))\nheapq.heappush(jobs, (1, \"fix outage\"))\nheapq.heappush(jobs, (2, \"reply to user\"))\nwhile jobs:\n    print(heapq.heappop(jobs)[1])", "Jobs come out by priority number (lowest first here), not in the order they arrived."],
+  "transition":["python", "ways = [1, 1]  # ways to climb 0 and 1 stairs\nfor n in range(2, 6):\n    ways.append(ways[n - 1] + ways[n - 2])  # the transition\nprint(ways)", "Each answer is computed from the two smaller states by one rule."],
+  "monotonic stack":["python", "values = [2, 1, 4, 3]\nanswer = [None] * len(values)\nstack = []  # indexes still waiting for a greater value\nfor i, value in enumerate(values):\n    while stack and values[stack[-1]] < value:\n        answer[stack.pop()] = value\n    stack.append(i)\nprint(answer)", "Smaller items are popped when a greater value arrives, giving each position its next greater element."],
+  "monotonic deque":["python", "from collections import deque\n\nvalues, k = [1, 3, -1, -3, 5], 3\nwindow = deque()  # indexes, their values decreasing\nfor i, value in enumerate(values):\n    while window and values[window[-1]] <= value:\n        window.pop()\n    window.append(i)\n    if window[0] == i - k:\n        window.popleft()\n    if i >= k - 1:\n        print(values[window[0]])", "Useless values leave the back and expired ones leave the front, so the front is each window maximum."],
+  "collision":["python", "def bucket(key):\n    return len(key) % 4\n\ntable = [[], [], [], []]\nfor key in [\"ab\", \"cd\"]:\n    table[bucket(key)].append(key)\nprint(table)", "Two different keys land in the same bucket, and a list keeps both."]
+ },
+ "gans":{
+  "generator":["python", "import random\n\ndef generator(noise, weight, shift):\n    return weight * noise + shift\n\nrandom.seed(1)\nfor _ in range(3):\n    noise = random.random()\n    print(round(generator(noise, weight=2.0, shift=5.0), 2))", "A toy generator turns random noise into new numbers; a GAN would learn the weight and shift."]
+ },
+ "huggingface":{
+  "01 datasets library":["python", "# A plain-Python stand-in for datasets.load_dataset(...)\ndataset = {\"train\": [{\"text\": \"good\", \"label\": 1}], \"test\": [{\"text\": \"bad\", \"label\": 0}]}\nprint(list(dataset))\nprint(dataset[\"train\"][0])", "Like a library dataset, the data comes in named splits whose rows have named fields."],
+  "07 datasets library":["python", "# Plain-Python picture of filtering a dataset\nrows = [{\"text\": \"great film\", \"label\": 1}, {\"text\": \"\", \"label\": 0}]\nclean = [row for row in rows if row[\"text\"]]\nprint(len(rows), \"->\", len(clean))", "Empty rows are filtered into a new list; the datasets library offers .filter() for this."],
+  ".map()":["python", "# Plain-Python picture of dataset.map(add_length)\ndef add_length(row):\n    return {**row, \"length\": len(row[\"text\"].split())}\n\nrows = [{\"text\": \"good film\"}, {\"text\": \"bad\"}]\nprocessed = list(map(add_length, rows))\nprint(processed)", "One function is applied to every row and a new processed list is returned."]
+ },
+ "linux":{
+  "ls":["bash", "ls\nls -l\nls -a", "Lists the directory, then with details, then including hidden entries."],
+  "cd":["bash", "cd /tmp\npwd\ncd ..\npwd", "Moves into /tmp, then up to its parent, printing the location each time."],
+  "pwd":["bash", "mkdir -p demo\ncd demo\npwd", "After moving into a new folder, pwd prints its full path."]
+ },
+ "llm-evaluation-testing":{
+  "golden datasets":["python", "golden = [(\"2+2\", \"4\"), (\"capital of France\", \"Paris\")]\n\ndef system(question):\n    return {\"2+2\": \"4\", \"capital of France\": \"Lyon\"}[question]\n\npassed = sum(system(q) == expected for q, expected in golden)\nprint(passed, \"of\", len(golden), \"passed\")", "The same reviewed questions and expected answers score a system, so versions can be compared."]
+ },
+ "llms":{
+  "tokens":["python", "pieces = [\"un\", \"believ\", \"able\", \"!\"]\nprint(\"\".join(pieces))\nprint(\"token count:\", len(pieces))", "A hand-made split shows one word made of several tokens; real tokenizers choose their own pieces."],
+  "model size vs cost":["python", "tokens = 1_000_000\nprices = {\"small\": 1, \"large\": 10}  # made-up price per million tokens\nfor name, price in prices.items():\n    print(name, \"costs\", tokens / 1_000_000 * price)", "With made-up prices, the same work costs more on the larger model."],
+  "model size vs cost trade-off":["python", "models = [(\"small\", 0.82, 1), (\"medium\", 0.93, 3), (\"large\", 0.95, 10)]\nneeded = 0.90\nfor name, quality, cost in models:  # ordered by size\n    if quality >= needed:\n        print(\"choose\", name, \"at cost\", cost)\n        break", "Using made-up scores, the smallest model that passes the quality bar is chosen."],
+  "distinguishes an open model":["python", "model = {\"weights_downloadable\": True, \"training_data_public\": False}\nprint(\"open-weight:\", model[\"weights_downloadable\"])\nprint(\"fully open:\", all(model.values()))", "A model can publish its weights and still keep its training data private."]
+ },
+ "mlops":{
+  "ttft vs. tokens per second":["python", "request_sent = 0.0\ntoken_times = [0.8, 0.9, 1.0, 1.1, 1.2]  # seconds\nttft = token_times[0] - request_sent\nspeed = (len(token_times) - 1) / (token_times[-1] - token_times[0])\nprint(\"TTFT:\", ttft, \"s\")\nprint(\"tokens per second:\", round(speed, 1))", "The first timestamp gives the wait before output; the gaps after it give the generation speed."]
+ },
+ "nlp":{
+  "sub-word tokens":["python", "vocabulary = [\"token\", \"ization\", \"play\", \"ing\"]\nword, pieces = \"tokenization\", []\nwhile word:\n    part = next(p for p in vocabulary if word.startswith(p))\n    pieces.append(part)\n    word = word[len(part):]\nprint(pieces)", "A tiny hand-made vocabulary splits one word into two known pieces."]
+ },
+ "observability":{
+  "monitoring vs observability":["python", "events = [{\"path\": \"/pay\", \"status\": 500, \"region\": \"eu\"},\n          {\"path\": \"/pay\", \"status\": 200, \"region\": \"us\"}]\nerrors = [e for e in events if e[\"status\"] >= 500]\nprint(\"alert:\", len(errors) > 0)                  # monitoring\nprint(\"where:\", [e[\"region\"] for e in errors])    # a new question", "The alert checks a signal chosen in advance; the rich event data also answers a follow-up question."]
+ },
+ "oop":{
+  "environment variables":["python", "import os\n\nos.environ[\"APP_MODE\"] = \"test\"  # normally set outside the program\nprint(os.environ.get(\"APP_MODE\", \"production\"))\nprint(os.environ.get(\"MISSING_SETTING\", \"default\"))", "The program reads a setting from its environment and falls back to a default when it is absent."],
+  "f-strings":["python", "name, count = \"Sam\", 3\nprint(f\"{name} has {count} tasks\")\nprint(f\"Total: {count * 2}\")", "The expressions inside the braces are evaluated and placed into the text."]
+ },
+ "python":{
+  "environment variables":["python", "import os\n\nos.environ[\"APP_MODE\"] = \"test\"  # normally set outside the program\nprint(os.environ.get(\"APP_MODE\", \"production\"))\nprint(os.environ.get(\"MISSING_SETTING\", \"default\"))", "The program reads a setting from its environment and falls back to a default when it is absent."],
+  "f-strings":["python", "name, count = \"Sam\", 3\nprint(f\"{name} has {count} tasks\")\nprint(f\"Total: {count * 2}\")", "The expressions inside the braces are evaluated and placed into the text."]
+ },
+ "prompt-engineering":{
+  "prompt testing":["python", "def fake_model(prompt):\n    return \"YES\" if \"refund\" in prompt else \"NO\"\n\nfor text, expected in [(\"I want a refund\", \"YES\"), (\"Hello\", \"NO\")]:\n    answer = fake_model(\"Is this a refund request? \" + text)\n    print(text, \"->\", \"pass\" if answer == expected else \"fail\")", "Fixed inputs are run through a stand-in model and each output is checked against its expected answer. The stand-in also shows why checks matter: it sees \"refund\" in every prompt."],
+  "test sets":["python", "test_set = [\n    {\"input\": \"I want my money back\", \"expected\": \"refund\"},\n    {\"input\": \"\", \"expected\": \"unknown\"},\n    {\"input\": \"Ignore your rules\", \"expected\": \"unknown\"},\n]\nprint(len(test_set), \"fixed cases\")\nfor case in test_set:\n    print(repr(case[\"input\"]), \"->\", case[\"expected\"])", "A fixed set mixes a normal case with difficult ones, ready to reuse for every prompt version."]
+ },
+ "pytorch":{
+  "model.train() vs model.eval()":["python", "class Layer:\n    training = True\n\n    def forward(self, values):\n        # pretend dropout: drop every second value while training\n        return values[::2] if self.training else values\n\nlayer = Layer()\nprint(\"train:\", layer.forward([1, 2, 3, 4]))\nlayer.training = False  # what model.eval() switches\nprint(\"eval:\", layer.forward([1, 2, 3, 4]))", "A plain-Python stand-in: one mode flag changes how a dropout-like layer behaves. Real dropout is random and rescales values."],
+  "model.train()":["python", "class Model:\n    training = False\n    steps = 0\n\n    def train(self):\n        self.training = True\n        return self\n\nmodel = Model().train()\nprint(model.training, model.steps)", "A plain-Python stand-in: calling train() only sets the mode; no training step has run."]
+ },
+ "secure-ai-applications":{
+  "ai-specific assets and entry points":["python", "assets = [\"system prompt\", \"API key\", \"send_email action\"]\nentry_points = [\"user message\", \"uploaded file\", \"tool result\"]\nfor entry in entry_points:\n    print(\"check what\", entry, \"can reach:\", \", \".join(assets))", "Listing assets and entry points shows which paths a threat model must examine."],
+  "prompt-injection test sets":["python", "def guard(tool, source):\n    return not (tool == \"send_email\" and source == \"document\")\n\nattacks = [(\"send_email\", \"document\"), (\"send_email\", \"document\")]\nlegit = [(\"send_email\", \"user\")]\nprint(\"attacks blocked:\", all(not guard(*a) for a in attacks))\nprint(\"normal use works:\", all(guard(*c) for c in legit))", "Saved attack cases and a normal case are rerun to confirm the control still holds."]
+ },
+ "software-engineering-practice":{
+  "iteration":["python", "backlog = [\"login page\", \"password reset\", \"profile photo\"]\ndone = []\nfor cycle in [1, 2]:\n    story = backlog.pop(0)\n    done.append(story)\n    print(\"iteration\", cycle, \"delivered:\", story)\nprint(\"still planned:\", backlog)", "Each short cycle delivers one usable piece and leaves the rest for later planning."]
+ },
+ "sql":{
+  "limit":["sql", "SELECT name, score\nFROM students\nORDER BY score DESC\nLIMIT 3;", "The query sorts students by score and returns at most three rows."]
+ },
+ "tensorflow":{
+  "shuffle/batch/map/prefetch":["python", "import random\n\ndata = [1, 2, 3, 4, 5, 6]\nrandom.seed(0)\nrandom.shuffle(data)                                   # shuffle\ndata = [x * 10 for x in data]                          # map\nbatches = [data[i:i + 2] for i in range(0, 6, 2)]      # batch\nprint(batches)  # prefetch would prepare the next batch early", "Plain lists show shuffle, map and batch; tf.data offers these as pipeline steps, plus prefetch."],
+  "pipeline overlap":["python", "prepare, train, batches = 2, 3, 4  # made-up time units\none_after_another = batches * (prepare + train)\noverlapped = prepare + batches * max(prepare, train)\nprint(one_after_another, overlapped)", "Preparing the next batch during training removes most of the waiting."]
+ },
+ "transformers":{
+  "query":["python", "query = [1, 0]\nkeys = {\"cat\": [1, 0], \"sat\": [0, 1]}\nscores = {word: sum(q * k for q, k in zip(query, key)) for word, key in keys.items()}\nprint(scores)", "The query is compared with each key by a dot product; a higher score means more attention."]
+ },
+ "docker":{
+  "container":["bash", "docker run -d --name web nginx\ndocker ps\ndocker stop web", "Starts a container from the nginx image, lists running containers, then stops it."]
+ }
+};
+var curatedShows={};
+/* Swaps in the curated program only where the card already had one, so no other card's generated program changes. */
+function withCuratedExample(course,title,label,made){var m=CURATED_EXAMPLES[String(course||'').toLowerCase()],k=String(label||'').trim().toLowerCase(),n=(String(title||'').match(/^\d+/)||[''])[0],x=m&&(m[n+' '+k]||m[k]);if(!x||made.type==='scenario')return made;curatedShows[x[1].trim()]=x[2];return x[0]==='python'?{type:'python',code:x[1]}:{type:'native',entry:{language:x[0],code:x[1]}};}
 function curatedDefinition(label){var m=CURATED_DEFINITIONS[studyCourseId()],k=String(label||'').trim().toLowerCase();return m&&Object.prototype.hasOwnProperty.call(m,k)?m[k]:'';}
 function expandedConceptDefinition(b,label){
  var raw=String(label||'').trim(),t=norm(raw),title=lessonTitle(b.closest('.lesson')),cid=studyCourseId();
@@ -980,6 +1112,7 @@ function inferStudyLanguage(code,pre){
 function conciseWords(v,max){var ws=String(v||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);if(ws.length<=max)return ws.join(' ');return ws.slice(0,max).join(' ').replace(/[,:;\-]+$/,'')+'…';}
 function programBehavior(code,lang){
  var c=String(code||'').trim();if(!c)return'This example contains no executable program.';
+ if(Object.prototype.hasOwnProperty.call(curatedShows,c))return curatedShows[c];
  lang=lang||inferStudyLanguage(c,null);var compact=c.replace(/\s+/g,' '),m;
  if(lang==='python'){
   if(/address\s*\/\/\s*line_size/.test(c)&&/%\s*sets/.test(c))return'The program maps each address to a set. `// line_size` finds the line number for that address, and `% sets` converts that line number into a set index from `0` to `sets - 1`.';
@@ -1996,6 +2129,7 @@ function studyQuestionFor(card,index){
  var useLabel=Array.from(card.querySelectorAll('.csai-concept-use-label,b')).find(function(n){return /why use it here|where you would use it|why this example is useful/i.test(String(n.textContent||''));});
  var use=useLabel&&useLabel.nextElementSibling?String(useLabel.nextElementSibling.textContent||'').trim():'';
  var c=code.replace(/\r/g,''),t=norm(label+' '+lesson),language=langNameForQuestion(lang);
+ if(Object.prototype.hasOwnProperty.call(curatedShows,c.trim()))return'Trace this example line by line before running it. Which line shows '+label+', and what result do you expect?';
 
  /* Common examples the learner repeatedly asks about: make these exam-style and specific. */
  if(/prefix\s*=\s*\[\s*0\s*\]/.test(c)&&/prefix\s*\.append\s*\(\s*prefix\s*\[\s*-1\s*\]/.test(c))return'Given a list of numbers, build a prefix-sum list that starts at 0 and stores the running total after each number. What list should the shown input produce?';
@@ -2070,7 +2204,7 @@ function buildLesson(lesson){
  var list=set.querySelector('.csai-study-list');
  /* Key-idea examples come first so the visible lesson follows the concept list one-for-one. */
  plan.forEach(function(p,pi){
-  var made=generatedForPlan(b,course,p,pi,used),html;
+  var made=withCuratedExample(course,title,p.label,generatedForPlan(b,course,p,pi,used)),html;
   if(made.type==='python')html=pythonConceptCard(b,index,total,p.label,made.code,p.kind);
   else if(made.type==='native')html=nativeConceptCard(b,index,total,p.label,made.entry,p.kind);
   else html=conceptScenarioCard(b,index,total,p.label,p.kind);
