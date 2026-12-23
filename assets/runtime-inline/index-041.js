@@ -98,7 +98,8 @@
     var l = K8S_LESSONS[k8sCurIdx];
 
     if(l.mode === 'choice'){
-      var choicesHtml = l.choices.map(function(c, i){
+      var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
         return '<button class="agent-choice-btn" id="k8schoice_'+l.id+'_'+i+'" data-act="k8sAnswer(\''+l.id+'\','+i+')">'+k8sEsc(c)+'</button>';
       }).join('');
       body.innerHTML =

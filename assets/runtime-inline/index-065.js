@@ -46,7 +46,10 @@ function toggleTheme(){ window.toggleGlobalTheme(); }
   // rendered later in the document than this script runs).
   document.addEventListener('DOMContentLoaded', function(){
     var pyApp = document.querySelector('.py-app');
-    if(pyApp && saved !== 'light'){ pyApp.setAttribute('data-theme', 'dark'); }
+    // The site-wide theme (course-practice-routing.js) decides; this older key is only kept for its own toggle.
+    var site = 'light';
+    try{ site = localStorage.getItem('cs-ai-mastery-theme') || localStorage.getItem('theme') || 'light'; }catch(e){}
+    if(pyApp){ pyApp.setAttribute('data-theme', site === 'dark' ? 'dark' : 'light'); }
     var icon = document.getElementById('themeicon'), txt = document.getElementById('themetxt');
     if(icon) icon.textContent = saved === 'light' ? '\ud83c\udf19' : '\u2600\ufe0f';
     if(txt) txt.textContent = saved === 'light' ? 'Dark mode' : 'Light mode';

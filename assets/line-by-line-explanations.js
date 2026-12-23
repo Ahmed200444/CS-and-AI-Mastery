@@ -811,7 +811,26 @@ function normalizeTeachingSource(code,lang){
  }
  return cleanCode;
 }
-function commentedCode(code,lang){var cleanCode=normalizeTeachingSource(code,lang);return explain(cleanCode,lang).map(function(r){return inlineCommentFor(r.code,r.purpose,lang);}).join('\n');}
+// Python only: for each line, true when it ends inside a triple-quoted string. Text added there would become part of the string.
+function linesEndingInsideString(lines){
+ var quote='';
+ return lines.map(function(line){
+  for(var i=0;i<line.length;i++){
+   var ch=line.charAt(i);
+   if(quote){
+    if(ch==='\\'){i++;continue;}
+    if(line.substr(i,quote.length)===quote){i+=quote.length-1;quote='';}
+   }else if(ch==='#')break;
+   else if(ch==='"'||ch==="'"){quote=line.substr(i,3)===ch+ch+ch?ch+ch+ch:ch;i+=quote.length-1;}
+  }
+  if(quote.length===1)quote='';
+  return !!quote;
+ });
+}
+function commentedCode(code,lang){
+ var cleanCode=normalizeTeachingSource(code,lang),rows=explain(cleanCode,lang),inside=lang==='python'?linesEndingInsideString(rows.map(function(r){return text(r.code);})):[];
+ return rows.map(function(r,i){return inside[i]?text(r.code):inlineCommentFor(r.code,r.purpose,lang);}).join('\n');
+}
 function commentedCodeHtml(code,lang){
  var title='Code with comments';
  var note='Learning view: each source line includes its explanation as a comment. Keep using the clean code above to run or edit.';

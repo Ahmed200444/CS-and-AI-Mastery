@@ -12,8 +12,9 @@
 
   // Extra per-feature progress keys (track checklists, *_done_ flags, pp_*, csai-*/cs-ai-* state) that are not in PLATFORM_KEYS.
   var EXTRA_KEY_RE = /^(?:csai[-_][A-Za-z0-9_.:-]+|cs-ai-[A-Za-z0-9_.:-]+|pp_[A-Za-z0-9_.:-]+|[A-Za-z0-9]+track:[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+|[A-Za-z0-9]+_done_[A-Za-z0-9_.:-]+)$/;
-  // csai-github-preferred-repo is device-specific (which repo this browser publishes to), so it is never exported/imported.
-  var EXTRA_KEY_DENY = { 'csai-core-id-migration-v1':1, 'csai-github-preferred-repo':1, 'platform_pre_import_backup_v1':1, 'platform_last_export_v1':1, 'platform_last_import_v1':1 };
+  // GitHub publishing settings, queue and history are device-specific (which repo this browser publishes to, and what it is about to publish),
+  // so they are never exported/imported: a backup file must not be able to start or redirect a publish.
+  var EXTRA_KEY_DENY = { 'csai-core-id-migration-v1':1, 'csai-github-preferred-repo':1, 'csai_github_sync_config_v2':1, 'csai_github_sync_queue_v2':1, 'csai_github_sync_history_v2':1, 'platform_pre_import_backup_v1':1, 'platform_last_export_v1':1, 'platform_last_import_v1':1 };
   // Explicitly allowed resume/activity keys (also matched by the csai[-_] pattern above; listed so they stay exported even if the pattern is tightened).
   var EXTRA_KEY_ALLOW = { 'csai_resume_v1':1, 'csai_activity_v1':1, 'csai_safe_course_progress_v1':1 };
   // Keys that would write into Object.prototype (or shadow it) if used as a dictionary key; never imported, merged or iterated.
@@ -28,6 +29,25 @@
       return o;
     }
     return v;
+  }
+  // Code Vault drafts are imported as plain text records only: known fields, safe ids and paths, never settings that change publishing.
+  var VAULT_KEY = 'csai_code_vault_v2';
+  var VAULT_TEXT = ['source','route','courseTitle','title','language','ext','suggestedPath','relativePath','content','updatedAt','lastReason','syncedAt','syncedHash','remoteSha','publishedPath','secretWarning'];
+  function safeVaultPath(p){ return p.length > 0 && p.length <= 300 && !/[\\<>"'\u0000-\u001f]/.test(p) && !/(?:^|\/)(?:\.|\/|$)/.test(p); }
+  function cleanVault(raw){
+    var parsed; try{ parsed = JSON.parse(raw); }catch(e){ return null; }
+    if(!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    var out = {}, count = 0;
+    Object.keys(parsed).forEach(function(id){
+      var r = parsed[id];
+      if(isUnsafeKey(id) || !/^[a-z0-9]{1,16}(?:-readme)*$/.test(id) || !r || typeof r !== 'object' || typeof r.content !== 'string') return;
+      var clean = { id: id };
+      VAULT_TEXT.forEach(function(f){ if(typeof r[f] === 'string') clean[f] = r[f]; });
+      ['suggestedPath','relativePath','publishedPath'].forEach(function(f){ if(clean[f] !== undefined && !safeVaultPath(clean[f])) delete clean[f]; });
+      if(r.favorite) clean.favorite = true;
+      out[id] = clean; count++;
+    });
+    return count ? JSON.stringify(out) : null;
   }
   var EXTRA_MAX_VALUE = 256 * 1024, EXTRA_MAX_TOTAL = 1536 * 1024;
   function platformKnownKeys(){
@@ -186,6 +206,7 @@
         Object.keys(parsed.extraKeys).forEach(function(k){
           var v = parsed.extraKeys[k];
           if(!isExtraKeyAllowed(k) || typeof v !== 'string' || v.length > EXTRA_MAX_VALUE || extraTotal + k.length + v.length > EXTRA_MAX_TOTAL){ skippedExtra++; return; }
+          if(k === VAULT_KEY){ v = cleanVault(v); if(v === null){ skippedExtra++; return; } }
           extraTotal += k.length + v.length; extraKeys[k] = v;
         });
         if(skippedExtra) warnings.push(skippedExtra + ' extra progress entr' + (skippedExtra === 1 ? 'y' : 'ies') + ' skipped (unknown name or too large).');

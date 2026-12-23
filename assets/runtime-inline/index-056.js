@@ -54,7 +54,8 @@
   function renderResumeLesson(){
     var body = document.getElementById('resumeLessonBody'); if(!body) return;
     var l = RESUME_LESSONS[resumeCurIdx];
-    var choicesHtml = l.choices.map(function(c, i){
+    var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
       return '<button class="agent-choice-btn" id="resumechoice_'+l.id+'_'+i+'" data-act="resumeAnswer(\''+l.id+'\','+i+')">'+resumeEsc(c)+'</button>';
     }).join('');
     body.innerHTML = '<div class="wd-lesson-head"><h2>'+trackNumBadge(resumeCurIdx+1)+resumeEsc(l.title)+'</h2></div>'

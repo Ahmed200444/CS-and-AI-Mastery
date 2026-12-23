@@ -86,7 +86,8 @@
     var l = CLOUD_LESSONS[cloudCurIdx];
 
     if(l.mode === 'choice'){
-      var choicesHtml = l.choices.map(function(c, i){
+      var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
         return '<button class="agent-choice-btn" id="cloudchoice_'+l.id+'_'+i+'" data-act="cloudAnswer(\''+l.id+'\','+i+')">'+cloudEsc(c)+'</button>';
       }).join('');
       body.innerHTML =

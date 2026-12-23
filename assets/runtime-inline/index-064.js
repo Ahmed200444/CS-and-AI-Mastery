@@ -610,13 +610,17 @@
         +body.revBox+'</div>';
     }).join('');
   }
+  /* Show answer options in a mixed order, so the position never gives the answer away. The order is fixed per question, and each
+     option keeps its original number, so saved answers still match. */
+  function optionOrder(seed,count){var h=2166136261,order=[],i,j,t;seed=String(seed||'');for(i=0;i<seed.length;i++)h=Math.imul(h^seed.charCodeAt(i),16777619);for(i=0;i<count;i++)order.push(i);for(i=count-1;i>0;i--){h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;j=(h>>>0)%(i+1);t=order[i];order[i]=order[j];order[j]=t}return order}
+  window.cxOptionOrder=optionOrder;
   function quizHTML(c){
     if(!c.quiz.length) return '<p class="cx-empty">Checkpoints for this course are still being written.</p>';
     var st=cs(c.id);
     return c.quiz.map(function(q,i){
       var answered = st.quiz[i]!==undefined;
-      var opts=q.options.map(function(o,oi){
-        var cls='cx-opt';
+      var opts=optionOrder(q.q,q.options.length).map(function(oi){
+        var o=q.options[oi], cls='cx-opt';
         if(answered){ if(oi===q.correct) cls+=' correct'; else if(st.quiz[i]===oi && oi!==q.correct) cls+=' wrong'; }
         return '<button class="'+cls+'" '+(answered?'disabled':'')+' data-act="cxAnswer(\''+c.id+'\','+i+','+oi+')">'+esc(o)+'</button>';
       }).join('');

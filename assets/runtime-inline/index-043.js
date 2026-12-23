@@ -91,7 +91,8 @@
     var l = LLMS_LESSONS[llmsCurIdx];
 
     if(l.mode === 'choice'){
-      var choicesHtml = l.choices.map(function(c, i){
+      var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
         return '<button class="agent-choice-btn" id="llmschoice_'+l.id+'_'+i+'" data-act="llmsAnswer(\''+l.id+'\','+i+')">'+llmsEsc(c)+'</button>';
       }).join('');
       body.innerHTML =

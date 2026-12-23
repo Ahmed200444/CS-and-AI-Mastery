@@ -53,7 +53,8 @@
   function renderCompanyLesson(){
     var body = document.getElementById('companyLessonBody'); if(!body) return;
     var l = COMPANY_LESSONS[companyCurIdx];
-    var choicesHtml = l.choices.map(function(c, i){
+    var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
       return '<button class="agent-choice-btn" id="companychoice_'+l.id+'_'+i+'" data-act="companyAnswer(\''+l.id+'\','+i+')">'+companyEsc(c)+'</button>';
     }).join('');
     body.innerHTML = '<div class="wd-lesson-head"><h2>'+trackNumBadge(companyCurIdx+1)+companyEsc(l.title)+'</h2></div>'

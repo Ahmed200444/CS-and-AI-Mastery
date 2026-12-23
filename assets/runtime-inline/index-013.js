@@ -105,7 +105,8 @@
       + '</div>';
 
     if(l.type === 'choice'){
-      var choicesHtml = l.choices.map(function(c, i){
+      var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
         return '<button class="agent-choice-btn" id="dockchoice_'+l.id+'_'+i+'" data-act="dockAnswer(\''+l.id+'\','+i+')">'+dockEsc(c)+'</button>';
       }).join('');
       body.innerHTML =

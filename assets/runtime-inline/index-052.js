@@ -60,7 +60,8 @@
     var body = document.getElementById('promptLessonBody'); if(!body) return;
     var l = PROMPT_LESSONS[promptCurIdx];
     if(l.mode === 'choice'){
-      var choicesHtml = l.choices.map(function(c, i){
+      var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
         return '<button class="agent-choice-btn" id="promptchoice_'+l.id+'_'+i+'" data-act="promptAnswer(\''+l.id+'\','+i+')">'+promptEsc(c)+'</button>';
       }).join('');
       body.innerHTML = '<div class="wd-lesson-head"><h2>'+trackNumBadge(promptCurIdx+1)+promptEsc(l.title)+'</h2></div>'

@@ -114,8 +114,10 @@
     }
     var qsHtml = result.questions.map(function(item, idx){
       var q = item.q;
-      var opts = q.options.map(function(o, oi){
-        return '<button class="ml-fq-opt" data-act="mlFocusAnswer('+idx+','+oi+')">'+esc2(o)+'</button>';
+      var order = window.cxOptionOrder ? window.cxOptionOrder(q.q, q.options.length) : q.options.map(function(o, oi){ return oi; });
+      var opts = order.map(function(oi){
+        var o = q.options[oi];
+        return '<button class="ml-fq-opt" data-opt="'+oi+'" data-act="mlFocusAnswer('+idx+','+oi+')">'+esc2(o)+'</button>';
       }).join('');
       return '<div class="ml-fq-q" id="mlfq_'+idx+'">'
         + '<div class="ml-fq-tag">'+esc2(item.courseTitle)+' &middot; '+esc2(item.concept)+'</div>'
@@ -135,7 +137,8 @@
     _focusSession.answered[qIdx] = optIdx;
     if(window.cxLogQuizAttempt) window.cxLogQuizAttempt(item.concept, correct);
     var opts = document.querySelectorAll('#mlfq_'+qIdx+' .ml-fq-opt');
-    opts.forEach(function(btn, oi){
+    opts.forEach(function(btn){
+      var oi = Number(btn.getAttribute('data-opt'));
       btn.disabled = true;
       if(oi === q.correct) btn.classList.add('correct');
       else if(oi === optIdx) btn.classList.add('wrong');
@@ -210,6 +213,7 @@
         + (p.hasRoadmap ? '<li>Roadmap progress included</li>' : '')
         + (p.hasSql ? '<li>SQL Mastery track progress included</li>' : '')
         + (p.hasPython ? '<li>Python Path track progress included</li>' : '')
+        + (p.extraKeyCount ? '<li>'+p.extraKeyCount+' other saved item'+(p.extraKeyCount===1?'':'s')+' (code drafts, notes and per-lesson state)</li>' : '')
       + '</ul>';
     if(v.unknownCourseIds && v.unknownCourseIds.length){
       html += '<p class="ml-import-warn">'+v.unknownCourseIds.length+' course ID'+(v.unknownCourseIds.length===1?'':'s')+' in this file '+(v.unknownCourseIds.length===1?"isn't":"aren't")+' recognized by this version of the platform (possibly renamed or removed): '

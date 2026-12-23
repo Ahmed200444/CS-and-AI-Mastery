@@ -63,7 +63,8 @@
     var body = document.getElementById('pytorchLessonBody'); if(!body) return;
     var l = PYTORCH_LESSONS[pytorchCurIdx];
     if(l.mode === 'choice'){
-      var choicesHtml = l.choices.map(function(c, i){
+      var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
         return '<button class="agent-choice-btn" id="pytorchchoice_'+l.id+'_'+i+'" data-act="pytorchAnswer(\''+l.id+'\','+i+')">'+pytorchEsc(c)+'</button>';
       }).join('');
       body.innerHTML = '<div class="wd-lesson-head"><h2>'+trackNumBadge(pytorchCurIdx+1)+pytorchEsc(l.title)+'</h2></div>'

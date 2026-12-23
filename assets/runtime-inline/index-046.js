@@ -75,7 +75,8 @@
     var body = document.getElementById('nlpLessonBody'); if(!body) return;
     var l = NLP_LESSONS[nlpCurIdx];
     if(l.mode === 'choice'){
-      var choicesHtml = l.choices.map(function(c, i){
+      var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
         return '<button class="agent-choice-btn" id="nlpchoice_'+l.id+'_'+i+'" data-act="nlpAnswer(\''+l.id+'\','+i+')">'+nlpEsc(c)+'</button>';
       }).join('');
       body.innerHTML = '<div class="wd-lesson-head"><h2>'+trackNumBadge(nlpCurIdx+1)+nlpEsc(l.title)+'</h2></div>'
