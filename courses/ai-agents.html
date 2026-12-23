@@ -106,7 +106,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># single agent: one agent with all tools, working through steps sequentially
 # multi-agent: a 'researcher' agent (search tools) hands findings to a 'writer' agent (no search tools, just writes)
 # -- more modular, but coordination between agents is itself a new source of bugs</pre>
-<div class="note"><b>Common mistake:</b> Reaching for a multi-agent architecture by default for tasks a single well-designed agent could handle — the coordination overhead and failure surface of multiple agents is a real cost, not a free upgrade.</div>
+<div class="note"><b>Common mistake:</b> Using several agents by default for a task one well-designed agent could handle. Coordination overhead and extra failure points are a real cost, not a free upgrade.</div>
 </div></details><details class="lesson" data-lesson="agent-approval-permissions">
 <summary><span class="num">06</span><span class="title">Human approval, permissions &amp; least privilege</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Design appropriate human-approval gates and permission scoping for an agent</li></ul>

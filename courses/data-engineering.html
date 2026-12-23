@@ -109,7 +109,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # delivery semantics are a SPECTRUM, not just 'streaming works':
 # at-most-once (may silently lose), at-least-once (may duplicate), exactly-once
 # (a genuinely hard-won engineering property, not a free default)</pre>
-<div class="note"><b>Common mistake:</b> Assuming &#39;exactly-once&#39; is simply how streaming systems work by default -- it&#39;s a specific, carefully-engineered property that requires deliberate design (often combined with idempotent writes or transactions) and is not automatic.</div>
+<div class="note"><b>Common mistake:</b> Assuming streaming systems give exactly-once processing by default. It needs deliberate design, often idempotent writes or transactions, and is not automatic.</div>
 </div></details><details class="lesson" data-lesson="deng-etl-elt">
 <summary><span class="num">05</span><span class="title">ETL, ELT and Choosing the Processing Location</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain ETL vs. ELT honestly, without claiming either is universally superior</li></ul>

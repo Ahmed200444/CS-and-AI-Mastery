@@ -95,7 +95,7 @@ reconstructed = decoder(z)</pre>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true">loss = reconstruction_loss(input, output) + kl_divergence(learned_distribution, standard_normal)
 # reconstruction: &#39;does the output look like the input?&#39;
 # KL term: &#39;is the latent space staying smooth/regularized, not cheating into tiny isolated spikes?&#39;</pre>
-<div class="note"><b>Common mistake:</b> Weighting the KL term too heavily — the model prioritizes a perfectly smooth latent space at the cost of blurry, low-quality reconstructions; this trade-off (sometimes tuned via a beta-VAE weighting) has to be chosen for each task.</div>
+<div class="note"><b>Common mistake:</b> Weighting the KL term too heavily, which gives a smooth latent space but blurry reconstructions. Tune the balance for each task, for example with a beta-VAE weight.</div>
 </div></details><details class="lesson" data-lesson="vae-elbo" >
 <summary><span class="num">05</span><span class="title">The evidence lower bound (ELBO)</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain what the ELBO is and why VAEs optimize it instead of the true likelihood directly</li></ul>

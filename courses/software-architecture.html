@@ -172,7 +172,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # the real critique: this is genuinely hard to unit-test, since a test can't easily
 # substitute a fake AppConfig -- code reaches for the SAME global instance no matter what.
 # often, passing the config explicitly (dependency injection) solves the same problem more testably.</pre>
-<div class="note"><b>Common mistake:</b> Reaching for Singleton by default whenever &#39;there should only be one of something&#39; -- often, achieving the SAME practical guarantee via dependency injection (create one instance, pass it to whatever needs it) is easier to test than a global singleton.</div>
+<div class="note"><b>Common mistake:</b> Using Singleton whenever there should be only one of something. Creating one instance and passing it in (dependency injection) is often easier to test than a global.</div>
 </div></details><details class="lesson" data-lesson="sa-clean-architecture">
 <summary><span class="num">11</span><span class="title">Clean architecture &amp; layering</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain the core idea behind clean/layered architecture: dependencies point inward, toward business logic</li></ul>
@@ -203,7 +203,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # monolith: simpler ops, easier local development, harder to scale ONE piece independently
 # microservices: independent scaling and deployment, but now every function call that used to
 # be free might be a network call -- with everything from the Distributed Systems course now in play</pre>
-<div class="note"><b>Common mistake:</b> Assuming microservices are automatically the &#39;more modern, better&#39; choice -- they solve specific scaling and organizational problems at a real operational cost; many well-run systems are better off as a single well-structured application.</div>
+<div class="note"><b>Common mistake:</b> Assuming microservices are automatically better. They solve particular scaling and team problems at a real operating cost; many systems do better as one well-structured app.</div>
 </div></details><details class="lesson" data-lesson="sa-reading-reviewing">
 <summary><span class="num">14</span><span class="title">Reading and reviewing real code for design</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Practice the specific questions a design-focused code review actually asks</li><li>Apply the industry-focused professional additions in a realistic company workflow: load testing, bottleneck analysis.</li></ul>

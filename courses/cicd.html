@@ -146,7 +146,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # -- it's IN production, but inactive, causing zero user-facing change
 # later: flip the flag to ON for 5% of users, watch metrics, gradually increase --
 # all WITHOUT another deployment; a problem means flipping the flag back OFF instantly</pre>
-<div class="note"><b>Common mistake:</b> Assuming deploying code and releasing a feature are the same event -- feature flags exist specifically because separating these two lets you deploy far more often (low risk, code is already there but switched off).</div>
+<div class="note"><b>Common mistake:</b> Assuming deploying code and releasing a feature are the same event. Feature flags separate them, so you can deploy often while unfinished code stays switched off.</div>
 </div></details><details class="lesson" data-lesson="cicd-pipeline-as-code">
 <summary><span class="num">09</span><span class="title">Pipeline as code</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain why defining a pipeline in a version-controlled config file is preferable to configuring it through a UI</li></ul>

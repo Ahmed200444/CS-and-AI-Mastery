@@ -80,7 +80,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 #   but a slow/down replica slows down or blocks every write
 # asynchronous replication: write returns immediately -- fast, but a leader crash
 #   right after can lose the most recent writes that hadn't replicated yet</pre>
-<div class="note"><b>Common mistake:</b> Assuming replication alone guarantees no data loss -- asynchronous replication specifically trades a small window of potential data loss for speed; that&#39;s a deliberate, named trade-off, not a free improvement.</div>
+<div class="note"><b>Common mistake:</b> Assuming replication alone guarantees no data loss. Asynchronous replication accepts a small window of possible loss in exchange for speed, which is a deliberate trade-off.</div>
 </div></details><details class="lesson" data-lesson="ds-partitioning">
 <summary><span class="num">03</span><span class="title">Partitioning &amp; consistent hashing</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain why systems partition data and how consistent hashing minimizes reshuffling when nodes change</li></ul>
@@ -215,7 +215,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # BUT: 'how do I make this system work correctly WHEN (not if) something fails?'
 # every technique in this course -- replication, retries, circuit breakers, idempotency --
 # is a specific answer to a specific way something fails</pre>
-<div class="note"><b>Common mistake:</b> Treating failure-handling as something to add &#39;later, if there&#39;s time&#39; -- retrofitting resilience into a system designed only for the happy path is far harder than designing for failure from the start.</div>
+<div class="note"><b>Common mistake:</b> Treating failure handling as something to add later. Retrofitting resilience into a system built only for the happy path is far harder than designing for it from the start.</div>
 </div></details><details class="lesson" data-lesson="dist-consensus-raft-paxos">
 <summary><span class="num">16</span><span class="title">Consensus fundamentals: Raft &amp; Paxos</span><label class="check"><input data-complete="" type="checkbox"> Complete</input></label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain why distributed systems need consensus and the high-level roles of leader election, log replication, and quorums</li></ul>

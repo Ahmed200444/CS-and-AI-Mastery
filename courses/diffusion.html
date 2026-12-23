@@ -139,7 +139,7 @@ noise -&gt; [denoise step] x N (N is tunable: fewer steps = faster but lower qua
 # prompt -&gt; [content filter] -&gt; generation -&gt; [output image filter] -&gt; [watermark/metadata] -&gt; user
 # both prompt AND output are checked -- filtering only the prompt misses cases
 # where a benign prompt still produces disallowed output content</pre>
-<div class="note"><b>Common mistake:</b> Filtering only the input prompt and assuming that&#39;s sufficient — a seemingly benign prompt can still occasionally produce disallowed output content, so real systems check the OUTPUT too, not only the input.</div>
+<div class="note"><b>Common mistake:</b> Filtering only the input prompt. A harmless-looking prompt can still produce disallowed output, so real systems check the output as well as the input.</div>
 </div></details><details class="lesson" data-lesson="diffusion-ddpm" >
 <summary><span class="num">09</span><span class="title">DDPM: the foundational diffusion paper</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain what DDPM specifically established for diffusion models</li></ul>

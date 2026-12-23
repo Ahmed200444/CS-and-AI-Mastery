@@ -92,7 +92,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # full configuration&#39; -- a sufficiently crafted attempt can sometimes succeed
 # despite the stated instruction, since both are processed by the SAME model
 # -- real containment must exist OUTSIDE the model, at the application layer</pre>
-<div class="note"><b>Common mistake:</b> Treating a well-worded system prompt as sufficient protection against direct injection -- it helps state intent, but genuine containment requires application-layer controls (authorization checks, limited tool permissions, validation) that the model cannot talk its way around.</div>
+<div class="note"><b>Common mistake:</b> Treating a well-worded system prompt as protection against injection. Containment needs application controls the model cannot talk around: authorization, limits, validation.</div>
 </div></details><details class="lesson" data-lesson="sai-indirect-prompt-injection" >
 <summary><span class="num">04</span><span class="title">Indirect Prompt Injection</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain why retrieved or external content is not automatically trustworthy, even though it was not directly typed by the user</li></ul>
@@ -115,7 +115,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # jailbreak: a MODEL-level problem -- can the model&#39;s own built-in safety
 # training be bypassed? -- a well-architected application can still sit on
 # top of a jailbreakable model, and vice versa; both need independent defense</pre>
-<div class="note"><b>Common mistake:</b> Treating prompt-injection defenses and jailbreak resistance as the same problem, solved by the same fix -- they operate at different layers (application architecture vs. the model's own safety behaviour).</div>
+<div class="note"><b>Common mistake:</b> Treating prompt injection and jailbreaks as one problem with one fix. They sit at different layers: application architecture versus the model's own safety behaviour.</div>
 </div></details><details class="lesson" data-lesson="sai-rag-security" >
 <summary><span class="num">06</span><span class="title">Securing RAG Against Malicious Content</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Apply untrusted-content principles specifically to RAG, without re-teaching RAG&#39;s own chunking/embedding mechanics</li></ul>
@@ -139,7 +139,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # model OUTPUT -&gt; application logic (frequently the most under-defended one)
 # application -&gt; tool/API (where real-world actions actually happen)
 # application -&gt; logs (a boundary too -- sensitive data can leak here as well)</pre>
-<div class="note"><b>Common mistake:</b> Only defending the user-facing input boundary while treating model output, retrieval, and logging as automatically safe -- a complete AI application has multiple trust boundaries, and the same checks do not cover all of them.</div>
+<div class="note"><b>Common mistake:</b> Defending only user input while treating model output, retrieval and logs as safe. An AI application has several trust boundaries, and they need different checks.</div>
 </div></details><details class="lesson" data-lesson="sai-model-suggests-app-authorizes" >
 <summary><span class="num">08</span><span class="title">The Model Suggests; the Application Authorizes</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>State and apply the course&#39;s central principle: natural-language model output cannot replace a permission check</li></ul>
@@ -163,7 +163,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # 3. authorization: independent of validation -- is THIS caller allowed to do THIS?
 # 4. execution: only after all three pass
 # a well-formed, schema-valid action can still FAIL authorization -- these are not the same check</pre>
-<div class="note"><b>Common mistake:</b> Treating schema validation as sufficient on its own, without a separate authorization check -- a perfectly well-formed, schema-valid action can still be something this specific caller is not allowed to perform.</div>
+<div class="note"><b>Common mistake:</b> Treating schema validation as enough without an authorization check. A schema-valid action can still be one this particular caller is not allowed to perform.</div>
 </div></details><details class="lesson" data-lesson="sai-least-privilege-allowlists" >
 <summary><span class="num">10</span><span class="title">Least Privilege and Tool Allowlists</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Design task-scoped, minimal tool permissions for an AI agent, extending AI Agents&#39; own concept into enforcement</li></ul>

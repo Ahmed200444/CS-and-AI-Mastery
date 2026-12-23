@@ -86,7 +86,7 @@ query -&gt; embed -&gt; top-k similar -&gt; LLM(query+chunks)</pre>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true">chunk_embedding = embed_model.encode(chunk_text)   # e.g. a 768-dimension vector
 vector_db.insert(chunk_id, chunk_embedding, metadata={'source': doc_name})
 # later: find chunks whose embeddings are CLOSEST to the query's embedding</pre>
-<div class="note"><b>Common mistake:</b> Assuming any database can efficiently do this kind of similarity search at scale — specialized indexing structures (like HNSW) are what make searching millions of vectors fast; this is why a plain row-by-row scan stops being practical as the collection grows.</div>
+<div class="note"><b>Common mistake:</b> Assuming any database can search millions of vectors quickly. Specialized indexes such as HNSW make that fast; a plain row-by-row scan stops being practical as data grows.</div>
 </div></details><details class="lesson" data-lesson="rag-search-filtering-transform">
 <summary><span class="num">04</span><span class="title">Similarity search, metadata filtering &amp; query transformation</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Combine semantic search with metadata filters and query rewriting</li></ul>
