@@ -135,8 +135,8 @@ tokenized = dataset.map(lambda x: tokenizer(x[&#39;text&#39;], truncation=True),
 </div></details><details class="lesson" data-lesson="hf-auth-gated" >
 <summary><span class="num">08</span><span class="title">Authentication, access tokens &amp; gated models</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Authenticate with the Hub and access gated models correctly</li></ul>
-<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Some models on the Hub are gated -- you must accept a license agreement on the model&#39;s page before you&#39;re allowed to download it (common for newer, more powerful models like Llama). Authenticating with an access token (via `huggingface-cli login` or passing a token directly) is required both for gated models and for uploading your own models/datasets.</p></section>
-<h3>Key concepts</h3><div class="meta"><span class="pill">access token</span><span class="pill">gated model</span><span class="pill">huggingface-cli login</span></div>
+<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Some models on the Hub are gated -- you must accept a license agreement on the model&#39;s page before you&#39;re allowed to download it (common for newer, more powerful models like Llama). Authenticating with an access token (via `hf auth login` or passing a token directly) is required both for gated models and for uploading your own models/datasets.</p></section>
+<h3>Key concepts</h3><div class="meta"><span class="pill">access token</span><span class="pill">gated model</span><span class="pill">hf auth login</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true">from huggingface_hub import login
 login(token=&#39;hf_...&#39;)  # or set the HF_TOKEN environment variable
 

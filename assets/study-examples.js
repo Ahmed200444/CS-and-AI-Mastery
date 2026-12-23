@@ -429,7 +429,7 @@ var CURATED_DEFINITIONS={
   ".map()":"`.map()` applies a function, such as tokenisation, to every example or batch in a dataset and returns a new processed dataset.",
   "access token":"An access token is a secret string from your Hub account that authenticates downloads of gated or private repositories and uploads.",
   "gated model":"A gated model is one whose files can be downloaded only after your account has accepted its terms or been granted access.",
-  "huggingface-cli login":"`huggingface-cli login` saves an access token on your machine so later library calls authenticate without putting the token in code. Current releases replace this command with `hf auth login`.",
+  "hf auth login":"`hf auth login` saves an access token on your machine so later library calls authenticate without putting the token in code. Older releases call this command `huggingface-cli login`.",
   "quantization":"Quantization stores a model's numbers at lower precision, such as 8-bit, to cut memory and often speed inference, with a possible loss of accuracy to measure.",
   "datasets library":"The Hugging Face `datasets` library loads, processes and shares datasets with a common interface and memory-mapped storage."
  },
@@ -2024,35 +2024,35 @@ function diverseNativeExampleFor(course,topic,seed){
  }
  if(course==='web-dev'||course==='frontend-dev'){
   var w=[
-   {language:'html',code:'<main>\\n  <h1>Course dashboard</h1>\\n  <p>3 of 5 lessons complete</p>\\n</main>'},
-   {language:'html',code:'<form>\\n  <label for="email">Email</label>\\n  <input id="email" type="email" required>\\n  <button>Join</button>\\n</form>'},
-   {language:'javascript',code:'const scores = [72, 88, 91];\\nconsole.log(scores.filter(score => score >= 80));'},
+   {language:'html',code:'<main>\n  <h1>Course dashboard</h1>\n  <p>3 of 5 lessons complete</p>\n</main>'},
+   {language:'html',code:'<form>\n  <label for="email">Email</label>\n  <input id="email" type="email" required>\n  <button>Join</button>\n</form>'},
+   {language:'javascript',code:'const scores = [72, 88, 91];\nconsole.log(scores.filter(score => score >= 80));'},
    {language:'javascript',code:'document.querySelector("#save").addEventListener("click", () => console.log("saved"));'},
-   {language:'css',code:'.cards {\\n  display: grid;\\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\\n  gap: 1rem;\\n}'},
-   {language:'css',code:'.button:focus-visible {\\n  outline: 3px solid currentColor;\\n  outline-offset: 2px;\\n}'},
-   {language:'html',code:'<nav aria-label="Main navigation">\\n  <a href="#learn">Learn</a>\\n  <a href="#practice">Practice</a>\\n</nav>'},
-   {language:'javascript',code:'const prices = [10, 20, 30];\\nconsole.log(prices.reduce((sum, price) => sum + price, 0));'}
+   {language:'css',code:'.cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 1rem;\n}'},
+   {language:'css',code:'.button:focus-visible {\n  outline: 3px solid currentColor;\n  outline-offset: 2px;\n}'},
+   {language:'html',code:'<nav aria-label="Main navigation">\n  <a href="#learn">Learn</a>\n  <a href="#practice">Practice</a>\n</nav>'},
+   {language:'javascript',code:'const prices = [10, 20, 30];\nconsole.log(prices.reduce((sum, price) => sum + price, 0));'}
   ]; return w[m];
  }
  var banks={
   git:[
-   'git status\\ngit add src/app.py\\ngit commit -m "Add input validation"',
-   'git switch -c feature/readme\\ngit switch main\\ngit merge feature/readme',
-   'git diff\\ngit diff --staged\\ngit show HEAD',
-   'git log --oneline --graph --all\\ngit revert <commit-sha>\\ngit status',
-   'git restore --staged config.json\\ngit status',
-   'git branch -vv\\ngit remote -v',
-   'git stash push -m "wip"\\ngit stash list\\ngit stash pop',
-   'git fetch origin\\ngit log HEAD..origin/main --oneline'
+   'git status\ngit add src/app.py\ngit commit -m "Add input validation"',
+   'git switch -c feature/readme\ngit switch main\ngit merge feature/readme',
+   'git diff\ngit diff --staged\ngit show HEAD',
+   'git log --oneline --graph --all\ngit revert <commit-sha>\ngit status',
+   'git restore --staged config.json\ngit status',
+   'git branch -vv\ngit remote -v',
+   'git stash push -m "wip"\ngit stash list\ngit stash pop',
+   'git fetch origin\ngit log HEAD..origin/main --oneline'
   ],
   linux:[
-   'pwd\\nls -lah\\ncd projects',
+   'pwd\nls -lah\ncd projects',
    'grep -i "error" app.log | sort | uniq -c',
-   'find . -type f -name "*.py"\\nchmod u+x script.sh',
-   'ps aux | grep python\\ntail -f app.log',
-   'mkdir -p backups\\ncp config.json backups/config.json',
-   'head -n 5 data.csv\\ntail -n 5 data.csv',
-   'du -sh .\\ndf -h',
+   'find . -type f -name "*.py"\nchmod u+x script.sh',
+   'ps aux | grep python\ntail -f app.log',
+   'mkdir -p backups\ncp config.json backups/config.json',
+   'head -n 5 data.csv\ntail -n 5 data.csv',
+   'du -sh .\ndf -h',
    'printf "python\\\\nsql\\\\npython\\\\n" | sort | uniq'
   ],
   networking:[
