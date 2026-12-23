@@ -222,7 +222,7 @@ var CURATED_DEFINITIONS={
   "environment variables":"Environment variables are named values provided by the operating system or runtime that a program reads when it runs, so settings and secrets can differ between machines without changing the code."
  },
  "databases":{
-  "connection strings":"A connection string is the text a program hands a database driver to say how to connect: typically the host, port, database name, user, password and options, for example `postgresql://user:password@host:5432/dbname`. Keep real ones out of source control.",
+  "connection strings":"A connection string is the text a program hands a database driver to say how to connect: typically the host, port, database name, user, password and options, often written as a URL that starts with `postgresql://`. Keep real ones out of source control.",
   "index":"A database index is a separate structure, commonly a B-tree, that lets the database find rows by a column without scanning the table; it speeds reads but takes space and slows writes.",
   "commit":"A database commit makes all of a transaction's changes permanent and visible to others; before it, they can still be rolled back.",
   "not null":"NOT NULL rejects any row that leaves the column without a value.",
