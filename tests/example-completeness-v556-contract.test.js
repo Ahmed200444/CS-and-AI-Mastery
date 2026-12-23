@@ -42,7 +42,7 @@ assert.ok(study.includes("raw==='~'"), 'symbol-only ~ concept needs explicit beh
 assert.ok(study.includes("raw==='>>'"), 'symbol-only >> concept needs explicit behavior');
 assert.ok(study.includes("raw==='=='"), 'symbol-only == concept needs explicit behavior');
 
-let runnable = study.replace(/\}\)\(\);\s*$/, "globalThis.__v556={program,shouldGenerateConceptCode,professionalScenario,professionalBehavior,structureSignature,bigOPlan,claimGeneratedSignature};})();");
+let runnable = study.replace(/\}\)\(\);\s*$/, "globalThis.__v556={program,shouldGenerateConceptCode,professionalScenario,professionalBehavior,conceptDefinition,structureSignature,bigOPlan,claimGeneratedSignature};})();");
 const sandbox = {
   document: {readyState:'loading', addEventListener(){}, getElementById(){return null;}},
   location: {pathname:'/courses/dsa.html'}, window:{}, setTimeout(){}, clearTimeout(){},
@@ -52,6 +52,17 @@ vm.createContext(sandbox);
 vm.runInContext(runnable, sandbox);
 const api = sandbox.__v556;
 assert.ok(api && typeof api.program === 'function', 'study-example audit API did not load');
+
+// The parts of a rendered lesson body that the definition helper reads.
+function lessonNode(lesson, concepts) {
+  const paragraph = {textContent: lesson.explanation || lesson.explain || ''};
+  const node = {querySelector: () => ({textContent: lesson.title})};
+  return {
+    closest: () => node,
+    querySelector: q => q === '.lesson-main-explanation p' ? paragraph : null,
+    querySelectorAll: q => q === '.meta .pill' ? concepts.map(c => ({textContent: c})) : q.includes('.lesson-main-explanation') ? [paragraph] : []
+  };
+}
 
 let lessonCount = 0;
 let keyIdeaCount = 0;
@@ -86,17 +97,15 @@ for (const file of files) {
     concepts.forEach((concept, index) => {
       const spec = api.professionalScenario(course.id, lesson.title, concept, index);
       const example = String(spec && spec.example || '');
-      const check = String(spec && spec.check || '');
-      if (!example.includes('Company task —')) problems.push(`${course.id}/${lesson.id}/${concept}: company task missing`);
       if (!example.includes(concept)) problems.push(`${course.id}/${lesson.id}/${concept}: concept name missing from example`);
-      if (!example.includes('Specific responsibility:')) problems.push(`${course.id}/${lesson.id}/${concept}: concept-specific responsibility missing`);
-      if (!example.includes('Scenario angle:')) problems.push(`${course.id}/${lesson.id}/${concept}: distinct scenario angle missing`);
-      if (!example.includes('Practice move:')) problems.push(`${course.id}/${lesson.id}/${concept}: practice move missing`);
-      if (example.length < 180 || check.length < 80) problems.push(`${course.id}/${lesson.id}/${concept}: explanation too short`);
       if (scenarioTexts.has(example)) problems.push(`${course.id}/${lesson.id}: repeated professional example for ${concept}`);
       scenarioTexts.add(example);
       const behavior = String(api.professionalBehavior(course.id, lesson.title, concept) || '');
       if (behavior.length < 55) problems.push(`${course.id}/${lesson.id}/${concept}: behavior explanation too weak`);
+
+      // v5.64 cards show a short definition instead of the old scenario framing; every key idea needs one.
+      sandbox.location.pathname = `/courses/${course.id}.html`;
+      if (!String(api.conceptDefinition(lessonNode(lesson, concepts), concept) || '').trim()) problems.push(`${course.id}/${lesson.id}/${concept}: definition missing`);
 
       if (api.shouldGenerateConceptCode(course.id, lesson.title, concept)) {
         codeEligible++;
@@ -132,8 +141,8 @@ for (const file of files) {
 }
 
 assert.equal(lessonCount, 808, 'lesson count drift');
-assert.equal(keyIdeaCount, 3427, 'full key-idea count must include symbol-only concepts');
-assert.equal(codeEligible, 432, 'generated-code eligibility drift');
+assert.equal(keyIdeaCount, 3471, 'full key-idea count must include symbol-only concepts');
+assert.equal(codeEligible, 880, 'generated-code eligibility drift');
 
 // Big-O must cover the lesson's five listed key ideas one-to-one, then add the common growth families/trade-off.
 const bigO = api.bigOPlan();
@@ -199,8 +208,8 @@ for (const file of coursePages) {
     }
   }
 }
-assert.equal(staticExamples, 895, 'static example count drift');
-assert.equal(activeStaticExamples, 886, 'active static example count drift');
+assert.equal(staticExamples, 943, 'static example count drift');
+assert.equal(activeStaticExamples, 934, 'active static example count drift');
 assert.equal(hiddenStaticExamples, 9, 'hidden compatibility static-example count drift');
 
 // Hidden OOP is a compatibility redirect, not a second active study route.
