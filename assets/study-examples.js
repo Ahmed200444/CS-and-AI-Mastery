@@ -1629,6 +1629,8 @@ function professionalScenario(course,title,c,index){
 function shouldGenerateConceptCode(course,title,label){
  var cid=String(course||'').toLowerCase();
  if(!courseAllowsGeneratedPython(cid))return false;
+ /* A terminal command: a generated Python program would not demonstrate it. */
+ if(String(label||'').trim().toLowerCase()==='hf auth login')return false;
  var direct=String(program(label,3,cid)||'').trim();
  return !!direct&&!/^concept\s*=/.test(direct);
 }
