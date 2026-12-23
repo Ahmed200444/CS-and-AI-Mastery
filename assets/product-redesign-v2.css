@@ -247,3 +247,15 @@ html[data-theme="dark"] .sql-app .tutor{background:#2a1b1e}
 html[data-theme="dark"] .sql-app .ghost:hover{background:#22303d}
 html[data-theme="dark"] .sql-app .wbar{background:#2c3a49}
 .sql-app .diffbox .lab{background:#a9541b!important}
+
+/* Keep SQL practice text inside its cards on narrow phones. Result tables scroll separately. */
+@media (max-width: 480px) {
+  #sqlTrack .jr2grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #sqlTrack .jr2box,
+  #sqlTrack .qtext {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
