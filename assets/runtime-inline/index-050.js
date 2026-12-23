@@ -60,7 +60,8 @@
     var body = document.getElementById('diffLessonBody'); if(!body) return;
     var l = DIFF_LESSONS[diffCurIdx];
     if(l.mode === 'choice'){
-      var choicesHtml = l.choices.map(function(c, i){
+      var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
         return '<button class="agent-choice-btn" id="diffchoice_'+l.id+'_'+i+'" data-act="diffAnswer(\''+l.id+'\','+i+')">'+diffEsc(c)+'</button>';
       }).join('');
       body.innerHTML = '<div class="wd-lesson-head"><h2>'+trackNumBadge(diffCurIdx+1)+diffEsc(l.title)+'</h2></div>'

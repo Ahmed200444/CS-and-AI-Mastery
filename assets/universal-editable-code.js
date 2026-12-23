@@ -86,8 +86,10 @@ function explainedCode(raw,lang){
  if(!api||typeof api.commentedCode!=='function')return String(raw||'');
  return api.commentedCode(String(raw||''),lang);
 }
+/* An editor that holds the learner's own saved code must show it exactly as saved: no added comments, no rewritten lines. */
+function isLearnerDraft(node){return !!(node&&node.getAttribute&&node.getAttribute('data-learner-draft')==='1');}
 function applyInlineComments(node){
- if(!node||node.dataset.csaiInlineComments==='1')return false;
+ if(!node||isLearnerDraft(node)||node.dataset.csaiInlineComments==='1')return false;
  var api=window.CSAILineExplainer;
  if(!api||typeof api.commentedCode!=='function')return false;
  var raw=originals.get(node);
@@ -223,7 +225,7 @@ function enhancePre(pre){
 }
 function enhanceTextarea(area){
  if(area.dataset.csaiEditableCode==='1')return;
- var raw=area.value||'',lang=languageFor(area);raw=normalizeCoursePreamble(raw,lang);if(area.value!==raw)area.value=raw;originals.set(area,raw);
+ var raw=area.value||'';if(!isLearnerDraft(area)){raw=normalizeCoursePreamble(raw,languageFor(area));if(area.value!==raw)area.value=raw;}originals.set(area,raw);
  area.dataset.csaiEditableCode='1';
  area.dataset.csaiAutoIndent='1';
  if(area.hasAttribute('readonly'))area.removeAttribute('readonly');

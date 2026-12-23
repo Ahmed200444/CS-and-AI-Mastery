@@ -60,7 +60,8 @@
     var body = document.getElementById('vaesLessonBody'); if(!body) return;
     var l = VAES_LESSONS[vaesCurIdx];
     if(l.mode === 'choice'){
-      var choicesHtml = l.choices.map(function(c, i){
+      var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
         return '<button class="agent-choice-btn" id="vaeschoice_'+l.id+'_'+i+'" data-act="vaesAnswer(\''+l.id+'\','+i+')">'+vaesEsc(c)+'</button>';
       }).join('');
       body.innerHTML = '<div class="wd-lesson-head"><h2>'+trackNumBadge(vaesCurIdx+1)+vaesEsc(l.title)+'</h2></div>'

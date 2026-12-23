@@ -200,3 +200,50 @@ html.csai-unified-design .editor-shell{border-radius:14px!important;box-shadow:0
   html.csai-unified-design #coursesTrack .cx-toolbar{grid-template-columns:1fr!important}
   html.csai-unified-design #coursesTrack .cx-cat-head{padding:21px 18px 18px!important}
 }
+
+/* SQL track: the page switches its own background with the site theme, so its text and boxes must switch too.
+   Light: the sidebar is light, so its text is dark. Dark: note, example and question boxes get dark surfaces. */
+html[data-theme="light"] .sql-app .sidebar,
+html[data-theme="light"] .sql-app .sidebar .navlist a,
+html[data-theme="light"] .sql-app .sidebar .side-btn,
+html[data-theme="light"] .sql-app .sidebar .brand{color:#1f3834}
+html[data-theme="light"] .sql-app .sidebar .brand small,
+html[data-theme="light"] .sql-app .sidebar .side-h,
+html[data-theme="light"] .sql-app .sidebar .navlist .grp,
+html[data-theme="light"] .sql-app .sidebar .chk .st,
+html[data-theme="light"] .sql-app .sidebar .reset{color:#476a63}
+html[data-theme="light"] .sql-app .sidebar span[style*="#7fb8ae"],
+html[data-theme="light"] .sql-app .sidebar span[style*="127, 184, 174"]{color:#476a63!important}
+html[data-theme="light"] .sql-app .sidebar .chk .yes{color:#17694a}
+html[data-theme="light"] .sql-app .sidebar .navlist a:hover,
+html[data-theme="light"] .sql-app .sidebar .side-btn,
+html[data-theme="light"] .sql-app .sidebar .side-btn:hover{background:#e6f1ee}
+html[data-theme="light"] .sql-app .sidebar .side-btn,
+html[data-theme="light"] .sql-app .sidebar .reset{border-color:#b9d3cd}
+html[data-theme="light"] .sql-app .sidebar .mbar{background:#d3e4df}
+html[data-theme="dark"] .sql-app{
+  --bg:#0f1720;--panel:#17212c;--ink:#edf3f8;--sub:#a9b6c6;--line:#2c3a49;
+  --accent:#2fb3a5;--accent-soft:#12302f;--accent-ink:#8fe0d5;
+  --out-bg:#12232a;--out-line:#2b5751;--note-bg:#2a2414;--note-line:#5b4c22;
+  --ok-bg:#12291d;--ok-line:#2f6b47;--ok-ink:#93dfb1;--bad-bg:#2f1a1d;--bad-line:#74393f;--bad-ink:#f5a9a9;
+  --blue-bg:#152439;--blue-line:#33527f;--blue-ink:#bcd4f8;
+  --my-bg:#14243a;--my-line:#33527f;--lite-bg:#221b36;--lite-line:#51407c;
+}
+html[data-theme="dark"] .sql-app code{background:#263341}
+html[data-theme="dark"] .sql-app pre code{background:none}
+html[data-theme="dark"] .sql-app th{background:#1e2a37}
+html[data-theme="dark"] .sql-app .why{border-color:#27564f;border-left-color:var(--accent)}
+html[data-theme="dark"] .sql-app .analogy{background:#211a30;border-color:#4a3a6a;border-left-color:#9b6dd6}
+html[data-theme="dark"] .sql-app .analogy .tag{color:#cdb2f3}
+html[data-theme="dark"] .sql-app .note b,
+html[data-theme="dark"] .sql-app .status-loading{color:#ecc877}
+html[data-theme="dark"] .sql-app .diffbox{background:#2d2017;border-color:#6b4527;border-left-color:#d97a3a}
+html[data-theme="dark"] .sql-app details,
+html[data-theme="dark"] .sql-app .hint,
+html[data-theme="dark"] .sql-app .sol,
+html[data-theme="dark"] .sql-app .dash,
+html[data-theme="dark"] .sql-app .toolbar select{background:#1b2632;color:var(--ink)}
+html[data-theme="dark"] .sql-app .tutor{background:#2a1b1e}
+html[data-theme="dark"] .sql-app .ghost:hover{background:#22303d}
+html[data-theme="dark"] .sql-app .wbar{background:#2c3a49}
+.sql-app .diffbox .lab{background:#a9541b!important}

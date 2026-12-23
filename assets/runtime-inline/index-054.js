@@ -62,7 +62,8 @@
     var body = document.getElementById('tfLessonBody'); if(!body) return;
     var l = TF_LESSONS[tfCurIdx];
     if(l.mode === 'choice'){
-      var choicesHtml = l.choices.map(function(c, i){
+      var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
         return '<button class="agent-choice-btn" id="tfchoice_'+l.id+'_'+i+'" data-act="tfAnswer(\''+l.id+'\','+i+')">'+tfEsc(c)+'</button>';
       }).join('');
       body.innerHTML = '<div class="wd-lesson-head"><h2>'+trackNumBadge(tfCurIdx+1)+tfEsc(l.title)+'</h2></div>'

@@ -54,7 +54,8 @@
   function renderGenaiLesson(){
     var body = document.getElementById('genaiLessonBody'); if(!body) return;
     var l = GENAI_LESSONS[genaiCurIdx];
-    var choicesHtml = l.choices.map(function(c, i){
+    var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
       return '<button class="agent-choice-btn" id="genaichoice_'+l.id+'_'+i+'" data-act="genaiAnswer(\''+l.id+'\','+i+')">'+genaiEsc(c)+'</button>';
     }).join('');
     body.innerHTML = '<div class="wd-lesson-head"><h2>'+trackNumBadge(genaiCurIdx+1)+genaiEsc(l.title)+'</h2></div>'

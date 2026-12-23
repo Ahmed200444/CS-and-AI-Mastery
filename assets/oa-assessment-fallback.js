@@ -15,7 +15,7 @@ function saveDraft(k,v){try{localStorage.setItem(DRAFT+k,v)}catch(e){}}
 function getDraft(k){try{return localStorage.getItem(DRAFT+k)||''}catch(e){return''}}
 function removeDraft(k){try{localStorage.removeItem(DRAFT+k)}catch(e){}}
 function mark(task){var solved=task.querySelector('[data-solved]');if(solved)solved.textContent='✓ solved';task.dispatchEvent(new CustomEvent('csai-oa-fallback-updated',{bubbles:true}))}
-function restore(){Array.prototype.forEach.call(section.querySelectorAll('.oa-task'),function(task,i){var ed=task.querySelector('[data-editor]'),saved=getDraft(key(task,i));if(ed&&saved)ed.value=saved})}
+function restore(){Array.prototype.forEach.call(section.querySelectorAll('.oa-task'),function(task,i){var ed=task.querySelector('[data-editor]'),saved=getDraft(key(task,i));if(ed&&saved){ed.value=saved;ed.setAttribute('data-learner-draft','1')}})}
 section.addEventListener('input',function(e){if(!e.target.matches('[data-csai-oa-python-editor]'))return;var task=e.target.closest('.oa-task'),i=Array.prototype.indexOf.call(section.querySelectorAll('.oa-task'),task);saveDraft(key(task,i),e.target.value)});
 section.addEventListener('click',async function(e){
  var task=e.target.closest('.oa-task');if(!task)return;var tasks=section.querySelectorAll('.oa-task'),i=Array.prototype.indexOf.call(tasks,task),item=exercises[i]||{},k=key(task,i),ed=task.querySelector('[data-editor]'),out=task.querySelector('[data-output]'),msg=task.querySelector('[data-msg]');

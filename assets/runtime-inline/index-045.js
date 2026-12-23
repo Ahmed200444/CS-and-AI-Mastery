@@ -80,7 +80,8 @@
     if(!body) return;
     var l = CV_LESSONS[cvCurIdx];
     if(l.mode === 'choice'){
-      var choicesHtml = l.choices.map(function(c, i){
+      var choicesHtml = (window.cxOptionOrder ? window.cxOptionOrder(l.id, l.choices.length) : l.choices.map(function(_, n){ return n; })).map(function(i){
+        var c = l.choices[i];
         return '<button class="agent-choice-btn" id="cvchoice_'+l.id+'_'+i+'" data-act="cvAnswer(\''+l.id+'\','+i+')">'+cvEsc(c)+'</button>';
       }).join('');
       body.innerHTML = '<div class="wd-lesson-head"><h2>'+trackNumBadge(cvCurIdx+1)+cvEsc(l.title)+'</h2></div>'
