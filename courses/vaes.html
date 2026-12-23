@@ -95,7 +95,7 @@ reconstructed = decoder(z)</pre>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true">loss = reconstruction_loss(input, output) + kl_divergence(learned_distribution, standard_normal)
 # reconstruction: &#39;does the output look like the input?&#39;
 # KL term: &#39;is the latent space staying smooth/regularized, not cheating into tiny isolated spikes?&#39;</pre>
-<div class="note"><b>Common mistake:</b> Weighting the KL term too heavily — the model prioritizes a perfectly smooth latent space at the cost of blurry, low-quality reconstructions; this trade-off (sometimes tuned via a beta-VAE.</div>
+<div class="note"><b>Common mistake:</b> Weighting the KL term too heavily — the model prioritizes a perfectly smooth latent space at the cost of blurry, low-quality reconstructions; this trade-off (sometimes tuned via a beta-VAE weighting) has to be chosen for each task.</div>
 </div></details><details class="lesson" data-lesson="vae-elbo" >
 <summary><span class="num">05</span><span class="title">The evidence lower bound (ELBO)</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain what the ELBO is and why VAEs optimize it instead of the true likelihood directly</li></ul>
@@ -123,7 +123,7 @@ reconstructed = decoder(z)</pre>
 generated = decoder(z)                    # a genuinely NEW sample
 
 # conditional VAE: decoder(z, label=&#39;smiling&#39;) -- steer what gets generated</pre>
-<div class="note"><b>Common mistake:</b> Forgetting that a VAE&#39;s real generative power comes from sampling from the PRIOR (standard normal) directly, not from re-encoding existing inputs — re-encoding is just reconstruction, not.</div>
+<div class="note"><b>Common mistake:</b> Forgetting that a VAE&#39;s real generative power comes from sampling from the PRIOR (standard normal) directly, not from re-encoding existing inputs — re-encoding is just reconstruction, not generation.</div>
 </div></details><details class="lesson" data-lesson="vae-representation-learning" >
 <summary><span class="num">08</span><span class="title">Representation learning</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain why a VAE&#39;s latent space is useful beyond generation itself</li></ul>
@@ -147,7 +147,7 @@ generated = decoder(z)                    # a genuinely NEW sample
 </div></details><details class="lesson" data-lesson="vae-model-evaluation" >
 <summary><span class="num">10</span><span class="title">Model evaluation for generative models</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Evaluate a generative model beyond just visual inspection</li></ul>
-<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Evaluating generative models is harder than evaluating a classifier: there&#39;s no single &#39;correct&#39; output to check against. Reconstruction loss, sample diversity, and downstream task performance (e.g.</p></section>
+<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Evaluating generative models is harder than evaluating a classifier: there&#39;s no single &#39;correct&#39; output to check against. Reconstruction loss, sample diversity, and downstream task performance (e.g. how useful the learned features are) each show only part of the picture.</p></section>
 <h3>Key concepts</h3><div class="meta"><span class="pill">generative model evaluation</span><span class="pill">reconstruction loss as a metric</span><span class="pill">sample diversity</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># reconstruction loss alone doesn&#39;t capture whether generated
 # variations are diverse and useful -- combine with diversity metrics

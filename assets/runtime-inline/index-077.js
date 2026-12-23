@@ -386,6 +386,15 @@
       : { lastCourseId: impAIPath.lastCourseId || curAIPath.lastCourseId || null,
           courses: shallowSafe(curAIPath.courses, impAIPath.courses),
           milestones: shallowSafe(curAIPath.milestones, impAIPath.milestones) };
+    // portfolio: merge adds entries that are not here yet; replace lets the backup's entries win
+    var curPf = safeGetJSON('portfolio_v1', {}), impPf = d.progress.portfolio_v1 || {};
+    newState.portfolio_v1 = null;
+    if(impPf && impPf.entries){
+      newState.portfolio_v1 = {};
+      ['entries','evidence','reflection'].forEach(function(part){
+        newState.portfolio_v1[part] = mode === 'replace' ? shallowSafe(curPf[part], impPf[part]) : shallowSafe(impPf[part], curPf[part]);
+      });
+    }
     newState.adaptive_quiz_log_v1 = mergeAdaptiveLog(safeGetJSON('adaptive_quiz_log_v1', []), d.quizAnswers.adaptive_quiz_log_v1 || []);
 
     if(importPreferences){
@@ -406,6 +415,7 @@
     safeSetJSON('sqlmastery_all_v1', newState.sqlmastery_all_v1);
     safeSetJSON('learning_activity_v1', newState.learning_activity_v1);
     safeSetJSON('ai_path_resume_v1', newState.ai_path_resume_v1);
+    if(newState.portfolio_v1) safeSetJSON('portfolio_v1', newState.portfolio_v1);
     safeSetJSON('adaptive_quiz_log_v1', newState.adaptive_quiz_log_v1);
     if(importPreferences){
       if(newState.pp_theme != null) localStorage.setItem('pp_theme', newState.pp_theme);

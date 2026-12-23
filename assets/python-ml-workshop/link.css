@@ -19,3 +19,6 @@ html[data-theme="dark"] a.pmw-hub-link{background:#17212c;border-color:#344352;c
 html[data-theme="dark"] a.pmw-hub-link .pmw-hub-text>span{color:#c6d1da}
 html[data-theme="dark"] a.pmw-hub-link:hover,html[data-theme="dark"] a.pmw-hub-link:focus-visible{border-color:#4da3df;outline-color:#4da3df}
 @media (prefers-reduced-motion:reduce){.pmw-link a{transition:none}}
+
+/* Dark theme: the accent is light there, so the button text must be dark. */
+html[data-theme="dark"] .pmw-link a.pmw-link-main{background:#8cc8f0;color:#0b1622}
