@@ -10,5 +10,5 @@ assert.ok(courses.length===63,'expected 63 generated course pages');
 for(const f of courses){const h=fs.readFileSync(path.join(root,'courses',f),'utf8');assert(h.includes('../assets/vscode-diagnostics.js?v=20260822-v567'),`${f} missing diagnostics layer`);}
 const cpp=fs.readFileSync(path.join(root,'assets/example-learning-tools.js'),'utf8');
 assert(/fast&&!fast\.error/.test(cpp),'successful C++ fast path missing');
-assert(/runCppEmception\(code\)/.test(cpp),'C++ error fallback must use the full compiler');
+assert(/runCppEmception\(code[,)]/.test(cpp),'C++ error fallback must use the full compiler');
 console.log(`VS Code diagnostics contract passed for ${courses.length} course pages.`);
