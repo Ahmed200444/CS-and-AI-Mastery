@@ -57,4 +57,15 @@ for(const [f,code] of tracks)assert.match(code,/cxOptionOrder\(l\.id, l\.choices
 
 // 4. Circles of radius 2 and 1: 3.14159*4 + 3.14159*1 = 15.70795.
 const index=read('index.html');assert.ok(index.includes('15.70795')&&!index.includes('15.71795'));
+
+// 5. Files are copied for offline use before the page reads them. A late copy throws and saves nothing.
+(async()=>{
+const saved=[],listeners={};
+const swBox={URL,Promise,self:{location:{origin:'https://site.test'},addEventListener:(n,f)=>{listeners[n]=f},skipWaiting(){},clients:{claim(){}}},
+caches:{open:()=>new Promise(r=>setTimeout(r,5)).then(()=>({put:async(q,r)=>saved.push(q.url+' '+await r.text())})),match:async()=>undefined,keys:async()=>[]},fetch:async()=>new Response('body')};
+vm.createContext(swBox);vm.runInContext(read('sw.js'),swBox);
+for(const mode of ['navigate','no-cors']){let answer;listeners.fetch({request:{method:'GET',mode,url:'https://site.test/'+mode},respondWith:p=>{answer=p}});assert.strictEqual(await (await answer).text(),'body')}
+await new Promise(r=>setTimeout(r,20));
+assert.deepStrictEqual(saved.sort(),['https://site.test/navigate body','https://site.test/no-cors body']);
 console.log('Review fixes contract PASS');
+})().catch(e=>{console.error(e);process.exit(1)});
