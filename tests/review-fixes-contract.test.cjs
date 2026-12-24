@@ -71,6 +71,36 @@ vm.createContext(box);vm.runInContext(read('assets/course-theme-toggle.js'),box)
 assert.strictEqual(added.length,expected,'extra theme button: dock '+hasDock+', full-screen course '+directOpen);
 }
 
+// 7. Catalog: a search keeps its own result count, and the page that covers the bottom dock has a theme button.
+const shownText=vm.runInNewContext('('+read('assets/home-path-polish.js').match(/function shownText\(.*\}/)[0]+')');
+assert.deepStrictEqual(['3 of 63 courses shown','63 of 63 courses shown','0 of 62 courses shown'].map(t=>shownText(t,62)),['3 of 62 courses shown','62 of 62 courses shown','0 of 62 courses shown']);
+assert.equal((read('assets/catalog-recovery.js').match(/data-scr-theme aria-label/g)||[]).length,2,'both catalog headers need a theme button');
+
+// 8. A failed run explains how to fix the error, in every language, and unknown errors get no made-up advice.
+const helpBox={window:{}};vm.createContext(helpBox);vm.runInContext(read('assets/error-help.js'),helpBox);const advice=helpBox.window.CSAIErrorHelp.text;
+const pyError='hello\nTraceback (most recent call last):\n  File "<example>", line 2, in <module>\nNameError: name \'totl\' is not defined\n';
+assert.match(advice('python',pyError,'total = 5\nprint(totl)'),/How to fix it: NameError\nLook at line 2: print\(totl\)\nWhat it means: .+\nFix: .+[\s\S]+Before:\n[\s\S]+After:\n/);
+assert.match(advice('sql','no such column: nme','SELECT nme'),/How to fix it: SQL error/);
+assert.match(advice('javascript','ReferenceError: x is not defined\n    at a.js:1','x'),/How to fix it: ReferenceError/);
+assert.match(advice('cpp',"main.cpp:2:10: error: expected ';' after expression",'int main() {\n  int x = 5\n}'),/missing semicolon\nLook at line 2: int x = 5/);
+assert.match(advice('javascript','Execution stopped after 2 seconds.',''),/loop/);
+assert.equal(advice('python','Traceback (most recent call last):\nMyError: x','raise MyError("x")'),'');
+for(const [f,lang] of [['python-inline-terminal','python'],['fast-js-runner','javascript'],['lesson-example-runner','sql'],['example-learning-tools','cpp']])assert.ok(read('assets/'+f+'.js').includes("CSAIAddFix('"+lang+"'"),f+' must explain failed runs');
+
+// 9. The C++ launcher comes from this site, and its 52 MB compiler is never downloaded before a learner presses Run.
+const cppSource=read('assets/example-learning-tools.js');
+assert.match(cppSource,/EMCEPTION_IMPORT='\/assets\/emception\/emception\.js'/);assert.match(read('assets/emception/emception.js'),/"\.\/worker-entry\.js"/);assert.ok(fs.existsSync(path.join(root,'assets/emception/worker-entry.js')));
+assert.doesNotMatch(read('assets/runner-performance-guard.js'),/prewarmFull/);
+
+// 10. The light C++ runner only takes programs that are certainly valid; mistakes go to the real compiler.
+const lightBox={window:{},BigInt};vm.createContext(lightBox);vm.runInContext(read('assets/cpp-light.js'),lightBox);
+const light=body=>lightBox.window.CSAICppLight.understands('#include <iostream>\nusing namespace std;\n'+body),inMain=body=>light('int main() {\n'+body+'\nreturn 0;\n}');
+for(const good of ['int a = 7; cout << a / 2 << endl;','for (int i = 0; i < 3; i++) { cout << i; }\nfor (int i = 0; i < 3; i++) cout << i;','int a[3] = {1, 2, 3}; cout << a[1];','int x = 1; { int x = 2; cout << x; }'])assert.ok(inMain(good),'should run at once: '+good);
+for(const wrong of ['int x = 5; int x = 6;','const int k = 1; k = 2;','const int k = 1; k++;','cout << nope;','if (false) { cout << nope; }','int x = 5\ncout << x;','int a[5] = {1, 2}; cout << a[4];','break;','int class = 3;','return 0'])assert.ok(!inMain(wrong),'needs the compiler: '+wrong);
+assert.ok(!light('int twice(int n);\nint main() { return twice(2); }'));assert.ok(!light('int main() { cout << f(1); return 0; }\nint f(int a) { return a; }'));
+assert.ok(!lightBox.window.CSAICppLight.understands('#include <iostream>\nint main() { cout << 1; return 0; }'),'cout without std');
+assert.match(cppSource,/a!=='--allow-undefined'/);
+
 // 5. Files are copied for offline use before the page reads them. A late copy throws and saves nothing.
 (async()=>{
 const saved=[],listeners={};

@@ -7,7 +7,7 @@ ok(/prewarmSources/.test(guard)&&/slice\(0,2\)/.test(guard),'only the current le
 ok(/var current=activeLesson\(\);warmLessonSources\(current\);return true;/.test(guard),'only the currently open lesson should prewarm example sources');
 ok(/CSAISQLRunner/.test(guard),'SQL must prewarm');
 ok(/CSAIJSRunner/.test(guard),'persistent JS must prewarm');
-ok(/CSAICppRunner/.test(guard)&&/timeout:220/.test(guard),'C++ fast runner and early idle full compiler prewarm must exist');
+ok(/window\.CSAICppRunner/.test(guard)&&/data-csai-cpp-prewarm','fast-local'/.test(guard),'C++ fast runner must prewarm');ok(!/prewarmFull/.test(guard),'the full C++ compiler is about 52 MB and must only download when a learner presses Run');
 ok(/\/runtime\/pyodide\/pyodide\.js/.test(guard)&&/\/runtime\/sql\/sql-wasm\.js/.test(guard),'local runtime assets must be hinted');
 ok(/editTimer/.test(guard)&&/},220\);/.test(guard)&&/pythonEditor\(target\)/.test(guard)&&/prewarmSource/.test(guard),'editing must debounce source preparation, wake Python only for Python editors, and prepare edited code before Run');
 
