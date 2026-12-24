@@ -94,12 +94,12 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # structured (queryable, reliable):
 # {"timestamp": "...", "user_id": 4471, "event": "checkout_failed", "reason": "payment_declined"}
 # -- now you can filter/aggregate on exact fields, not guess at a text pattern</pre>
-<div class="note"><b>Common mistake:</b> Writing free-text log messages that embed important data inline (e.g.</div>
+<div class="note"><b>Common mistake:</b> Writing free-text log messages that embed important data inline (e.g. a user ID buried in a sentence) instead of as separate, searchable fields.</div>
 </div></details><details class="lesson" data-lesson="obs-metric-types">
 <summary><span class="num">04</span><span class="title">Metric types: counters, gauges, histograms</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Distinguish what each metric type can and can&#39;t represent</li><li>Apply the industry-focused professional additions in a realistic company workflow: Prometheus metrics.</li></ul>
 <section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>A counter only ever increases (except when reset, e.g. on a process restart) -- good for &#39;total requests served&#39; or &#39;total errors,&#39; where you care about a running total, not the current state.</p></section>
-<div class="note benchmark-note" data-benchmark-note="true"><b>Professional benchmark addition: </b>These company-use concepts were kept after comparing the course with public syllabi from professional training providers: Prometheus metrics.</div><h3>Key concepts</h3><div class="meta"><span class="pill">counter</span><span class="pill">gauge</span><span class="pill">histogram</span><span class="pill">percentiles</span><span class="pill">Prometheus metrics</span></div>
+<h3>Key concepts</h3><div class="meta"><span class="pill">counter</span><span class="pill">gauge</span><span class="pill">histogram</span><span class="pill">percentiles</span><span class="pill">Prometheus metrics</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># choosing the right type by what you actually need to know:
 # 'how many requests have we served, ever?' -&gt; counter (only grows)
 # 'how many requests are in the queue right now?' -&gt; gauge (goes up and down)
@@ -135,7 +135,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 <summary><span class="num">07</span><span class="title">Dashboards: signal, not noise</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain what makes a dashboard actually useful during an incident, versus decorative</li><li>Apply the industry-focused professional additions in a realistic company workflow: Grafana dashboards.</li></ul>
 <section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>A dashboard&#39;s job during an incident is to answer &#39;is something wrong, and roughly where&#39; quickly -- not to display every metric that could theoretically be shown.</p></section>
-<div class="note benchmark-note" data-benchmark-note="true"><b>Professional benchmark addition: </b>These company-use concepts were kept after comparing the course with public syllabi from professional training providers: Grafana dashboards.</div><h3>Key concepts</h3><div class="meta"><span class="pill">signal vs noise</span><span class="pill">incident-driven dashboard design</span><span class="pill">dashboard sprawl</span><span class="pill">Grafana dashboards</span></div>
+<h3>Key concepts</h3><div class="meta"><span class="pill">signal vs noise</span><span class="pill">incident-driven dashboard design</span><span class="pill">dashboard sprawl</span><span class="pill">Grafana dashboards</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># the actual test for a dashboard:
 # NOT: 'does this show every metric we collect'
 # BUT: 'if this exact incident happened at 3am, could someone half-awake
@@ -156,14 +156,14 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 </div></details><details class="lesson" data-lesson="obs-alerting-design">
 <summary><span class="num">09</span><span class="title">Alerting design &amp; avoiding alert fatigue</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain what makes an alert actionable, and the trade-off between sensitivity and alert fatigue</li></ul>
-<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>A good alert is actionable -- it tells the on-call engineer something they can actually respond to, not just a symptom with no clear next step. Alerting purely on symptoms (e.g.</p></section>
+<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>A good alert is actionable -- it tells the on-call engineer something they can actually respond to, not just a symptom with no clear next step. Alerting purely on symptoms (e.g. high CPU alone) can page people when users are not affected at all.</p></section>
 <h3>Key concepts</h3><div class="meta"><span class="pill">actionable alerts</span><span class="pill">alert fatigue</span><span class="pill">sensitivity trade-off</span><span class="pill">page-worthy vs dashboard-only</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># the trade-off, not a single 'correct' number:
 # low threshold: catches incidents fast, but pages someone for normal noise too often
 # high threshold: quiet during normal operation, but a real incident runs longer before anyone's paged
 # an alert with NO clear response path ('CPU high, so what do I do?') trains people
 # to ignore it -- exactly how a real incident gets lost in noise later</pre>
-<div class="note"><b>Common mistake:</b> Alerting on every symptom with no clear response action -- this specifically trains on-call engineers to start ignoring alerts, which is how a real incident eventually gets missed in the.</div>
+<div class="note"><b>Common mistake:</b> Alerting on every symptom with no clear response action -- this specifically trains on-call engineers to start ignoring alerts, which is how a real incident eventually gets missed in the noise.</div>
 </div></details><details class="lesson" data-lesson="obs-oncall">
 <summary><span class="num">10</span><span class="title">On-call practices &amp; escalation</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Describe the observability-supported parts of incident response: ownership, escalation, handoff, runbooks</li></ul>
@@ -177,7 +177,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 </div></details><details class="lesson" data-lesson="obs-health-synthetic">
 <summary><span class="num">11</span><span class="title">Health checks &amp; synthetic monitoring</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Distinguish a basic health check from synthetic monitoring, and explain what each catches</li></ul>
-<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>A health check is a simple, fast endpoint (&#39;is this service up and able to respond&#39;) typically used by load balancers and orchestrators to decide whether to route traffic to an instance. Synthetic monitoring goes further -- it periodically runs a realistic USER-LIKE action against the live system (e.g.</p></section>
+<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>A health check is a simple, fast endpoint (&#39;is this service up and able to respond&#39;) typically used by load balancers and orchestrators to decide whether to route traffic to an instance. Synthetic monitoring goes further -- it periodically runs a realistic USER-LIKE action against the live system (e.g. logging in or completing a test checkout).</p></section>
 <h3>Key concepts</h3><div class="meta"><span class="pill">health check</span><span class="pill">synthetic monitoring</span><span class="pill">external user-like probing</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># health check: 'is this process alive and responding?' (fast, shallow)
 # GET /health -&gt; 200 OK
@@ -200,7 +200,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 </div></details><details class="lesson" data-lesson="obs-cost-tradeoffs">
 <summary><span class="num">13</span><span class="title">Cost trade-offs: retention, sampling, cardinality</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain the three main levers teams use to control observability data costs</li></ul>
-<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Retention (how long data is kept before deletion) directly trades storage cost against how far back you can investigate an issue. Sampling (recording only a fraction of events, e.g.</p></section>
+<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Retention (how long data is kept before deletion) directly trades storage cost against how far back you can investigate an issue. Sampling (recording only a fraction of events, e.g. 10% of traces), is another common way to control cost.</p></section>
 <h3>Key concepts</h3><div class="meta"><span class="pill">retention</span><span class="pill">sampling</span><span class="pill">cardinality control</span><span class="pill">cost vs investigative capability</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># three real levers, each with a genuine trade-off:
 # retention: keep 90 days of traces vs 7 days -- more history, more storage cost
@@ -219,7 +219,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 #    narrows down WHERE in the request path
 # 3. logs: database service logs at 14:32 show 'connection pool exhausted' --
 #    the specific, detailed reason</pre>
-<div class="note"><b>Common mistake:</b> Trying to diagnose a real incident using only one pillar (e.g.</div>
+<div class="note"><b>Common mistake:</b> Trying to diagnose a real incident using only one pillar (e.g. logs alone, without metrics or traces).</div>
 </div></details><details class="lesson" data-lesson="obs-culture">
 <summary><span class="num">15</span><span class="title">Building an observability culture</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Synthesize the course&#39;s ideas into a mindset: instrumentation is a first-class engineering responsibility, not an afterthought</li></ul>

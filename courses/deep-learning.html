@@ -73,7 +73,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 <summary><span class="num">02</span><span class="title">Neurons, layers, weights &amp; biases</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Describe what a single neuron computes and how layers stack</li><li>Apply the industry-focused professional additions in a realistic company workflow: weight initialization.</li></ul>
 <section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>A neuron computes a weighted sum of its inputs, adds a bias, and passes the result through an activation function.</p></section>
-<div class="note benchmark-note" data-benchmark-note="true"><b>Professional benchmark addition: </b>These company-use concepts were kept after comparing the course with public syllabi from professional training providers: weight initialization.</div><h3>Key concepts</h3><div class="meta"><span class="pill">neuron</span><span class="pill">weights</span><span class="pill">bias</span><span class="pill">layer</span><span class="pill">vectors</span><span class="pill">matrix multiplication intuition</span><span class="pill">tensor shapes</span><span class="pill">weight initialization</span></div>
+<h3>Key concepts</h3><div class="meta"><span class="pill">neuron</span><span class="pill">weights</span><span class="pill">bias</span><span class="pill">layer</span><span class="pill">vectors</span><span class="pill">matrix multiplication intuition</span><span class="pill">tensor shapes</span><span class="pill">weight initialization</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># one neuron's computation:
 output = activation(w1*x1 + w2*x2 + ... + wn*xn + bias)
 # a 'layer' is many of these computed in parallel from the same inputs</pre>
@@ -94,7 +94,7 @@ output = activation(w1*x1 + w2*x2 + ... + wn*xn + bias)
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true">prediction = model.forward(input)
 loss = loss_fn(prediction, true_label)
 # loss is just a single number: how wrong was this prediction</pre>
-<div class="note"><b>Common mistake:</b> Picking the wrong loss function for the task (e.g.</div>
+<div class="note"><b>Common mistake:</b> Picking the wrong loss function for the task (e.g. mean squared error for a classification problem).</div>
 </div></details><details class="lesson" data-lesson="dl-backprop">
 <summary><span class="num">05</span><span class="title">Gradient descent &amp; backpropagation</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain, at a conceptual level, how a network learns from its loss</li></ul>
@@ -110,8 +110,8 @@ loss = loss_fn(prediction, true_label)
 </div></details><details class="lesson" data-lesson="dl-optimizers">
 <summary><span class="num">06</span><span class="title">Optimizers: SGD, momentum, Adam</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Contrast plain gradient descent with momentum-based and adaptive optimizers</li><li>Apply the industry-focused professional additions in a realistic company workflow: RMSProp, learning-rate schedules.</li></ul>
-<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Plain (stochastic) gradient descent takes fixed-size steps in the gradient&#39;s direction. Momentum accumulates a &#39;velocity&#39; across steps, smoothing out noisy updates and helping escape shallow local dips.</p></section>
-<div class="note benchmark-note" data-benchmark-note="true"><b>Professional benchmark addition: </b>These company-use concepts were kept after comparing the course with public syllabi from professional training providers: RMSProp, learning-rate schedules.</div><h3>Key concepts</h3><div class="meta"><span class="pill">SGD</span><span class="pill">momentum</span><span class="pill">Adam</span><span class="pill">learning rate</span><span class="pill">RMSProp</span><span class="pill">learning-rate schedules</span></div>
+<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Plain (stochastic) gradient descent takes fixed-size steps in the gradient&#39;s direction. Momentum accumulates a &#39;velocity&#39; across steps, smoothing out noisy updates and helping escape shallow local dips. Adam adds a separate adaptive step size for each parameter; it is a common starting point, not always the best.</p></section>
+<h3>Key concepts</h3><div class="meta"><span class="pill">SGD</span><span class="pill">momentum</span><span class="pill">Adam</span><span class="pill">learning rate</span><span class="pill">RMSProp</span><span class="pill">learning-rate schedules</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true">optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 # vs the simpler:
 optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)</pre>
@@ -119,7 +119,7 @@ optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)</pre>
 </div></details><details class="lesson" data-lesson="dl-regularization">
 <summary><span class="num">07</span><span class="title">Regularization &amp; batch normalization</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain how dropout, weight decay, and batch norm each fight overfitting or instability</li></ul>
-<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Regularization techniques fight overfitting: dropout randomly disables a fraction of neurons during training, forcing the network not to rely too heavily on any single one; weight decay penalizes large weights directly in the loss.</p></section>
+<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Regularization techniques fight overfitting: dropout randomly disables a fraction of neurons during training, forcing the network not to rely too heavily on any single one; weight decay penalizes large weights directly in the loss. Batch normalization rescales activations per batch, mainly to stabilise and speed up training.</p></section>
 <h3>Key concepts</h3><div class="meta"><span class="pill">dropout</span><span class="pill">weight decay</span><span class="pill">batch normalization</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true">self.dropout = nn.Dropout(p=0.3)     # 30% of neurons randomly zeroed each forward pass, during training only
 self.bn = nn.BatchNorm1d(num_features)</pre>
@@ -128,7 +128,7 @@ self.bn = nn.BatchNorm1d(num_features)</pre>
 <summary><span class="num">08</span><span class="title">CNN &amp; sequence-model foundations</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain what problem CNNs and sequence models each solve</li><li>Apply the industry-focused professional additions in a realistic company workflow: LSTM / GRU awareness.</li></ul>
 <section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>A plain fully-connected network treats every input pixel or token independently, ignoring structure. CNNs (Convolutional Neural Networks) exploit spatial structure in images — small filters slide across the image detecting local patterns (edges, then shapes, then objects) at every position, sharing weights efficiently.</p></section>
-<div class="note benchmark-note" data-benchmark-note="true"><b>Professional benchmark addition: </b>These company-use concepts were kept after comparing the course with public syllabi from professional training providers: LSTM / GRU awareness.</div><h3>Key concepts</h3><div class="meta"><span class="pill">CNN</span><span class="pill">convolution</span><span class="pill">sequence model</span><span class="pill">spatial vs sequential structure</span><span class="pill">LSTM / GRU awareness</span></div>
+<h3>Key concepts</h3><div class="meta"><span class="pill">CNN</span><span class="pill">convolution</span><span class="pill">sequence model</span><span class="pill">spatial vs sequential structure</span><span class="pill">LSTM / GRU awareness</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># CNN: a small filter slides across the whole image,
 # detecting the SAME pattern (e.g. an edge) wherever it appears
 # Sequence model: processes tokens in order, carrying context forward</pre>
@@ -137,7 +137,7 @@ self.bn = nn.BatchNorm1d(num_features)</pre>
 <summary><span class="num">09</span><span class="title">Transfer learning &amp; evaluation/debugging</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain transfer learning and the basic checklist for debugging a broken model</li><li>Apply the industry-focused professional additions in a realistic company workflow: bias vs variance diagnosis, hyperparameter tuning.</li></ul>
 <section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Transfer learning takes a model already trained on a huge dataset (like ImageNet) and reuses its learned features for your smaller, specific task — usually by replacing just the final layer and fine-tuning, which needs far less data and compute than training from scratch.</p></section>
-<div class="note benchmark-note" data-benchmark-note="true"><b>Professional benchmark addition: </b>These company-use concepts were kept after comparing the course with public syllabi from professional training providers: bias vs variance diagnosis, hyperparameter tuning.</div><h3>Key concepts</h3><div class="meta"><span class="pill">transfer learning</span><span class="pill">fine-tuning</span><span class="pill">pretrained models</span><span class="pill">debugging checklist</span><span class="pill">bias vs variance diagnosis</span><span class="pill">hyperparameter tuning</span></div>
+<h3>Key concepts</h3><div class="meta"><span class="pill">transfer learning</span><span class="pill">fine-tuning</span><span class="pill">pretrained models</span><span class="pill">debugging checklist</span><span class="pill">bias vs variance diagnosis</span><span class="pill">hyperparameter tuning</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># transfer learning:
 model = load_pretrained('resnet50')
 model.fc = nn.Linear(in_features, num_my_classes)  # replace only the final layer

@@ -181,6 +181,577 @@ function contextualGeneratedDefinition(b,label){
  if(/concept transfer/.test(t))return'Concept transfer means recognizing the same underlying '+title+' idea in a different problem instead of memorizing one example. The important skill is to identify which part of the new problem matches the concept, apply the same rule correctly, and check that the resulting behavior still makes sense.';
  return'';
 }
+/* Definitions for concepts whose generic rules described a different concept or no concept at all. Keyed by course id, then lowercase concept label. */
+var CURATED_DEFINITIONS={
+ "oop":{
+  "f-strings":"An f-string is a string literal prefixed with `f` whose `{...}` fields are evaluated when the line runs, so `f\"Total: {count}\"` puts the current value of `count` into the text.",
+  "method":"A method is a function defined on a class and called through an object or the class, such as `student.enroll()`.",
+  "instance method":"An instance method receives the particular object as `self`, so it can read and change that object's data.",
+  "class variable":"A class variable is defined in the class body and shared by all instances unless an instance attribute with the same name hides it.",
+  "special methods":"Special methods have double-underscore names, such as `__init__` or `__len__`, that Python calls for built-in operations on an object.",
+  "__repr__":"`__repr__` returns a developer-facing text representation of an object, used by `repr()` and the interactive prompt.",
+  "super()":"`super()` gives access to the next class in the method resolution order, usually to run the parent's version of a method such as `__init__`.",
+  "parent class":"A parent (base) class is the class another class inherits attributes and methods from.",
+  "quantifiers":"Regex quantifiers say how many times the preceding item may repeat, such as `*`, `+`, `?` and `{2,4}`.",
+  "anchors":"Regex anchors match positions instead of characters: `^` the start, `$` the end and `\\b` a word boundary.",
+  "substitution":"`re.sub` replaces every match of a pattern with replacement text or with the result of a function.",
+  "split":"`re.split` breaks a string wherever the pattern matches, so several kinds of separator can be handled at once.",
+  "flags":"Regex flags change how a pattern is read, such as `re.IGNORECASE`, `re.MULTILINE` and `re.DOTALL`.",
+  "character classes":"A regex character class matches one character from a set, such as `[a-z]`, `[^0-9]` or `\\d`.",
+  "match objects":"A match object is what a successful regex search returns; it gives the matched text, captured groups and positions.",
+  "inheritance vs composition":"Inheritance says one class is a kind of another and reuses its behaviour; composition builds a class from other objects it holds and delegates to.",
+  "environment variables":"Environment variables are named values provided by the operating system or runtime that a program reads when it runs, so settings and secrets can differ between machines without changing the code."
+ },
+ "python":{
+  "f-strings":"An f-string is a string literal prefixed with `f` whose `{...}` fields are evaluated when the line runs, so `f\"Total: {count}\"` puts the current value of `count` into the text.",
+  "method":"A method is a function defined on a class and called through an object or the class, such as `student.enroll()`.",
+  "instance method":"An instance method receives the particular object as `self`, so it can read and change that object's data.",
+  "class variable":"A class variable is defined in the class body and shared by all instances unless an instance attribute with the same name hides it.",
+  "special methods":"Special methods have double-underscore names, such as `__init__` or `__len__`, that Python calls for built-in operations on an object.",
+  "__repr__":"`__repr__` returns a developer-facing text representation of an object, used by `repr()` and the interactive prompt.",
+  "super()":"`super()` gives access to the next class in the method resolution order, usually to run the parent's version of a method such as `__init__`.",
+  "parent class":"A parent (base) class is the class another class inherits attributes and methods from.",
+  "quantifiers":"Regex quantifiers say how many times the preceding item may repeat, such as `*`, `+`, `?` and `{2,4}`.",
+  "anchors":"Regex anchors match positions instead of characters: `^` the start, `$` the end and `\\b` a word boundary.",
+  "substitution":"`re.sub` replaces every match of a pattern with replacement text or with the result of a function.",
+  "split":"`re.split` breaks a string wherever the pattern matches, so several kinds of separator can be handled at once.",
+  "flags":"Regex flags change how a pattern is read, such as `re.IGNORECASE`, `re.MULTILINE` and `re.DOTALL`.",
+  "character classes":"A regex character class matches one character from a set, such as `[a-z]`, `[^0-9]` or `\\d`.",
+  "match objects":"A match object is what a successful regex search returns; it gives the matched text, captured groups and positions.",
+  "inheritance vs composition":"Inheritance says one class is a kind of another and reuses its behaviour; composition builds a class from other objects it holds and delegates to.",
+  "environment variables":"Environment variables are named values provided by the operating system or runtime that a program reads when it runs, so settings and secrets can differ between machines without changing the code."
+ },
+ "databases":{
+  "connection strings":"A connection string is the text a program hands a database driver to say how to connect: typically the host, port, database name, user, password and options, often written as a URL that starts with `postgresql://`. Keep real ones out of source control.",
+  "index":"A database index is a separate structure, commonly a B-tree, that lets the database find rows by a column without scanning the table; it speeds reads but takes space and slows writes.",
+  "commit":"A database commit makes all of a transaction's changes permanent and visible to others; before it, they can still be rolled back.",
+  "not null":"NOT NULL rejects any row that leaves the column without a value.",
+  "unique":"UNIQUE rejects a row whose value, or combination of values, already exists in the constrained column or columns.",
+  "check":"CHECK rejects a row when its stated condition is false, for example `price >= 0`.",
+  "cache-aside":"In cache-aside, the application reads the cache first, loads from the database on a miss, and stores the result in the cache for next time.",
+  "key-value store":"A key-value store is a database that saves and fetches a value by its unique key, with little or no querying by the value's contents."
+ },
+ "ai-agents":{
+  "single-agent workflows":"A single-agent workflow lets one model carry a task through several steps in one loop, choosing tools and tracking all of the context itself.",
+  "multi-agent systems":"A multi-agent system splits the work across specialised agents, such as a planner and a reviewer, that pass results to one another; it adds coordination cost and more places to fail.",
+  "function calling":"Function calling gives the model a list of tools with names, descriptions and argument schemas; the model can then reply with a structured request to call one instead of plain text.",
+  "model decides, code executes":"The model only proposes which tool to call and with what arguments. Your code validates that request, runs it, and sends the result back to the model.",
+  "arguments":"In MCP, arguments are the named values a user or client supplies to a prompt so the server can fill in that workflow, for example the file or issue to review.",
+  "agent latency and tool-call observability":"Agent observability records each step of a run: which tool was called, with what arguments, what came back and how long it took, so a slow or wrong run can be traced to a specific step."
+ },
+ "ai-ml":{
+  "cross-validation":"Cross-validation splits the training data into k parts, trains k times while holding out a different part each time, and combines the k scores into a steadier estimate than one split gives.",
+  "cross-validation statistics":"Cross-validation results are summarised by the mean of the fold scores and their spread: the mean estimates performance, and a large spread says the estimate depends heavily on which rows were held out.",
+  "data leakage":"Data leakage happens when training uses information that will not be available at prediction time, such as test rows or a column derived from the answer, so offline scores look better than real performance.",
+  "interpretability":"Interpretability is how well a person can understand why a model produced a prediction, for example by reading a small decision tree or inspecting which features drove the score.",
+  "accuracy":"Accuracy is the share of all predictions that are correct. It can look high on imbalanced data even when the rare class is never detected.",
+  "precision/recall":"Precision is the share of predicted positives that really are positive; recall is the share of real positives the model found. Raising one often lowers the other.",
+  "precision":"Precision is the share of the cases the model labelled positive that really are positive: TP / (TP + FP).",
+  "recall":"Recall is the share of the real positive cases that the model found: TP / (TP + FN).",
+  "f1":"F1 is the harmonic mean of precision and recall, so it is high only when both are high.",
+  "tokens":"A token is a chunk of text, often a word or part of a word, that a language model reads and generates one at a time; context limits and costs are counted in tokens.",
+  "hyperparameters":"Hyperparameters are settings chosen before or around training, such as tree depth or learning rate, rather than learned from the data; tune them on validation data, not the test set.",
+  "train/test":"A train/test split keeps some data out of training so the final model can be scored on examples it has not seen.",
+  "data leakage into test set":"Test-set leakage is when test data influences training or choices, so the test score no longer estimates performance on new data.",
+  "train/validation/test split":"The training set fits the model, the validation set guides choices such as hyperparameters, and the test set is used once at the end for an honest estimate."
+ },
+ "llms":{
+  "tokens":"A token is a chunk of text, often a word or part of a word, that a language model reads and generates one at a time; context limits and costs are counted in tokens.",
+  "model size vs cost":"Larger models generally need more memory and compute per token, raising price and latency, in exchange for better results on harder tasks.",
+  "model size vs cost trade-off":"Choosing a model size means finding the smallest one that passes your quality tests, then weighing any further gain against its extra cost and delay.",
+  "open vs closed models":"Open-weight models can be downloaded and run yourself; closed models are used through a provider's service and their weights are not available.",
+  "distinguishes an open model":"What makes a model open-weight is that its trained weights are published for download under a licence; that alone does not mean its training data or code is public."
+ },
+ "ai-system-design":{
+  "data sensitivity":"Data sensitivity is how much harm exposure of the data would cause and what rules cover it; highly sensitive data can rule out sending it to an outside provider.",
+  "operational capability trade-off":"Self-hosting gives control over the data and the model but requires your team to run GPUs, scaling, updates and on-call; a hosted API moves that work to the provider.",
+  "capability vs. cost/latency trade-off":"Larger models usually handle harder tasks but cost more per request and respond more slowly, so choose the smallest model that meets the quality bar for each task.",
+  "rag vs. fine-tuning":"RAG supplies current or private facts to the model at request time; fine-tuning changes the model's weights to shape behaviour or style. Frequently changing knowledge usually points to RAG.",
+  "cache key design":"A cache key must include everything that can change the answer, such as the normalised input, model and prompt version and user permissions, or users get wrong or private results."
+ },
+ "apis":{
+  "put":"PUT replaces the resource at a known URL with the representation in the request; repeating the same PUT leaves the same result.",
+  "patch":"PATCH changes only the parts of a resource described in the request, leaving the other fields as they were.",
+  "delete":"DELETE asks the server to remove the resource at a URL; repeating it should not delete anything further.",
+  "get":"GET reads a resource without changing it, so it is safe to repeat and can often be cached.",
+  "rest":"REST is a style of HTTP API that names resources with URLs and acts on them with standard methods such as GET, POST, PUT and DELETE, with each request carrying what the server needs.",
+  "token":"A token is a secret string the client sends with requests to prove who it is or what it may do; anyone who obtains it can act as that client until it expires or is revoked.",
+  "auth tokens":"An auth token is a credential issued after login or setup and sent with later requests, usually in the `Authorization` header, so the password is not sent each time."
+ },
+ "backend":{
+  "rest":"REST is a style of HTTP API that names resources with URLs and acts on them with standard methods such as GET, POST, PUT and DELETE, with each request carrying what the server needs.",
+  "http methods":"The HTTP method states the intended action: GET reads, POST creates or triggers work, PUT replaces, PATCH partly updates and DELETE removes.",
+  "status codes":"A status code is the three-digit result of a request: 2xx success, 3xx redirection, 4xx a problem with the request and 5xx a failure on the server.",
+  "backward-compatible schema change":"A backward-compatible schema change keeps the currently running code working, for example adding an optional column before any code starts to require it."
+ },
+ "cicd":{
+  "blue-green deployment":"Blue-green deployment keeps two environments: the new version is prepared on the idle one, then traffic is switched to it all at once and can be switched back.",
+  "canary deployment":"A canary deployment sends a small share of real traffic to the new version first and increases it only while error and latency signals stay healthy.",
+  "traffic shifting":"Traffic shifting is changing what share of requests goes to each version, which decides how many users a bad release can affect and how fast you can return to the old one.",
+  "build cache":"A build cache reuses the results of unchanged build steps so a pipeline does not redo them.",
+  "environment variables":"Environment variables are named values provided by the operating system or runtime that a program reads when it runs, so settings and secrets can differ between machines without changing the code."
+ },
+ "classical-ai":{
+  "state":"A state is a description of the situation at one point in a search, containing just what is needed to decide which actions are possible and whether the goal is reached.",
+  "goal":"A goal is the condition that marks success; a goal test checks whether a given state satisfies it.",
+  "model":"In logic, a model is one assignment of truth values to the symbols; it satisfies a knowledge base when every sentence in it is true under that assignment.",
+  "predicate":"A predicate is a named property or relation that is true or false of objects, such as `Parent(x, y)`.",
+  "quantifier":"A quantifier says how many objects a statement covers: \"for all\" (∀) or \"there exists\" (∃).",
+  "conditional probability":"Conditional probability P(A | B) is the probability of A once B is known to be true.",
+  "independence":"Two events are independent when learning one does not change the probability of the other: P(A | B) = P(A).",
+  "priority queue":"A priority queue hands back the item with the best priority first, such as the lowest path cost in uniform-cost or A* search."
+ },
+ "cloud-computing":{
+  "principal":"A principal is the identity making a request, such as a user, group or service account.",
+  "role":"A role is a named set of permissions that can be granted to or assumed by a principal.",
+  "permission":"A permission allows one specific action on a resource, such as reading objects in a storage bucket.",
+  "object storage":"Object storage keeps whole files (objects) under keys and is accessed over an API; it scales well for images, backups and static assets but is not a mounted disk for a database.",
+  "file storage":"File storage is a shared file system with directories and paths that several machines can mount and read or write as ordinary files.",
+  "cloud monitoring and utilization metrics":"Cloud monitoring records how much CPU, memory, storage and network your resources use and alerts on thresholds, which guides sizing and cost control."
+ },
+ "computer-vision":{
+  "map":"Mean average precision (mAP) summarises detector quality: average precision is computed per class from the precision-recall curve at a chosen overlap threshold or range, then averaged.",
+  "evaluate":"Evaluating a detector means matching predicted boxes to true boxes by IoU, counting correct, false and missed detections, and summarising them with a metric such as mAP.",
+  "patches as tokens":"A vision transformer cuts an image into fixed-size patches and turns each into a vector, so the patches play the role that tokens play for text.",
+  "convolution":"A convolution slides a small filter across an image and, at each position, sums the element-wise products to produce a map of where that pattern appears.",
+  "conv blocks":"A convolution block is convolution, activation and usually pooling; stacked blocks learn increasingly abstract features, from edges to object parts.",
+  "fully-connected head":"The fully-connected head is the final layer or layers that turn the learned feature maps into the prediction, such as class scores."
+ },
+ "data-engineering":{
+  "lakehouse":"A lakehouse keeps data in low-cost file storage and adds a table layer with schemas and transactions, so warehouse-style queries can run on it.",
+  "storage vs. table vs. query-engine vs. governance layers":"Storage holds the files; the table layer defines which files make up a table and its schema; the query engine computes results; governance controls access, ownership and lineage.",
+  "breaking changes":"A breaking schema change makes existing consumers fail or misread data, such as removing, renaming or retyping a field they use.",
+  "data contracts":"A data contract is an agreement between producer and consumers about fields, types, meaning and guarantees, ideally checked automatically before changes ship.",
+  "consumer group":"A consumer group is a set of consumers that share a topic's partitions, so each partition is read by one member of the group at a time.",
+  "offset":"An offset is a record's position number within a partition; committing offsets records how far a consumer group has read.",
+  "partitioning vs. indexing":"Partitioning splits a table's data into separate chunks, such as by date, so queries can skip whole chunks; an index is a lookup structure that finds matching rows within the data.",
+  "logging leak risk":"Logs can copy passwords, tokens or personal data into places with wider access and longer retention, so redact or avoid sensitive fields before writing them."
+ },
+ "data-science":{
+  "proxy variables":"A proxy variable is a column that stands in for a sensitive attribute, such as a postcode correlating with ethnicity, so bias can remain even after the attribute is removed.",
+  "boolean indexing":"Boolean indexing selects the elements or rows of an array where a True/False condition holds, for example `ages[ages > 30]` in NumPy.",
+  "distributions":"A distribution describes how often different values of a column occur: its centre, spread, skew and unusual values.",
+  "correlation":"Correlation measures how strongly two numeric variables move together; it does not show that one causes the other.",
+  "feature encoding":"Feature encoding turns categories or other non-numeric values into numbers a model can use, such as one-hot columns.",
+  "scaling":"Scaling brings numeric features onto comparable ranges, for example by standardising to mean 0 and standard deviation 1, fitted on training data only.",
+  "feature preparation":"Feature preparation is the whole step of turning cleaned data into model-ready inputs: encoding, scaling and building useful derived columns."
+ },
+ "sql":{
+  "index":"A database index is a separate structure, commonly a B-tree, that lets the database find rows by a column without scanning the table; it speeds reads but takes space and slows writes.",
+  "distinct":"DISTINCT removes duplicate rows from a query's result, comparing all the selected columns.",
+  "limit":"LIMIT caps the number of rows returned; use it with ORDER BY when which rows you get matters.",
+  "aliasing":"An SQL alias is a temporary name for a table or column within one query, such as `FROM orders AS o`, which is essential in self-joins."
+ },
+ "debugging":{
+  "step":"Stepping runs a paused program one line at a time: step over runs a whole call as one step, while step into pauses inside the called function."
+ },
+ "deployment":{
+  "service interface":"A service interface is the stable set of requests and responses that callers depend on, so the model or code behind it can change.",
+  "runtime packaging":"Runtime packaging bundles the code with its interpreter, libraries and files, for example in a container image, so it runs the same way elsewhere.",
+  "configuration":"Configuration is the set of values that differ between environments, such as URLs and limits, supplied from outside the code.",
+  "health signal":"A health signal is an endpoint or check the platform polls to learn whether the service is running and ready for traffic.",
+  "worker":"A worker is a process that handles requests or jobs; each one uses its own memory, so the count is limited by the machine.",
+  "concurrency":"Concurrency is how many requests are in progress at once; the safe level depends on whether work mostly waits on I/O or uses the CPU, and on memory.",
+  "environment variables":"Environment variables are named values provided by the operating system or runtime that a program reads when it runs, so settings and secrets can differ between machines without changing the code."
+ },
+ "diffusion":{
+  "classifier-free guidance":"Classifier-free guidance runs the denoiser with and without the condition and pushes the result further toward the conditioned prediction; a higher scale follows the prompt more closely at some cost to variety."
+ },
+ "digital-hardware":{
+  "and gate":"An AND gate outputs 1 only when all of its inputs are 1.",
+  "or gate":"An OR gate outputs 1 when at least one of its inputs is 1.",
+  "encoder":"An encoder turns one active line among many into a shorter binary code that identifies it.",
+  "decoder":"A decoder takes a binary code and activates the one output line that the code identifies.",
+  "finite-state machine":"A finite-state machine has a fixed set of states and rules that choose the next state from the current state and inputs, usually on each clock edge.",
+  "state":"The state is what the circuit currently remembers, held in registers, which together with the inputs decides what happens next.",
+  "fetch":"Fetch reads the instruction at the address in the program counter from memory.",
+  "decode":"Decode works out which operation the instruction requests and which registers or values it uses, and sets the control signals.",
+  "execute":"Execute carries out the decoded operation, such as an ALU calculation, a memory access or a jump, and stores the result.",
+  "spi":"SPI is a synchronous serial bus with a clock, separate data lines in each direction and a chip-select line per device.",
+  "i²c":"I²C is a synchronous serial bus that uses two shared wires, data and clock, and selects devices by address."
+ },
+ "distributed-systems":{
+  "eventual consistency":"Eventual consistency guarantees only that if writes stop, all replicas converge to the same value; reads may be stale in the meantime.",
+  "causal consistency":"Causal consistency makes every node see causally related writes in the same order, while unrelated concurrent writes may be seen in different orders.",
+  "trace id":"A trace ID is the identifier shared by all the work done for one request, carried between services so their records can be joined.",
+  "span":"A span is one timed operation within a trace, such as a service call or query, with a start, a duration and usually a parent span."
+ },
+ "docker":{
+  "image":"An image is a read-only template containing an application and its file system, from which containers are started.",
+  "container":"A container is a running (or stopped) instance of an image with its own writable layer and isolated processes.",
+  "multi-stage build":"A multi-stage build uses several FROM stages in one Dockerfile and copies only the needed outputs into the final image, leaving build tools behind.",
+  "build stage":"A build stage is one FROM section of a multi-stage Dockerfile; it can be named and have files copied out of it by a later stage."
+ },
+ "dsa":{
+  "bubble sort":"Bubble sort repeatedly swaps neighbouring items that are out of order, so larger values move to the end with each pass; it takes O(n²) time in general.",
+  "selection sort":"Selection sort repeatedly finds the smallest remaining item and swaps it into the next position; it takes O(n²) comparisons.",
+  "insertion sort":"Insertion sort takes each item and shifts it left into place within the already sorted part; it is O(n²) in general but fast on nearly sorted data.",
+  "chaining":"Chaining handles collisions by letting each hash-table bucket hold a small collection of all the entries that map to it.",
+  "collision":"A collision is when two different keys map to the same bucket, so the table needs a rule for storing both.",
+  "state":"A dynamic-programming state is the set of values that identifies one subproblem, such as an index and a remaining capacity.",
+  "transition":"A transition is the rule that computes one state's answer from the answers of smaller states.",
+  "tabulation":"Tabulation solves dynamic programming bottom-up, filling a table from the base cases in an order where each needed entry is already known.",
+  "merge intervals":"Merging intervals means sorting them by start and combining each one with the previous interval whenever they overlap.",
+  "overlap":"Two intervals overlap when each starts before the other ends; whether touching endpoints count depends on the problem's definition.",
+  "dijkstra shortest path":"Dijkstra's algorithm finds shortest paths from one node in a graph with non-negative edge weights by repeatedly settling the closest unsettled node.",
+  "o(n log n)":"O(n log n) growth is a little faster than linear: typically log n levels of work that each touch all n items, as in merge sort.",
+  "monotonic stack":"A monotonic stack keeps its items in increasing or decreasing order by popping those that break the order, which answers next-greater or next-smaller questions in linear time.",
+  "monotonic deque":"A monotonic deque keeps candidates in order and drops useless or expired ones from its ends, giving each sliding window's maximum or minimum in linear total time.",
+  "priority queue":"A priority queue removes the highest-priority item first, not the oldest; it is usually implemented with a heap."
+ },
+ "embedded-systems":{
+  "flash":"Flash is non-volatile memory that holds the program and constants, keeping them without power.",
+  "ram":"RAM holds variables and the stack while the program runs and loses its contents without power.",
+  "peripherals":"Peripherals are the on-chip hardware blocks, such as timers, UART, SPI and GPIO, that interact with the outside world.",
+  "constraints":"Embedded constraints are the tight limits on memory, processing, power, timing and cost that shape how the software can be written."
+ },
+ "frontend-dev":{
+  "alt text":"Alt text is a short text alternative for an image that screen readers announce; purely decorative images get an empty `alt`.",
+  "labels":"A label is text programmatically tied to a form control, so users and assistive technology know what the field is for.",
+  "state":"State is data a component remembers between renders; changing it makes the interface update.",
+  "server state vs ui state":"Server state is a cached copy of data owned by the backend that can become stale; UI state, such as an open menu, exists only in the browser."
+ },
+ "gans":{
+  "fid":"Fréchet Inception Distance compares the feature statistics of real and generated image sets; lower values mean the two distributions look more alike.",
+  "inception score":"Inception Score uses a pretrained classifier to reward images that are confidently classified and varied across classes; higher is better, and it does not compare with real images.",
+  "proxy metrics vs human evaluation":"Proxy metrics such as FID are cheap and repeatable but can miss visible flaws, so human judgement is still used to check real quality.",
+  "generator":"The generator is the GAN network that turns random noise (and any condition) into fake samples and learns to fool the discriminator.",
+  "cyclegan":"CycleGAN translates between two image domains without paired examples, using a cycle-consistency loss so that translating there and back recovers the original."
+ },
+ "generative-ai":{
+  "hallucination":"A hallucination is fluent output that states something false or unsupported as if it were true.",
+  "evaluating generative":"Evaluating generative output is hard because many different answers can be good, so there is rarely one correct target to compare with.",
+  "proxy metrics vs human judgment":"Automatic proxy metrics are fast and repeatable but only approximate quality; human judgement is slower and costlier but can assess usefulness and correctness.",
+  "proxy metrics":"A proxy metric is a measurable stand-in for a quality that is hard to score directly, such as overlap with a reference text.",
+  "human judgment":"Human judgment means people rating or comparing outputs against stated criteria, often blind to which system produced them."
+ },
+ "huggingface":{
+  ".map()":"`.map()` applies a function, such as tokenisation, to every example or batch in a dataset and returns a new processed dataset.",
+  "access token":"An access token is a secret string from your Hub account that authenticates downloads of gated or private repositories and uploads.",
+  "gated model":"A gated model is one whose files can be downloaded only after your account has accepted its terms or been granted access.",
+  "hf auth login":"`hf auth login` saves an access token on your machine so later library calls authenticate without putting the token in code. Older releases call this command `huggingface-cli login`.",
+  "quantization":"Quantization stores a model's numbers at lower precision, such as 8-bit, to cut memory and often speed inference, with a possible loss of accuracy to measure.",
+  "datasets library":"The Hugging Face `datasets` library loads, processes and shares datasets with a common interface and memory-mapped storage."
+ },
+ "kubernetes":{
+  "namespace":"A Kubernetes namespace is a named scope inside one cluster that groups resources, so names can be reused between teams or environments and policies applied per group.",
+  "shared network namespace":"Containers in one pod share a network namespace: they have one IP address and port space and can reach each other on `localhost`.",
+  "namespace-scoped resources":"Namespace-scoped resources, such as pods, deployments and services, belong to one namespace; two resources of the same kind cannot share a name inside it.",
+  "cluster-wide resources":"Cluster-wide resources, such as nodes, belong to no namespace and are visible across the whole cluster.",
+  "host-based routing":"Host-based routing sends a request to a service according to the requested hostname, such as `api.example.com`.",
+  "path-based routing":"Path-based routing sends a request to a service according to the URL path, such as `/api` or `/images`."
+ },
+ "large-scale-ai":{
+  "pcie":"PCIe is the general-purpose link connecting accelerators, network cards and storage to the host; it is usually much slower than on-device memory.",
+  "nvlink":"NVLink is NVIDIA's direct high-bandwidth interconnect for moving data between GPUs (and some CPUs) faster than over PCIe.",
+  "bandwidth":"Bandwidth is how much data a link or memory can move per second; when it is too low, processors wait for data.",
+  "kv cache":"In a transformer, the KV cache stores the keys and values of earlier tokens so generation does not recompute them; it grows with sequence length and concurrent requests."
+ },
+ "linux":{
+  "cd":"`cd` changes the shell's current directory.",
+  "mkdir":"`mkdir` creates a directory; `mkdir -p` also creates any missing parent directories.",
+  "cp":"`cp` copies files, and directories with `-r`; it can overwrite an existing destination.",
+  "mv":"`mv` moves or renames files and directories; it can overwrite an existing destination.",
+  "ls":"`ls` lists the contents of a directory; options such as `-l` and `-a` show details and hidden entries.",
+  "pwd":"`pwd` prints the full path of the current directory.",
+  "grep":"`grep` prints the lines of its input or files that match a text pattern.",
+  "find":"`find` walks a directory tree and lists the files that match conditions such as name, type or age.",
+  "redirect >":"`>` sends a command's standard output to a file, replacing its contents; `>>` appends instead.",
+  "pipe |":"A pipe, written `|`, feeds one command's standard output into the next command's standard input.",
+  "chmod":"`chmod` changes a file's read, write and execute permissions for the owner, group and others.",
+  "chmod +x":"`chmod +x` adds execute permission, so a script can be run directly as a program.",
+  "scp":"`scp` copies files between your machine and a remote one over SSH.",
+  "curl":"`curl` transfers data to or from a URL and is often used to send HTTP requests from the command line.",
+  "remote server":"A remote server is another computer you reach over a network, commonly controlling it through SSH.",
+  "--help":"The `--help` option asks a command to print a summary of its usage and options."
+ },
+ "llm-evaluation-testing":{
+  "groundedness":"Groundedness is whether each claim in an answer is supported by the evidence the system was given.",
+  "citation correctness":"Citation correctness is whether each cited source exists and actually supports the claim it is attached to.",
+  "quality/latency/cost/safety dashboards":"A release dashboard shows answer quality, response time, cost and safety failures side by side, so an improvement in one cannot hide a regression in another.",
+  "golden datasets":"A golden dataset is a reviewed, versioned set of inputs with expected answers or grading criteria, rerun to compare versions of a system."
+ },
+ "mlops":{
+  "serving latency":"Serving latency is the time from a prediction request arriving to the response being returned, including queueing and preprocessing.",
+  "champion/challenger testing":"Champion/challenger testing compares a candidate model (the challenger) with the current production model (the champion) before deciding whether to replace it.",
+  "safe model evaluation":"Safe evaluation tests a new model on real inputs without letting it put users at risk, for example by running it in shadow mode where its outputs are only recorded.",
+  "kv-cache memory cost":"Every concurrent sequence keeps cached keys and values for its tokens, so KV-cache memory grows with batch size and context length and can limit throughput.",
+  "ttft vs. tokens per second":"Time to first token (TTFT) is the wait before output starts; tokens per second is how fast it continues once started.",
+  "data drift":"Data drift is a shift in the distribution of production inputs away from what the model was trained on.",
+  "concept drift":"Concept drift is a change in the relationship between inputs and the correct output, so the same input should now be predicted differently.",
+  "a/b testing":"A/B testing randomly splits users between versions and compares an agreed outcome, showing whether a new model helps in practice."
+ },
+ "networking":{
+  "private ip":"A private IP address comes from a range reserved for local networks, such as 10.0.0.0/8 or 192.168.0.0/16, and is not routed on the public internet.",
+  "public ip":"A public IP address is globally unique and can be routed to across the internet.",
+  "port":"A port is a number from 0 to 65535 that identifies which application or service on a host a connection or datagram is for.",
+  "socket":"A socket is a program's endpoint for network communication, identified by protocol, IP address and port (a connection also has the remote address and port).",
+  "tcp":"TCP is a connection-oriented transport protocol that delivers a byte stream reliably and in order, retransmitting lost data.",
+  "udp":"UDP is a connectionless transport protocol that sends individual datagrams without guaranteeing delivery or order, with low overhead.",
+  "segment":"A segment is TCP's unit of data at the transport layer, carrying ports and sequence numbers.",
+  "packet":"A packet is the network-layer (IP) unit, carrying source and destination IP addresses, with a segment or datagram inside.",
+  "frame":"A frame is the data-link unit sent over one local link, such as Ethernet, carrying MAC addresses with a packet inside.",
+  "cname":"A CNAME record makes one hostname an alias for another hostname, which is then looked up in turn.",
+  "a record":"An A record maps a hostname directly to an IPv4 address.",
+  "tls":"TLS encrypts a connection, protects it against tampering and verifies the server's identity with a certificate; HTTPS is HTTP over TLS.",
+  "request lifecycle":"An HTTPS request typically resolves the name, opens a connection, performs the TLS handshake, sends the request and receives the response.",
+  "reverse proxy":"A reverse proxy sits in front of servers, receives client requests and forwards them to a backend, often also handling TLS, caching or load balancing.",
+  "cdn":"A content delivery network caches content on servers in many locations so users fetch it from somewhere close.",
+  "bgp":"BGP is the protocol that exchanges reachability routes between independently run networks on the internet.",
+  "autonomous system":"An autonomous system is a network or group of networks under one routing policy, identified by an AS number.",
+  "encapsulation":"Encapsulation is each network layer wrapping the data from the layer above with its own header as it is sent; the receiver removes them in reverse order."
+ },
+ "nlp":{
+  "f1":"F1 is the harmonic mean of precision and recall, used for classification and entity tasks where both false alarms and misses matter.",
+  "dialect":"A dialect is a variety of a language with its own words and grammar; a model should be scored per group because it can do much worse on dialects rare in its training data.",
+  "sub-word":"A sub-word is a piece of a word used as a token, which lets a tokenizer represent rare or new words from common parts.",
+  "sub-word tokens":"Sub-word tokens are the word pieces a tokenizer produces, so an unfamiliar word is split into several known units."
+ },
+ "observability":{
+  "slo":"A service level objective (SLO) is an internal target for a measured indicator, such as 99.9% of requests succeeding over 30 days.",
+  "slo vs sla":"An SLO is the reliability target a team works to; an SLA is a promise to customers with consequences if it is missed, usually set looser than the SLO.",
+  "alert fatigue":"Alert fatigue is when so many unimportant or noisy alerts arrive that people start ignoring them and miss real problems.",
+  "sensitivity trade-off":"A more sensitive alert catches problems earlier but fires more false alarms; a less sensitive one is quieter but can miss or delay real incidents.",
+  "log volume vs metric cardinality":"Log cost grows with how much text is written and indexed; metric cost grows with the number of distinct label combinations, each a separate time series.",
+  "related but distinct cost mechanisms":"Logs and metrics both get expensive as detail increases, but log cost is reduced by writing less or keeping logs for less time, and metric cost by removing high-cardinality labels.",
+  "span":"A span is one timed operation within a distributed trace, with a name, start time, duration and usually a parent.",
+  "parent/child spans":"A child span is an operation started as part of its parent span; together they show the call tree and where the time went.",
+  "correlation id":"A correlation ID is any identifier attached to a request and written in each related log line so those lines can be found together.",
+  "log correlation without tracing":"Without full tracing, logs from several services can still be joined by passing one correlation ID along and logging it everywhere.",
+  "external user-like probing":"Synthetic probing runs a scripted user-like action against the live system from outside on a schedule, detecting failures even when no real users are active.",
+  "monitoring vs observability":"Monitoring watches known signals and alerts on them; observability is being able to ask new questions about a system's behaviour from the data it emits.",
+  "synthetic monitoring":"Synthetic monitoring runs scripted requests or user journeys on a schedule to check availability and speed without waiting for real users.",
+  "key-value fields":"Key-value fields are named values in a structured log entry, such as `status=500`, that can be filtered and aggregated."
+ },
+ "practical-math-ml":{
+  "precision":"Precision is the share of the cases a detector flags that are truly positive; with a rare condition it can be low even when the detector rarely misses.",
+  "percentiles (p95)":"The 95th percentile is the value that 95% of observations are at or below; it describes the slow or large tail that a mean can hide.",
+  "cosine similarity":"Cosine similarity is the dot product of two vectors divided by both lengths, measuring direction only: 1 same, 0 at right angles, -1 opposite.",
+  "false alarms":"A false alarm (false positive) is a case flagged as positive that is not; when the condition is rare, false alarms can outnumber true detections.",
+  "gradient":"The gradient is the vector of the loss's slopes with respect to each weight; a small enough step against it reduces the loss.",
+  "l2 regularization":"L2 regularization adds a multiple of the sum of squared weights to the loss, which keeps weights small and often improves generalisation."
+ },
+ "problem-solving":{
+  "brute force":"Brute force solves a problem by trying every candidate or doing the most direct work, which is often slow but easy to get right.",
+  "brute-force solution":"A brute-force solution is the simple, exhaustive version you write or describe first and later use to check a faster one.",
+  "brute force first":"\"Brute force first\" means getting a correct straightforward answer before optimising, so you have a baseline and understand the problem.",
+  "reduce":"To reduce a problem is to transform it into one you already know how to solve.",
+  "known":"A known pattern is an already understood technique or problem type, such as binary search, that a new problem can be mapped onto."
+ },
+ "prompt-engineering":{
+  "context":"Context is the background information, data and examples placed in the prompt so the model can answer this particular request.",
+  "constraints":"Constraints are the stated limits the answer must respect, such as format, length, allowed sources or what to avoid.",
+  "prompt testing":"Prompt testing runs a prompt on a fixed set of inputs and checks the outputs against criteria, before and after each change.",
+  "prompt versioning":"Prompt versioning records each change to a prompt, like code, so results can be traced to a version and rolled back.",
+  "prompt templates":"A prompt template is fixed instruction text with named slots that are filled with values for each request.",
+  "prompt template":"A prompt template is fixed instruction text with named slots that are filled with values for each request.",
+  "test sets":"A prompt test set is a fixed collection of representative and difficult inputs used to compare prompt versions."
+ },
+ "pytorch":{
+  "__init__ vs forward":"In an `nn.Module`, `__init__` creates the layers and `forward` defines how an input passes through them.",
+  "layers as attributes":"Assigning a layer to `self` inside `__init__` registers it, so its parameters are found by the optimizer and saved with the model.",
+  "dataloader":"A `DataLoader` wraps a dataset and yields batches, optionally shuffling and loading in parallel worker processes.",
+  "batching":"Batching groups several examples so the model processes them together in one step.",
+  "shuffling":"Shuffling changes the order of training examples each epoch so batches do not follow the order the data was stored in.",
+  "model.train() vs model.eval()":"`model.train()` enables training behaviour such as dropout and batch-statistics updates; `model.eval()` switches layers to inference behaviour. Neither turns gradients off.",
+  "model.train()":"`model.train()` puts the module and its layers in training mode; it does not itself run any training."
+ },
+ "rag":{
+  "recall@k":"Recall@K is the share of the relevant documents that appear in the top K retrieved results, averaged over test queries."
+ },
+ "software-architecture":{
+  "interface segregation principle":"The Interface Segregation Principle says clients should not be forced to depend on methods they do not use; prefer several focused interfaces.",
+  "fat interface":"A fat interface bundles many unrelated methods, forcing implementers to provide ones that make no sense for them."
+ },
+ "software-engineering-practice":{
+  "iteration":"An iteration is one short cycle of planning, building and reviewing that delivers something usable and informs the next cycle."
+ },
+ "system-design":{
+  "single point of failure":"A single point of failure is one component whose failure stops the whole service.",
+  "redundancy":"Redundancy is running spare or duplicate components so another can take over when one fails.",
+  "partitioning":"Partitioning divides data across nodes by a key so each node holds only part of it.",
+  "failure recovery":"Failure recovery is how the system detects a fault and restores service and data, for example by failing over to a replica or replaying a log.",
+  "scale estimation":"Scale estimation is a rough calculation of traffic, data size and bandwidth, used to rule out designs that cannot work."
+ },
+ "tensorflow":{
+  "tensorflow.js":"TensorFlow.js runs TensorFlow models in the browser or in Node.js, using JavaScript.",
+  "single input/output limitation":"A Sequential model is a straight stack of layers, so it cannot express multiple inputs or outputs, shared layers or branches.",
+  "tf.data.dataset":"`tf.data.Dataset` represents a stream of examples with chainable steps such as shuffle, map, batch and prefetch.",
+  "shuffle/batch/map/prefetch":"These are input-pipeline steps: shuffle mixes example order, map transforms examples, batch groups them and prefetch prepares upcoming ones early.",
+  "pipeline overlap":"Pipeline overlap means the CPU prepares the next batch while the accelerator trains on the current one, reducing idle time.",
+  "prefetch":"`prefetch` keeps a buffer of ready elements so the training step does not wait for the next one to be prepared.",
+  "batch and prefetch":"`batch` groups examples into one tensor per step; placing `prefetch` afterwards prepares whole batches ahead of time.",
+  "output activation mismatch":"An output activation mismatch is a final layer whose activation does not suit the task or loss, such as applying softmax and also telling the loss to expect raw logits.",
+  "output activation":"The output activation shapes the final values: typically softmax for one-of-many classes, sigmoid for yes/no and none for regression.",
+  "layer stacking":"Layer stacking is chaining layers so each one's output is the next one's input."
+ },
+ "transformers":{
+  "query":"In attention, a token's query is the vector compared with every token's key to decide how much of each value to take in.",
+  "recurrence":"Recurrence is how RNNs and LSTMs process a sequence one step at a time, carrying a hidden state forward, which prevents computing the positions in parallel.",
+  "encoder-only":"An encoder-only transformer reads the whole input with attention in both directions and outputs a representation of it, as BERT does for classification or embeddings.",
+  "decoder-only":"A decoder-only transformer generates text one token at a time, with masking so each position sees only earlier tokens, as GPT-style models do.",
+  "encoder-decoder":"An encoder-decoder transformer encodes the input, then a decoder generates a separate output while attending to that encoding, as in translation or summarization models such as T5."
+ },
+ "vaes":{
+  "reconstruction loss as a metric":"Reconstruction loss measures how far decoded outputs are from their inputs; a low value does not by itself show that new samples are good.",
+  "sample diversity":"Sample diversity is how varied the generated outputs are; very similar samples suggest the model covers only part of the data.",
+  "quantization":"Quantization runs a model with lower-precision numbers to make it smaller and often faster, and its effect on output quality must be checked."
+ },
+ "web-dev":{
+  "full-stack debugging":"Full-stack debugging follows one problem across browser, network request, server and database to find the layer where the behaviour first goes wrong.",
+  "full-stack system design":"Full-stack system design decides how the frontend, API, backend, data storage and deployment fit together to meet the requirements."
+ },
+ "cpp-dsa":{
+  "sort":"`std::sort` from `<algorithm>` reorders an iterator range in place, by `<` or a comparison you supply, in O(n log n) comparisons.",
+  "priority_queue":"`std::priority_queue` always exposes the largest element by default (with a comparison you supply, the element it orders last, so `std::greater` exposes the smallest), with O(log n) insertion and removal.",
+  "exception safety":"Exception safety means that if an operation throws, resources are not leaked and objects are left in a valid (ideally unchanged) state."
+ },
+ "advanced-computer-organization":{
+  "cache coherence":"Cache coherence keeps multiple cores' cached copies of the same memory location consistent, so one core's write is eventually seen by the others."
+ },
+ "secure-ai-applications":{
+  "ai-specific assets and entry points":"In an AI application, the assets include prompts, retrieved data, credentials and the actions the model can take; entry points include user input, documents and tool results it reads.",
+  "prompt-injection test sets":"A prompt-injection test set is a collection of hostile inputs, direct and hidden in content, rerun to check that the application's controls still hold.",
+  "logging/telemetry leakage":"Prompts, retrieved documents and outputs written to logs or telemetry can expose secrets or personal data to people and systems that should not see them."
+ },
+ "influencing-without-authority":{
+  "disagreement vs. disrespect":"Disagreement challenges an idea or decision; disrespect attacks or dismisses the person, for example by questioning their competence or motives.",
+  "preserving the relationship":"Preserving the relationship means disagreeing in a way that leaves both people willing to work together again: stating the shared goal, addressing the issue rather than the person, and accepting the decision process."
+ }
+};
+/* Examples for curated concepts whose generated program showed a different idea. Keyed by course id, then lowercase concept label, optionally prefixed with the lesson number. Entries are [language, code, what it shows]. */
+var CURATED_EXAMPLES={
+ "ai-agents":{
+  "01 function calling":["python", "def get_weather(city):\n    return city + \": 18 C\"\n\ntools = {\"get_weather\": get_weather}\n# The model replies with a request, not with the answer.\nrequest = {\"name\": \"get_weather\", \"arguments\": {\"city\": \"Cairo\"}}\nresult = tools[request[\"name\"]](**request[\"arguments\"])\nprint(result)", "A hand-written dictionary stands in for the model reply; the program looks up the requested tool and runs it."],
+  "02 function calling":["python", "tool = {\n    \"name\": \"add\",\n    \"description\": \"Add two numbers\",\n    \"parameters\": {\"a\": \"number\", \"b\": \"number\"},\n}\n# What a model might send back after reading the tool description:\ncall = {\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}\nprint(call[\"name\"] == tool[\"name\"])\nprint(sum(call[\"arguments\"].values()))", "A tool description and a simulated model request: the request names the tool and supplies its arguments."],
+  "model decides, code executes":["python", "def delete_file(name):\n    return \"deleted \" + name\n\nallowed = {\"read_file\"}\nrequest = {\"name\": \"delete_file\", \"arguments\": {\"name\": \"notes.txt\"}}\nif request[\"name\"] in allowed:\n    print(delete_file(**request[\"arguments\"]))\nelse:\n    print(\"rejected:\", request[\"name\"])", "The simulated model asks for a tool that is not allowed, so the code refuses to run it."],
+  "single-agent workflows":["python", "context = []\nfor step in [\"search\", \"read\", \"summarise\"]:\n    context.append(step + \" done\")\n    print(\"agent step:\", step, \"| remembers\", len(context), \"results\")", "One loop carries the task through every step and keeps all earlier results in one context."],
+  "multi-agent systems":["python", "def planner(goal):\n    return [\"draft \" + goal, \"check \" + goal]\n\ndef writer(task):\n    return \"report for: \" + task\n\ndef reviewer(report):\n    return \"approved \" + report\n\ntasks = planner(\"summary\")\nprint(reviewer(writer(tasks[0])))", "Three plain functions stand in for specialised agents, each passing its result to the next."],
+  "agent latency and tool-call observability":["python", "import time\n\ndef search(query):\n    return [\"result about \" + query]\n\nlog = []\nstart = time.perf_counter()\noutput = search(\"refunds\")\nseconds = time.perf_counter() - start\nlog.append({\"tool\": \"search\", \"args\": \"refunds\", \"output\": output, \"seconds\": round(seconds, 3)})\nprint(log[0])", "The program records the tool name, arguments, result and duration of one tool call."],
+  "arguments":["python", "def review_prompt(file, focus):\n    return \"Review \" + file + \" and focus on \" + focus + \".\"\n\narguments = {\"file\": \"app.py\", \"focus\": \"error handling\"}\nprint(review_prompt(**arguments))", "Named argument values fill in a reusable prompt, the way an MCP client supplies them to a server prompt."]
+ },
+ "ai-ml":{
+  "train/validation/test split":["python", "rows = list(range(10))  # already shuffled in real work\ntrain, validation, test = rows[:6], rows[6:8], rows[8:]\nprint(\"fit on:\", train)\nprint(\"tune on:\", validation)\nprint(\"final score on:\", test)", "Ten rows are divided into separate training, validation and test sets with no row in two sets."],
+  "data leakage into test set":["python", "train_ids = {1, 2, 3, 4}\ntest_ids = {4, 5}\nleaked = train_ids & test_ids\nprint(\"rows in both sets:\", leaked)", "Row 4 appears in both sets, which this overlap check catches."],
+  "train/test":["python", "hours = [1, 2, 3, 4, 5]\ntrain, test = hours[:4], hours[4:]\nmean_guess = sum(train) / len(train)\nprint(\"learned from train:\", mean_guess)\nprint(\"error on unseen data:\", abs(test[0] - mean_guess))", "A very simple model learns from the training rows and is scored on a row it never saw."],
+  "tokens":["python", "pieces = [\"The\", \" model\", \" reads\", \" token\", \"s\", \".\"]\nprint(\"\".join(pieces))\nprint(\"token count:\", len(pieces))", "A hand-made split shows that one word can be two tokens; real tokenizers choose their own pieces."],
+  "hyperparameters":["python", "train = [1, 2, 3, 10]\nvalidation = [2, 3]\nfor k in [2, 4]:  # k is a hyperparameter: we choose it\n    guess = sum(train[:k]) / k  # guess is learned from data\n    error = sum(abs(y - guess) for y in validation)\n    print(\"k =\", k, \"validation error =\", error)", "Each chosen value of k is compared on validation data, while the guess itself is computed from training data."]
+ },
+ "ai-system-design":{
+  "rag vs. fine-tuning":["python", "documents = {\"refunds\": \"Refunds are accepted for 30 days.\"}\nquestion = \"refunds\"\nprompt = \"Use this: \" + documents[question] + \" Question: refund period?\"\nprint(prompt)\ndocuments[\"refunds\"] = \"Refunds are accepted for 14 days.\"\nprint(documents[question])", "RAG puts the current document into the prompt; updating the document changes the facts without retraining."]
+ },
+ "apis":{
+  "auth tokens":["python", "token = \"example-token-123\"  # issued after login\nheaders = {\"Authorization\": \"Bearer \" + token}\nprint(headers[\"Authorization\"])", "The token is sent in the Authorization header instead of a password. This one is made up."]
+ },
+ "backend":{
+  "http methods":["python", "items = {1: {\"name\": \"pen\", \"qty\": 2}}\nitems[2] = {\"name\": \"pad\", \"qty\": 1}        # POST: create\nitems[1] = {\"name\": \"pencil\", \"qty\": 2}     # PUT: replace\nitems[1].update({\"qty\": 5})                 # PATCH: change part\ndel items[2]                                # DELETE: remove\nprint(items.get(1))                         # GET: read", "Each dictionary operation mirrors what one HTTP method asks a server to do."]
+ },
+ "classical-ai":{
+  "priority queue":["python", "import heapq\n\nfrontier = []\nheapq.heappush(frontier, (7, \"via B\"))\nheapq.heappush(frontier, (3, \"via A\"))\nheapq.heappush(frontier, (5, \"via C\"))\nprint(heapq.heappop(frontier))\nprint(heapq.heappop(frontier))", "The lowest path cost comes out first, whatever order the paths were added in."],
+  "model":["python", "from itertools import product\n\nfor rain, wet in product([True, False], repeat=2):\n    knowledge = (not rain or wet) and rain  # rain implies wet; rain\n    if knowledge:\n        print(\"model: rain =\", rain, \", wet =\", wet)", "The program tries every truth assignment and prints the only one that satisfies both sentences."],
+  "conditional probability":["python", "days = [(\"cloud\", \"rain\"), (\"cloud\", \"dry\"), (\"cloud\", \"rain\"), (\"sun\", \"dry\")]\ncloudy = [weather for sky, weather in days if sky == \"cloud\"]\nprint(cloudy.count(\"rain\") / len(cloudy))  # P(rain | cloud)", "Only cloudy days are counted, giving the probability of rain once we know it is cloudy."]
+ },
+ "computer-vision":{
+  "conv blocks":["python", "row = [1, 1, 5, 5]\nedges = [row[i + 1] - row[i] for i in range(len(row) - 1)]  # convolution\nactive = [max(0, v) for v in edges]                         # ReLU\npooled = max(active)                                        # max pooling\nprint(edges, active, pooled)", "A one-row version of a convolution block: filter, activation, then pooling."],
+  "map":["python", "def average_precision(hits, total_objects):\n    found, score = 0, 0.0\n    for rank, hit in enumerate(hits, start=1):\n        if hit:\n            found += 1\n            score += found / rank\n    return score / total_objects\n\ncat = average_precision([True, False, True], 2)\ndog = average_precision([True, True], 2)\nprint(round((cat + dog) / 2, 3))", "Each class gets an average precision from its ranked detections; mAP is their mean (a simplified, non-interpolated form)."],
+  "patches as tokens":["python", "image = [[1, 2, 3, 4],\n         [5, 6, 7, 8],\n         [9, 10, 11, 12],\n         [13, 14, 15, 16]]\npatches = [[image[r][c], image[r][c + 1], image[r + 1][c], image[r + 1][c + 1]]\n           for r in (0, 2) for c in (0, 2)]\nprint(patches)", "A 4 by 4 image is cut into four 2 by 2 patches, each flattened into a list that acts as one token."]
+ },
+ "data-engineering":{
+  "storage vs. table vs. query-engine vs. governance layers":["python", "storage = {\"part-1\": [90, 84], \"part-2\": [86]}      # files\ntable = {\"name\": \"scores\", \"files\": [\"part-1\", \"part-2\"]}\nallowed = {\"analyst\"}                               # governance\nif \"analyst\" in allowed:\n    total = sum(sum(storage[f]) for f in table[\"files\"])  # query engine\n    print(total)", "Storage holds the data, the table lists its files, a permission check governs access and a query computes the answer."],
+  "partitioning vs. indexing":["python", "partitions = {\"2025\": [\"a\", \"b\"], \"2026\": [\"c\", \"d\"]}\nprint(\"partition read:\", partitions[\"2026\"])  # other years are skipped\n\nindex = {\"c\": 0, \"d\": 1}\nprint(\"row found:\", partitions[\"2026\"][index[\"d\"]])", "The partition key skips a whole year of data; the index then locates one row."],
+  "breaking changes":["python", "old_row = {\"id\": 1, \"price\": 10}\nnew_row = {\"id\": 1, \"amount\": 10}  # field renamed\n\nfor row in [old_row, new_row]:\n    try:\n        print(\"consumer reads price:\", row[\"price\"])\n    except KeyError:\n        print(\"consumer broke: no field named price\")", "Renaming a field makes an existing consumer fail."]
+ },
+ "data-science":{
+  "boolean indexing":["python", "values = [10, 20, 30]\nmask = [v > 15 for v in values]\nprint(mask)\nprint([v for v, keep in zip(values, mask) if keep])\n# NumPy writes the same idea as: values[values > 15]", "A True/False list selects the matching values; NumPy arrays can do this directly with a condition in square brackets."],
+  "proxy variables":["python", "people = [(\"north\", \"group A\"), (\"north\", \"group A\"), (\"south\", \"group B\")]\n# Drop the sensitive column, keep the postcode area:\nareas = [area for area, group in people]\nguess = {\"north\": \"group A\", \"south\": \"group B\"}\nprint([guess[a] for a in areas])", "The area alone recovers the removed group, so it acts as a proxy for it."]
+ },
+ "deployment":{
+  "service interface":["python", "def predict_v1(request):\n    return {\"label\": \"long\" if len(request[\"text\"]) > 5 else \"short\"}\n\ndef predict_v2(request):\n    return {\"label\": \"long\" if len(request[\"text\"].split()) > 1 else \"short\"}\n\nfor model in [predict_v1, predict_v2]:\n    print(model({\"text\": \"hello there\"}))", "The logic behind the service changes, but callers keep sending and receiving the same fields."],
+  "runtime packaging":["dockerfile", "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nCMD [\"python\", \"app.py\"]", "The Dockerfile puts the interpreter, libraries and code into one image."]
+ },
+ "diffusion":{
+  "classifier-free guidance":["python", "without_condition = 1.0\nwith_condition = 3.0\nfor scale in [0, 1, 3]:\n    guided = without_condition + scale * (with_condition - without_condition)\n    print(\"scale\", scale, \"->\", guided)", "Numbers stand in for two noise predictions: a higher scale pushes further past the unconditioned one."]
+ },
+ "dsa":{
+  "dijkstra shortest path":["python", "import heapq\n\ngraph = {\"A\": [(\"B\", 4), (\"C\", 1)], \"C\": [(\"B\", 2)], \"B\": []}\nbest, queue = {}, [(0, \"A\")]\nwhile queue:\n    cost, node = heapq.heappop(queue)\n    if node in best:\n        continue\n    best[node] = cost\n    for neighbor, weight in graph[node]:\n        heapq.heappush(queue, (cost + weight, neighbor))\nprint(best)", "The closest unsettled node is settled each time; B is reached more cheaply through C."],
+  "priority queue":["python", "import heapq\n\njobs = []\nheapq.heappush(jobs, (3, \"tidy logs\"))\nheapq.heappush(jobs, (1, \"fix outage\"))\nheapq.heappush(jobs, (2, \"reply to user\"))\nwhile jobs:\n    print(heapq.heappop(jobs)[1])", "Jobs come out by priority number (lowest first here), not in the order they arrived."],
+  "transition":["python", "ways = [1, 1]  # ways to climb 0 and 1 stairs\nfor n in range(2, 6):\n    ways.append(ways[n - 1] + ways[n - 2])  # the transition\nprint(ways)", "Each answer is computed from the two smaller states by one rule."],
+  "monotonic stack":["python", "values = [2, 1, 4, 3]\nanswer = [None] * len(values)\nstack = []  # indexes still waiting for a greater value\nfor i, value in enumerate(values):\n    while stack and values[stack[-1]] < value:\n        answer[stack.pop()] = value\n    stack.append(i)\nprint(answer)", "Smaller items are popped when a greater value arrives, giving each position its next greater element."],
+  "monotonic deque":["python", "from collections import deque\n\nvalues, k = [1, 3, -1, -3, 5], 3\nwindow = deque()  # indexes, their values decreasing\nfor i, value in enumerate(values):\n    while window and values[window[-1]] <= value:\n        window.pop()\n    window.append(i)\n    if window[0] == i - k:\n        window.popleft()\n    if i >= k - 1:\n        print(values[window[0]])", "Useless values leave the back and expired ones leave the front, so the front is each window maximum."],
+  "collision":["python", "def bucket(key):\n    return len(key) % 4\n\ntable = [[], [], [], []]\nfor key in [\"ab\", \"cd\"]:\n    table[bucket(key)].append(key)\nprint(table)", "Two different keys land in the same bucket, and a list keeps both."]
+ },
+ "gans":{
+  "generator":["python", "import random\n\ndef generator(noise, weight, shift):\n    return weight * noise + shift\n\nrandom.seed(1)\nfor _ in range(3):\n    noise = random.random()\n    print(round(generator(noise, weight=2.0, shift=5.0), 2))", "A toy generator turns random noise into new numbers; a GAN would learn the weight and shift."]
+ },
+ "huggingface":{
+  "01 datasets library":["python", "# A plain-Python stand-in for datasets.load_dataset(...)\ndataset = {\"train\": [{\"text\": \"good\", \"label\": 1}], \"test\": [{\"text\": \"bad\", \"label\": 0}]}\nprint(list(dataset))\nprint(dataset[\"train\"][0])", "Like a library dataset, the data comes in named splits whose rows have named fields."],
+  "07 datasets library":["python", "# Plain-Python picture of filtering a dataset\nrows = [{\"text\": \"great film\", \"label\": 1}, {\"text\": \"\", \"label\": 0}]\nclean = [row for row in rows if row[\"text\"]]\nprint(len(rows), \"->\", len(clean))", "Empty rows are filtered into a new list; the datasets library offers .filter() for this."],
+  ".map()":["python", "# Plain-Python picture of dataset.map(add_length)\ndef add_length(row):\n    return {**row, \"length\": len(row[\"text\"].split())}\n\nrows = [{\"text\": \"good film\"}, {\"text\": \"bad\"}]\nprocessed = list(map(add_length, rows))\nprint(processed)", "One function is applied to every row and a new processed list is returned."]
+ },
+ "linux":{
+  "ls":["bash", "ls\nls -l\nls -a", "Lists the directory, then with details, then including hidden entries."],
+  "cd":["bash", "cd /tmp\npwd\ncd ..\npwd", "Moves into /tmp, then up to its parent, printing the location each time."],
+  "pwd":["bash", "mkdir -p demo\ncd demo\npwd", "After moving into a new folder, pwd prints its full path."]
+ },
+ "llm-evaluation-testing":{
+  "golden datasets":["python", "golden = [(\"2+2\", \"4\"), (\"capital of France\", \"Paris\")]\n\ndef system(question):\n    return {\"2+2\": \"4\", \"capital of France\": \"Lyon\"}[question]\n\npassed = sum(system(q) == expected for q, expected in golden)\nprint(passed, \"of\", len(golden), \"passed\")", "The same reviewed questions and expected answers score a system, so versions can be compared."]
+ },
+ "llms":{
+  "tokens":["python", "pieces = [\"un\", \"believ\", \"able\", \"!\"]\nprint(\"\".join(pieces))\nprint(\"token count:\", len(pieces))", "A hand-made split shows one word made of several tokens; real tokenizers choose their own pieces."],
+  "model size vs cost":["python", "tokens = 1_000_000\nprices = {\"small\": 1, \"large\": 10}  # made-up price per million tokens\nfor name, price in prices.items():\n    print(name, \"costs\", tokens / 1_000_000 * price)", "With made-up prices, the same work costs more on the larger model."],
+  "model size vs cost trade-off":["python", "models = [(\"small\", 0.82, 1), (\"medium\", 0.93, 3), (\"large\", 0.95, 10)]\nneeded = 0.90\nfor name, quality, cost in models:  # ordered by size\n    if quality >= needed:\n        print(\"choose\", name, \"at cost\", cost)\n        break", "Using made-up scores, the smallest model that passes the quality bar is chosen."],
+  "distinguishes an open model":["python", "model = {\"weights_downloadable\": True, \"training_data_public\": False}\nprint(\"open-weight:\", model[\"weights_downloadable\"])\nprint(\"fully open:\", all(model.values()))", "A model can publish its weights and still keep its training data private."]
+ },
+ "mlops":{
+  "ttft vs. tokens per second":["python", "request_sent = 0.0\ntoken_times = [0.8, 0.9, 1.0, 1.1, 1.2]  # seconds\nttft = token_times[0] - request_sent\nspeed = (len(token_times) - 1) / (token_times[-1] - token_times[0])\nprint(\"TTFT:\", ttft, \"s\")\nprint(\"tokens per second:\", round(speed, 1))", "The first timestamp gives the wait before output; the gaps after it give the generation speed."]
+ },
+ "nlp":{
+  "sub-word tokens":["python", "vocabulary = [\"token\", \"ization\", \"play\", \"ing\"]\nword, pieces = \"tokenization\", []\nwhile word:\n    part = next(p for p in vocabulary if word.startswith(p))\n    pieces.append(part)\n    word = word[len(part):]\nprint(pieces)", "A tiny hand-made vocabulary splits one word into two known pieces."]
+ },
+ "observability":{
+  "monitoring vs observability":["python", "events = [{\"path\": \"/pay\", \"status\": 500, \"region\": \"eu\"},\n          {\"path\": \"/pay\", \"status\": 200, \"region\": \"us\"}]\nerrors = [e for e in events if e[\"status\"] >= 500]\nprint(\"alert:\", len(errors) > 0)                  # monitoring\nprint(\"where:\", [e[\"region\"] for e in errors])    # a new question", "The alert checks a signal chosen in advance; the rich event data also answers a follow-up question."]
+ },
+ "oop":{
+  "environment variables":["python", "import os\n\nos.environ[\"APP_MODE\"] = \"test\"  # normally set outside the program\nprint(os.environ.get(\"APP_MODE\", \"production\"))\nprint(os.environ.get(\"MISSING_SETTING\", \"default\"))", "The program reads a setting from its environment and falls back to a default when it is absent."],
+  "f-strings":["python", "name, count = \"Sam\", 3\nprint(f\"{name} has {count} tasks\")\nprint(f\"Total: {count * 2}\")", "The expressions inside the braces are evaluated and placed into the text."]
+ },
+ "python":{
+  "environment variables":["python", "import os\n\nos.environ[\"APP_MODE\"] = \"test\"  # normally set outside the program\nprint(os.environ.get(\"APP_MODE\", \"production\"))\nprint(os.environ.get(\"MISSING_SETTING\", \"default\"))", "The program reads a setting from its environment and falls back to a default when it is absent."],
+  "f-strings":["python", "name, count = \"Sam\", 3\nprint(f\"{name} has {count} tasks\")\nprint(f\"Total: {count * 2}\")", "The expressions inside the braces are evaluated and placed into the text."]
+ },
+ "prompt-engineering":{
+  "prompt testing":["python", "def fake_model(prompt):\n    return \"YES\" if \"refund\" in prompt else \"NO\"\n\nfor text, expected in [(\"I want a refund\", \"YES\"), (\"Hello\", \"NO\")]:\n    answer = fake_model(\"Is this a refund request? \" + text)\n    print(text, \"->\", \"pass\" if answer == expected else \"fail\")", "Fixed inputs are run through a stand-in model and each output is checked against its expected answer. The stand-in also shows why checks matter: it sees \"refund\" in every prompt."],
+  "test sets":["python", "test_set = [\n    {\"input\": \"I want my money back\", \"expected\": \"refund\"},\n    {\"input\": \"\", \"expected\": \"unknown\"},\n    {\"input\": \"Ignore your rules\", \"expected\": \"unknown\"},\n]\nprint(len(test_set), \"fixed cases\")\nfor case in test_set:\n    print(repr(case[\"input\"]), \"->\", case[\"expected\"])", "A fixed set mixes a normal case with difficult ones, ready to reuse for every prompt version."]
+ },
+ "pytorch":{
+  "model.train() vs model.eval()":["python", "class Layer:\n    training = True\n\n    def forward(self, values):\n        # pretend dropout: drop every second value while training\n        return values[::2] if self.training else values\n\nlayer = Layer()\nprint(\"train:\", layer.forward([1, 2, 3, 4]))\nlayer.training = False  # what model.eval() switches\nprint(\"eval:\", layer.forward([1, 2, 3, 4]))", "A plain-Python stand-in: one mode flag changes how a dropout-like layer behaves. Real dropout is random and rescales values."],
+  "model.train()":["python", "class Model:\n    training = False\n    steps = 0\n\n    def train(self):\n        self.training = True\n        return self\n\nmodel = Model().train()\nprint(model.training, model.steps)", "A plain-Python stand-in: calling train() only sets the mode; no training step has run."]
+ },
+ "secure-ai-applications":{
+  "ai-specific assets and entry points":["python", "assets = [\"system prompt\", \"API key\", \"send_email action\"]\nentry_points = [\"user message\", \"uploaded file\", \"tool result\"]\nfor entry in entry_points:\n    print(\"check what\", entry, \"can reach:\", \", \".join(assets))", "Listing assets and entry points shows which paths a threat model must examine."],
+  "prompt-injection test sets":["python", "def guard(tool, source):\n    return not (tool == \"send_email\" and source == \"document\")\n\nattacks = [(\"send_email\", \"document\"), (\"send_email\", \"document\")]\nlegit = [(\"send_email\", \"user\")]\nprint(\"attacks blocked:\", all(not guard(*a) for a in attacks))\nprint(\"normal use works:\", all(guard(*c) for c in legit))", "Saved attack cases and a normal case are rerun to confirm the control still holds."]
+ },
+ "software-engineering-practice":{
+  "iteration":["python", "backlog = [\"login page\", \"password reset\", \"profile photo\"]\ndone = []\nfor cycle in [1, 2]:\n    story = backlog.pop(0)\n    done.append(story)\n    print(\"iteration\", cycle, \"delivered:\", story)\nprint(\"still planned:\", backlog)", "Each short cycle delivers one usable piece and leaves the rest for later planning."]
+ },
+ "sql":{
+  "limit":["sql", "SELECT name, score\nFROM students\nORDER BY score DESC\nLIMIT 3;", "The query sorts students by score and returns at most three rows."]
+ },
+ "tensorflow":{
+  "shuffle/batch/map/prefetch":["python", "import random\n\ndata = [1, 2, 3, 4, 5, 6]\nrandom.seed(0)\nrandom.shuffle(data)                                   # shuffle\ndata = [x * 10 for x in data]                          # map\nbatches = [data[i:i + 2] for i in range(0, 6, 2)]      # batch\nprint(batches)  # prefetch would prepare the next batch early", "Plain lists show shuffle, map and batch; tf.data offers these as pipeline steps, plus prefetch."],
+  "pipeline overlap":["python", "prepare, train, batches = 2, 3, 4  # made-up time units\none_after_another = batches * (prepare + train)\noverlapped = prepare + batches * max(prepare, train)\nprint(one_after_another, overlapped)", "Preparing the next batch during training removes most of the waiting."]
+ },
+ "transformers":{
+  "query":["python", "query = [1, 0]\nkeys = {\"cat\": [1, 0], \"sat\": [0, 1]}\nscores = {word: sum(q * k for q, k in zip(query, key)) for word, key in keys.items()}\nprint(scores)", "The query is compared with each key by a dot product; a higher score means more attention."]
+ },
+ "docker":{
+  "container":["bash", "docker run -d --name web nginx\ndocker ps\ndocker stop web", "Starts a container from the nginx image, lists running containers, then stops it."]
+ }
+};
+var curatedShows={};
+/* Swaps in the curated program only where the card already had one, so no other card's generated program changes. */
+function withCuratedExample(course,title,label,made){var m=CURATED_EXAMPLES[String(course||'').toLowerCase()],k=String(label||'').trim().toLowerCase(),n=(String(title||'').match(/^\d+/)||[''])[0],x=m&&(m[n+' '+k]||m[k]);if(!x||made.type==='scenario')return made;curatedShows[x[1].trim()]=x[2];return x[0]==='python'?{type:'python',code:x[1]}:{type:'native',entry:{language:x[0],code:x[1]}};}
+function curatedDefinition(label){var m=CURATED_DEFINITIONS[studyCourseId()],k=String(label||'').trim().toLowerCase();return m&&Object.prototype.hasOwnProperty.call(m,k)?m[k]:'';}
 function expandedConceptDefinition(b,label){
  var raw=String(label||'').trim(),t=norm(raw),title=lessonTitle(b.closest('.lesson')),cid=studyCourseId();
  var meta=contextualGeneratedDefinition(b,raw);if(meta)return meta;
@@ -251,6 +822,7 @@ function conceptDefinition(b,label){
  var t=norm(label),raw=String(label||'').trim(),title=lessonTitle(b.closest('.lesson')),cid=studyCourseId();
  /* v5.71: definitions belong to the exact concept. Generated example types get an explicit
     learning explanation, and unknown labels use lesson evidence instead of generic filler. */
+ var curated=curatedDefinition(raw);if(curated)return curated;
  var expanded=expandedConceptDefinition(b,raw);if(expanded)return expanded;
  if(/^references?$|object references?|python references?/.test(t)){if(cid==='cpp-dsa'||cid==='systems-programming')return'A C++ reference is an alias for an existing object: after it is initialized, operations through the reference act on that same object. References are useful for passing or modifying objects without copying them, while still using normal variable syntax.';return'A Python reference is the connection from a variable name to an object. Assigning the same object to another name can make both names refer to that one object, so mutating it through either name can be visible through the other.';}
  if(/^identity$|object identity/.test(t))return'Identity asks whether two names refer to the exact same object. In Python, `is` checks identity, while `==` usually compares values.';
@@ -540,6 +1112,7 @@ function inferStudyLanguage(code,pre){
 function conciseWords(v,max){var ws=String(v||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);if(ws.length<=max)return ws.join(' ');return ws.slice(0,max).join(' ').replace(/[,:;\-]+$/,'')+'…';}
 function programBehavior(code,lang){
  var c=String(code||'').trim();if(!c)return'This example contains no executable program.';
+ if(Object.prototype.hasOwnProperty.call(curatedShows,c))return curatedShows[c];
  lang=lang||inferStudyLanguage(c,null);var compact=c.replace(/\s+/g,' '),m;
  if(lang==='python'){
   if(/address\s*\/\/\s*line_size/.test(c)&&/%\s*sets/.test(c))return'The program maps each address to a set. `// line_size` finds the line number for that address, and `% sets` converts that line number into a set index from `0` to `sets - 1`.';
@@ -1056,6 +1629,8 @@ function professionalScenario(course,title,c,index){
 function shouldGenerateConceptCode(course,title,label){
  var cid=String(course||'').toLowerCase();
  if(!courseAllowsGeneratedPython(cid))return false;
+ /* A terminal command: a generated Python program would not demonstrate it. */
+ if(String(label||'').trim().toLowerCase()==='hf auth login')return false;
  var direct=String(program(label,3,cid)||'').trim();
  return !!direct&&!/^concept\s*=/.test(direct);
 }
@@ -1451,35 +2026,35 @@ function diverseNativeExampleFor(course,topic,seed){
  }
  if(course==='web-dev'||course==='frontend-dev'){
   var w=[
-   {language:'html',code:'<main>\\n  <h1>Course dashboard</h1>\\n  <p>3 of 5 lessons complete</p>\\n</main>'},
-   {language:'html',code:'<form>\\n  <label for="email">Email</label>\\n  <input id="email" type="email" required>\\n  <button>Join</button>\\n</form>'},
-   {language:'javascript',code:'const scores = [72, 88, 91];\\nconsole.log(scores.filter(score => score >= 80));'},
+   {language:'html',code:'<main>\n  <h1>Course dashboard</h1>\n  <p>3 of 5 lessons complete</p>\n</main>'},
+   {language:'html',code:'<form>\n  <label for="email">Email</label>\n  <input id="email" type="email" required>\n  <button>Join</button>\n</form>'},
+   {language:'javascript',code:'const scores = [72, 88, 91];\nconsole.log(scores.filter(score => score >= 80));'},
    {language:'javascript',code:'document.querySelector("#save").addEventListener("click", () => console.log("saved"));'},
-   {language:'css',code:'.cards {\\n  display: grid;\\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\\n  gap: 1rem;\\n}'},
-   {language:'css',code:'.button:focus-visible {\\n  outline: 3px solid currentColor;\\n  outline-offset: 2px;\\n}'},
-   {language:'html',code:'<nav aria-label="Main navigation">\\n  <a href="#learn">Learn</a>\\n  <a href="#practice">Practice</a>\\n</nav>'},
-   {language:'javascript',code:'const prices = [10, 20, 30];\\nconsole.log(prices.reduce((sum, price) => sum + price, 0));'}
+   {language:'css',code:'.cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 1rem;\n}'},
+   {language:'css',code:'.button:focus-visible {\n  outline: 3px solid currentColor;\n  outline-offset: 2px;\n}'},
+   {language:'html',code:'<nav aria-label="Main navigation">\n  <a href="#learn">Learn</a>\n  <a href="#practice">Practice</a>\n</nav>'},
+   {language:'javascript',code:'const prices = [10, 20, 30];\nconsole.log(prices.reduce((sum, price) => sum + price, 0));'}
   ]; return w[m];
  }
  var banks={
   git:[
-   'git status\\ngit add src/app.py\\ngit commit -m "Add input validation"',
-   'git switch -c feature/readme\\ngit switch main\\ngit merge feature/readme',
-   'git diff\\ngit diff --staged\\ngit show HEAD',
-   'git log --oneline --graph --all\\ngit revert <commit-sha>\\ngit status',
-   'git restore --staged config.json\\ngit status',
-   'git branch -vv\\ngit remote -v',
-   'git stash push -m "wip"\\ngit stash list\\ngit stash pop',
-   'git fetch origin\\ngit log HEAD..origin/main --oneline'
+   'git status\ngit add src/app.py\ngit commit -m "Add input validation"',
+   'git switch -c feature/readme\ngit switch main\ngit merge feature/readme',
+   'git diff\ngit diff --staged\ngit show HEAD',
+   'git log --oneline --graph --all\ngit revert <commit-sha>\ngit status',
+   'git restore --staged config.json\ngit status',
+   'git branch -vv\ngit remote -v',
+   'git stash push -m "wip"\ngit stash list\ngit stash pop',
+   'git fetch origin\ngit log HEAD..origin/main --oneline'
   ],
   linux:[
-   'pwd\\nls -lah\\ncd projects',
+   'pwd\nls -lah\ncd projects',
    'grep -i "error" app.log | sort | uniq -c',
-   'find . -type f -name "*.py"\\nchmod u+x script.sh',
-   'ps aux | grep python\\ntail -f app.log',
-   'mkdir -p backups\\ncp config.json backups/config.json',
-   'head -n 5 data.csv\\ntail -n 5 data.csv',
-   'du -sh .\\ndf -h',
+   'find . -type f -name "*.py"\nchmod u+x script.sh',
+   'ps aux | grep python\ntail -f app.log',
+   'mkdir -p backups\ncp config.json backups/config.json',
+   'head -n 5 data.csv\ntail -n 5 data.csv',
+   'du -sh .\ndf -h',
    'printf "python\\\\nsql\\\\npython\\\\n" | sort | uniq'
   ],
   networking:[
@@ -1556,6 +2131,7 @@ function studyQuestionFor(card,index){
  var useLabel=Array.from(card.querySelectorAll('.csai-concept-use-label,b')).find(function(n){return /why use it here|where you would use it|why this example is useful/i.test(String(n.textContent||''));});
  var use=useLabel&&useLabel.nextElementSibling?String(useLabel.nextElementSibling.textContent||'').trim():'';
  var c=code.replace(/\r/g,''),t=norm(label+' '+lesson),language=langNameForQuestion(lang);
+ if(Object.prototype.hasOwnProperty.call(curatedShows,c.trim()))return'Trace this example line by line before running it. Which line shows '+label+', and what result do you expect?';
 
  /* Common examples the learner repeatedly asks about: make these exam-style and specific. */
  if(/prefix\s*=\s*\[\s*0\s*\]/.test(c)&&/prefix\s*\.append\s*\(\s*prefix\s*\[\s*-1\s*\]/.test(c))return'Given a list of numbers, build a prefix-sum list that starts at 0 and stores the running total after each number. What list should the shown input produce?';
@@ -1630,7 +2206,7 @@ function buildLesson(lesson){
  var list=set.querySelector('.csai-study-list');
  /* Key-idea examples come first so the visible lesson follows the concept list one-for-one. */
  plan.forEach(function(p,pi){
-  var made=generatedForPlan(b,course,p,pi,used),html;
+  var made=withCuratedExample(course,title,p.label,generatedForPlan(b,course,p,pi,used)),html;
   if(made.type==='python')html=pythonConceptCard(b,index,total,p.label,made.code,p.kind);
   else if(made.type==='native')html=nativeConceptCard(b,index,total,p.label,made.entry,p.kind);
   else html=conceptScenarioCard(b,index,total,p.label,p.kind);
@@ -1647,7 +2223,7 @@ function buildLesson(lesson){
 }
 
 function fixHomeStat(){document.querySelectorAll('.av4-stat strong').forEach(function(n){if(/^4\s*[–-]\s*8$|^5\s*[–-]\s*8$/.test(String(n.textContent||'').trim()))n.textContent='Every idea';});document.querySelectorAll('.av4-stat span').forEach(function(n){if(/Examples per lesson/i.test(n.textContent||''))n.textContent='A distinct example for every key concept';});}
-async function runExample(button){var root=button.closest('.csai-study-example'),area=root&&root.querySelector('.csai-study-code'),out=root&&root.querySelector('[data-study-output]');if(!root||!area||!out)return;var lang=String(root.getAttribute('data-language')||area.dataset.language||'python').toLowerCase();button.disabled=true;out.textContent=lang==='cpp'?'Running C++…':(window.CSAIPythonRunner&&window.CSAIPythonRunner.isReady&&window.CSAIPythonRunner.isReady()?'Running Python…':'Preparing Python…');try{var start=performance.now(),result;if(lang==='cpp'){if(!window.CSAICppRunner||typeof window.CSAICppRunner.runSource!=='function')throw new Error('C++ runner is still loading. Try again in a moment.');result=await window.CSAICppRunner.runSource(area.value);}else{if(!window.CSAIPythonRunner||typeof window.CSAIPythonRunner.runSource!=='function')throw new Error('Python runner is still loading. Try again in a moment.');result=await window.CSAIPythonRunner.runSource(area.value);}var ms=result.milliseconds!=null?result.milliseconds:Math.round(performance.now()-start);out.textContent=(result.error?'Run error':'Run complete ✓')+'\n'+(result.text||'(no output)')+'\n\n'+(lang==='cpp'?'C++':'Python')+' run: '+ms+' ms';}catch(error){out.textContent='Runner error\n'+(error.message||String(error));}finally{button.disabled=false;}}
+async function runExample(button){var root=button.closest('.csai-study-example'),area=root&&root.querySelector('.csai-study-code'),out=root&&root.querySelector('[data-study-output]');if(!root||!area||!out)return;var lang=String(root.getAttribute('data-language')||area.dataset.language||'python').toLowerCase();button.disabled=true;out.textContent=lang==='cpp'?'Running C++…':(window.CSAIPythonRunner&&window.CSAIPythonRunner.isReady&&window.CSAIPythonRunner.isReady()?'Running Python…':'Preparing Python…');try{var start=performance.now(),result;if(lang==='cpp'){if(!window.CSAICppRunner||typeof window.CSAICppRunner.runSource!=='function')throw new Error('C++ runner is still loading. Try again in a moment.');result=await window.CSAICppRunner.runSource(area.value,{onStatus:function(t){out.textContent=t;}});}else{if(!window.CSAIPythonRunner||typeof window.CSAIPythonRunner.runSource!=='function')throw new Error('Python runner is still loading. Try again in a moment.');result=await window.CSAIPythonRunner.runSource(area.value);}var ms=result.milliseconds!=null?result.milliseconds:Math.round(performance.now()-start);out.textContent=(result.error?'Run error':'Run complete ✓')+'\n'+(result.text||'(no output)')+'\n\n'+(lang==='cpp'?'C++':'Python')+' run: '+ms+' ms';}catch(error){out.textContent='Runner error\n'+(error.message||String(error));}finally{button.disabled=false;}}
 function bind(){document.addEventListener('click',function(e){var run=e.target.closest&&e.target.closest('[data-study-run]');if(run){e.preventDefault();runExample(run);return;}var reset=e.target.closest&&e.target.closest('[data-study-reset]');if(reset){e.preventDefault();var root=reset.closest('.csai-study-example'),area=root&&root.querySelector('.csai-study-code'),out=root&&root.querySelector('[data-study-output]');if(area)area.value=area.defaultValue;if(out)out.textContent='Reset.';}},true);document.addEventListener('pointerover',function(e){if(e.target.closest&&e.target.closest('.csai-study-example')&&window.CSAIPythonRunner&&typeof window.CSAIPythonRunner.prewarm==='function')window.CSAIPythonRunner.prewarm();},true);document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches('.csai-study-code')&&window.CSAIPythonRunner&&typeof window.CSAIPythonRunner.prewarm==='function')window.CSAIPythonRunner.prewarm();},true);}
 function lessons(){return Array.from(document.querySelectorAll('.lesson'));}
 function currentLesson(){return document.querySelector('.lesson[open]')||lessons()[0]||null;}

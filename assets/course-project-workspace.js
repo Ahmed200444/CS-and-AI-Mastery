@@ -87,7 +87,7 @@ function validation(code,lang,p){
 }
 async function execute(lang,code,out,p){
  if(lang==='python'){out.textContent='Loading Python runner…';var r=await runPython(code);out.innerHTML='<span class="'+(r.error?'bad':'ok')+'">'+(r.error?'Run error':'Output')+'</span>\n'+esc(r.text||'(no printed output)');return}
- if(lang==='cpp'){out.textContent='Running C++…';if(!window.CSAICppRunner||typeof window.CSAICppRunner.runSource!=='function')throw new Error('C++ runner is still loading.');var t=performance.now(),c=await window.CSAICppRunner.runSource(code);out.innerHTML='<span class="'+(c.error?'bad':'ok')+'">'+(c.error?'C++ error':'Output')+'</span>\n'+esc(c.text||'(no output)')+'\n\nC++ run: '+Math.round(performance.now()-t)+' ms';return}
+ if(lang==='cpp'){out.textContent='Running C++…';if(!window.CSAICppRunner||typeof window.CSAICppRunner.runSource!=='function')throw new Error('C++ runner is still loading.');var t=performance.now(),c=await window.CSAICppRunner.runSource(code,{onStatus:function(t){out.textContent=t}});out.innerHTML='<span class="'+(c.error?'bad':'ok')+'">'+(c.error?'C++ error':'Output')+'</span>\n'+esc(c.text||'(no output)')+'\n\nC++ run: '+Math.round(performance.now()-t)+' ms';return}
  if(lang==='javascript'){var j=await runJS(code);out.innerHTML='<span class="'+(j.error?'bad':'ok')+'">'+(j.error?'Run error':'Output')+'</span>\n'+esc(j.text||'(no console output)');return}
  if(lang==='sql'){var q=await runSQL(code);out.innerHTML='<span class="'+(q.error?'bad':'ok')+'">'+(q.error?'SQL error':'Output')+'</span>\n'+esc(q.text);return}
  if(lang==='html'){out.innerHTML='';var f=document.createElement('iframe');f.className='project-preview';f.setAttribute('sandbox','allow-scripts');f.srcdoc=code;out.appendChild(f);return}

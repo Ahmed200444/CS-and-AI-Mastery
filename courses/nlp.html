@@ -79,11 +79,11 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 cleaned = text.strip().lower()
 cleaned = cleaned.replace(&quot;&#39;&quot;, &quot;&quot;)
 # &#39;the dogs barking!!&#39; -- more consistent, ready for tokenization</pre>
-<div class="note"><b>Common mistake:</b> Over-cleaning and destroying meaningful signal — stripping ALL punctuation can lose meaningful distinctions (e.g.</div>
+<div class="note"><b>Common mistake:</b> Over-cleaning and destroying meaningful signal — stripping ALL punctuation can lose meaningful distinctions (e.g. between a question and a statement).</div>
 </div></details><details class="lesson" data-lesson="nlp-tokenization" >
 <summary><span class="num">03</span><span class="title">Tokenization</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain what tokenization does and why it&#39;s the first real NLP step</li></ul>
-<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Tokenization splits text into units (tokens) a model can process — usually words or sub-word pieces. Modern transformer tokenizers often split into SUB-WORD units (e.g.</p></section>
+<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Tokenization splits text into units (tokens) a model can process — usually words or sub-word pieces. Modern transformer tokenizers often split into SUB-WORD units (e.g. so that “unhappiness” may become “un”, “happi” and “ness”).</p></section>
 <h3>Key concepts</h3><div class="meta"><span class="pill">tokenization</span><span class="pill">sub-word tokens</span><span class="pill">vocabulary size</span><span class="pill">sub-word</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># word-level: &#39;unhappiness&#39; -&gt; [&#39;unhappiness&#39;]  -- rare word, no info to share with similar words
 # sub-word: &#39;unhappiness&#39; -&gt; [&#39;un&#39;, &#39;happi&#39;, &#39;ness&#39;]  -- shares pieces with &#39;happy&#39;, &#39;happiness&#39;, &#39;unfair&#39;</pre>

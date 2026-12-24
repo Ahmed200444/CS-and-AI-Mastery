@@ -148,7 +148,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # preference can flip, even though nothing about the ANSWERS changed
 # verbosity preference: a longer, padded, factually worse answer can be
 # preferred over a shorter, correct one -- length itself biasing the grade</pre>
-<div class="note"><b>Common mistake:</b> Treating an automated judge&#39;s score as objective ground truth simply because it&#39;s produced by a model and expressed as a number -- judges have documented, real biases (order, verbosity.</div>
+<div class="note"><b>Common mistake:</b> Treating an automated judge&#39;s score as ground truth because it is a number from a model. Judges have known biases (order, length, position, self-preference) to check.</div>
 </div></details><details class="lesson" data-lesson="lleval-pairwise-ranking" >
 <summary><span class="num">09</span><span class="title">Pairwise Comparison and Ranking</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Design a counterbalanced pairwise comparison protocol and interpret win rates with appropriate uncertainty</li></ul>
@@ -163,7 +163,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 </div></details><details class="lesson" data-lesson="lleval-human-eval-rubrics" >
 <summary><span class="num">10</span><span class="title">Human Evaluation and Rubrics</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Design an effective human-evaluation rubric, including how disagreement is handled</li></ul>
-<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Human evaluation remains essential for genuinely subjective qualities automated metrics can&#39;t fully capture. A good rubric has clear scoring anchors (concrete examples of what a 3 vs.</p></section>
+<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Human evaluation remains essential for genuinely subjective qualities automated metrics can&#39;t fully capture. A good rubric has clear scoring anchors (concrete examples of what a 3 vs. a 5 look like).</p></section>
 <h3>Key concepts</h3><div class="meta"><span class="pill">rubric design</span><span class="pill">scoring anchors</span><span class="pill">blind review</span><span class="pill">inter-rater agreement</span><span class="pill">adjudication</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># what makes a rubric ANCHOR concrete, not just a numeric scale:
 # vague: &#39;rate helpfulness from 1 to 5&#39;

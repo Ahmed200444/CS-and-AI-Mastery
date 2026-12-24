@@ -103,7 +103,7 @@ for t in reversed(range(1, num_steps)):
 </div></details><details class="lesson" data-lesson="diff-sampling-guidance" >
 <summary><span class="num">05</span><span class="title">Sampling &amp; classifier-free guidance</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain the sampling loop and how classifier-free guidance strengthens conditioning</li></ul>
-<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Sampling runs the learned reverse process: start from noise, repeatedly denoise, get an image. Classifier-free guidance is a widely-used trick to make conditioning (e.g.</p></section>
+<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Sampling runs the learned reverse process: start from noise, repeatedly denoise, get an image. Classifier-free guidance is a widely-used trick to make conditioning (e.g. a text prompt) steer the result more strongly.</p></section>
 <h3>Key concepts</h3><div class="meta"><span class="pill">sampling loop</span><span class="pill">classifier-free guidance</span><span class="pill">guidance scale trade-off</span><span class="pill">trade-off of increasing the guidance scale</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="candidate"># classifier-free guidance (simplified):
 conditioned_pred = model(x_t, t, prompt_embedding)
@@ -139,7 +139,7 @@ noise -&gt; [denoise step] x N (N is tunable: fewer steps = faster but lower qua
 # prompt -&gt; [content filter] -&gt; generation -&gt; [output image filter] -&gt; [watermark/metadata] -&gt; user
 # both prompt AND output are checked -- filtering only the prompt misses cases
 # where a benign prompt still produces disallowed output content</pre>
-<div class="note"><b>Common mistake:</b> Filtering only the input prompt and assuming that&#39;s sufficient — a seemingly benign prompt can still occasionally produce disallowed output content, so real systems check the OUTPUT too, not.</div>
+<div class="note"><b>Common mistake:</b> Filtering only the input prompt. A harmless-looking prompt can still produce disallowed output, so real systems check the output as well as the input.</div>
 </div></details><details class="lesson" data-lesson="diffusion-ddpm" >
 <summary><span class="num">09</span><span class="title">DDPM: the foundational diffusion paper</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain what DDPM specifically established for diffusion models</li></ul>

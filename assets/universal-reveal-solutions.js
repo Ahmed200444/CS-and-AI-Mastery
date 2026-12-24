@@ -53,14 +53,7 @@ var EASY={
 second_number = int("3")
 answer = first_number + second_number
 print(answer)  # 8`,
-  'write a list comprehension':`# The exercise asks for a list comprehension, but this is the clearest
-# beginner version of the same logic.
-squares = []
-
-for number in range(5):
-    square = number * number
-    squares.append(square)
-
+  'write a list comprehension':`squares = [n * n for n in range(5)]
 print(squares)  # [0, 1, 4, 9, 16]`,
   'safe dictionary access':`if 'age' in d:
     print(d['age'])
@@ -214,18 +207,23 @@ function addStyle(){
  `;document.head.appendChild(s)
 }
 
+// True only when the site holds an actual answer for this exercise, not just a hint.
+function hasSolution(item,index){
+ var cfg=structured[keyFor(item,index)]||{};
+ return !!((EASY[courseId]&&EASY[courseId][norm(item&&item.title)])||cfg.easySolution||item.easySolution||cfg.solution||item.solution||item.modelAnswer||item.sampleAnswer||item.expectedAnswer||item.answer||item.expected);
+}
 function insertSolution(task,item,index){
  if(task.querySelector('[data-reveal-solution]'))return;
  var toolbar=task.querySelector('.oa-toolbar')||task.querySelector('.oa-response-actions');
  if(!toolbar)return;
  var publish=toolbar.querySelector('[data-publish]');
- var btn=document.createElement('button');btn.type='button';btn.className='oa-btn reveal';btn.setAttribute('data-reveal-solution','');btn.textContent='Reveal solution';
+ var btn=document.createElement('button');btn.type='button';btn.className='oa-btn reveal';btn.setAttribute('data-reveal-solution','');var real=hasSolution(item,index),showLabel=real?'Reveal solution':'Show hint';btn.textContent=showLabel;
  if(publish)toolbar.insertBefore(btn,publish);else toolbar.appendChild(btn);
  var panel=document.createElement('div');panel.className='oa-solution';panel.hidden=true;panel.setAttribute('data-solution-panel','');
  var sol=solutionFor(item,index,task),lang=languageFor(task),codeLike=lang!=='text'&&(/\n/.test(sol)||/^(def |class |SELECT |INSERT |UPDATE |DELETE |CREATE |const |let |function |<)/i.test(sol.trim()));
- panel.innerHTML='<div class="oa-solution-head"><span>Easiest solution</span><span style="font-size:.72rem;color:var(--muted)">beginner-friendly</span></div>'+(codeLike?'<pre>'+esc(sol)+'</pre>':'<div class="plain">'+esc(sol)+'</div>');
+ panel.innerHTML='<div class="oa-solution-head"><span>'+(real?'Easiest solution':'Hint (no worked solution yet)')+'</span><span style="font-size:.72rem;color:var(--muted)">beginner-friendly</span></div>'+(codeLike?'<pre>'+esc(sol)+'</pre>':'<div class="plain">'+esc(sol)+'</div>');
  var work=task.querySelector('.oa-work')||task;work.appendChild(panel);
- btn.addEventListener('click',function(){panel.hidden=!panel.hidden;btn.textContent=panel.hidden?'Reveal solution':'Hide solution'});
+ btn.addEventListener('click',function(){panel.hidden=!panel.hidden;btn.textContent=panel.hidden?showLabel:(real?'Hide solution':'Hide hint')});
 }
 
 function normalizeResponseTask(task,item,index){

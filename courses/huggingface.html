@@ -112,7 +112,7 @@ outputs = model(**inputs)</pre>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true">classifier = pipeline(&#39;zero-shot-classification&#39;)
 classifier(&#39;This is a course about Kubernetes&#39;, candidate_labels=[&#39;education&#39;, &#39;sports&#39;, &#39;cooking&#39;])
 # scores each candidate label WITHOUT the model ever being trained on these exact labels</pre>
-<div class="note"><b>Common mistake:</b> Assuming one general-purpose model handles every task well -- most pipeline tasks use models specifically fine-tuned for that exact task, which is why picking the right task name (not just.</div>
+<div class="note"><b>Common mistake:</b> Assuming one general model handles every task well. Most pipeline tasks use models fine-tuned for that task, so picking the right task name matters, not just any model.</div>
 </div></details><details class="lesson" data-lesson="hf-embeddings-feature-extraction" >
 <summary><span class="num">06</span><span class="title">Embeddings &amp; feature extraction</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Generate and use embeddings from a Hugging Face model</li></ul>
@@ -135,8 +135,8 @@ tokenized = dataset.map(lambda x: tokenizer(x[&#39;text&#39;], truncation=True),
 </div></details><details class="lesson" data-lesson="hf-auth-gated" >
 <summary><span class="num">08</span><span class="title">Authentication, access tokens &amp; gated models</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Authenticate with the Hub and access gated models correctly</li></ul>
-<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Some models on the Hub are gated -- you must accept a license agreement on the model&#39;s page before you&#39;re allowed to download it (common for newer, more powerful models like Llama). Authenticating with an access token (via `huggingface-cli login` or passing a token directly) is required both for gated models and for uploading your own models/datasets.</p></section>
-<h3>Key concepts</h3><div class="meta"><span class="pill">access token</span><span class="pill">gated model</span><span class="pill">huggingface-cli login</span></div>
+<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Some models on the Hub are gated -- you must accept a license agreement on the model&#39;s page before you&#39;re allowed to download it (common for newer, more powerful models like Llama). Authenticating with an access token (via `hf auth login` or passing a token directly) is required both for gated models and for uploading your own models/datasets.</p></section>
+<h3>Key concepts</h3><div class="meta"><span class="pill">access token</span><span class="pill">gated model</span><span class="pill">hf auth login</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true">from huggingface_hub import login
 login(token=&#39;hf_...&#39;)  # or set the HF_TOKEN environment variable
 
@@ -182,7 +182,7 @@ gr.Interface(fn=classify, inputs=&#39;text&#39;, outputs=&#39;label&#39;).launch
 </div></details><details class="lesson" data-lesson="hf-quantization-integration" >
 <summary><span class="num">12</span><span class="title">Quantization, efficient inference &amp; integrating with PyTorch/RAG/APIs</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain quantization&#39;s practical trade-off and connect Hugging Face into a larger system</li></ul>
-<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>As covered conceptually in the PyTorch/TensorFlow tracks, quantization reduces a model&#39;s numerical precision to shrink memory use and speed up inference -- `transformers` makes this practical via the bitsandbytes integration (e.g.</p></section>
+<section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>As covered conceptually in the PyTorch/TensorFlow tracks, quantization reduces a model&#39;s numerical precision to shrink memory use and speed up inference -- `transformers` makes this practical via the bitsandbytes integration (e.g. for loading a model in 8-bit or 4-bit).</p></section>
 <h3>Key concepts</h3><div class="meta"><span class="pill">quantization</span><span class="pill">load_in_8bit</span><span class="pill">system integration</span><span class="pill">typically get used</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true">from transformers import AutoModelForCausalLM
 model = AutoModelForCausalLM.from_pretrained(&#39;gpt2&#39;, load_in_8bit=True, device_map=&#39;auto&#39;)

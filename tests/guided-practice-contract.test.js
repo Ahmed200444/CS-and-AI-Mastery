@@ -1,6 +1,7 @@
 const fs=require('fs');
 const path=require('path');
 const {spawnSync}=require('child_process');
+const vm=require('vm');
 const ROOT=path.resolve(__dirname,'..');
 const COURSE_DIR=path.join(ROOT,'assets','course-data');
 const GUIDE_DIR=path.join(ROOT,'assets','practice-guidance');
@@ -62,13 +63,16 @@ for(const file of files){
   const html=fs.readFileSync(htmlPath,'utf8');
   const matches=html.match(/practice-guidance\.js/g)||[];
   if(matches.length!==1)fail(`Practice guidance script count ${matches.length} in ${course.id}.html`);
-  const workspace=html.indexOf('course-project-workspace.js'),guidance=html.indexOf('practice-guidance.js');
-  if(workspace>=0&&guidance<workspace)fail(`Guidance loads before project workspace in ${course.id}.html`);
 }
 
 const index=JSON.parse(fs.readFileSync(path.join(ROOT,'assets','practice-guidance-index.json'),'utf8'));
 if(index.schemaVersion!==2)fail('Practice guidance index is not schema v2');
 if(!index.courses||index.courses.length!==files.length)fail('Practice guidance index does not cover every course');
+for(const c of index.courses){
+  const g=JSON.parse(fs.readFileSync(path.join(GUIDE_DIR,c.id+'.json'),'utf8')),ls=Object.values(g.lessons);
+  const actual={lessons:ls.length,examples:ls.reduce((n,l)=>n+l.examples.length,0),exercises:g.exercises.length,projects:g.projects.length,quiz:g.quiz.length};
+  if(JSON.stringify(c.counts)!==JSON.stringify(actual))fail(`Practice guidance index counts are stale for ${c.id}`);
+}
 const indexHtml=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
 if((indexHtml.match(/practice-guidance\.js/g)||[]).length!==1)fail('index.html must load practice guidance exactly once');
 
@@ -110,20 +114,40 @@ t=practiceText('cpp-dsa','lesson','C++ toolchain, compilation & program structur
 t=practiceText('distributed-systems','project','Consistent hash ring simulator');mustHave(t,['hash function','reassignment measurement'],'Consistent hash ring');
 
 const ui=fs.readFileSync(path.join(ROOT,'assets','practice-guidance.js'),'utf8');
-if(!ui.includes("var steps=arr(g.requirements).length?arr(g.requirements):arr(g.steps)"))fail('UI must prefer requirements for every guidance type');
-if(!ui.includes("var listTag='ul'"))fail('All requirement briefs must render as unnumbered bullets');
+// v5.72 replaced the visible requirement briefs with one static "Question" block.
+const guideFn=(ui.match(/function guideElement\(g,kind\)\{[\s\S]*?\n\}/)||[''])[0];
+if(!guideFn.includes('return questionOnlyElement(g.question,kind);'))fail('Every visible brief must be the single question block');
+const questionFn=(ui.match(/function questionOnlyElement\(question,kind\)\{[\s\S]*?\n\}/)||[''])[0];
+if(!questionFn.includes("document.createElement('div')"))fail('Question block must render as a static element');
 if(ui.includes("kind==='project'?'ul':'ol'"))fail('Old project-only bullet behavior remains');
-if(!ui.includes("document.createElement('section')"))fail('Requirement briefs must render as static sections');
 if(ui.includes("document.createElement('details')"))fail('Requirement briefs must not be clickable/collapsible details');
 if(ui.includes("<summary>"))fail('Requirement briefs must not use clickable summary headers');
-if(!ui.includes('csai-guide-required\">REQUIRED'))fail('Every requirement brief must visibly identify itself as REQUIRED');
+if(ui.includes('csai-guide-required">REQUIRED'))fail('The question block must not carry a REQUIRED badge');
 if(!ui.includes("body.insertBefore(lg,body.firstChild)"))fail('Lesson requirements must be first inside every lesson body');
 if(!ui.includes("pre.insertAdjacentElement('beforebegin',g)"))fail('Example requirements must appear before each example');
 if(ui.includes("pre.insertAdjacentElement('afterend',g)"))fail('Example requirements must not appear below examples');
 if(ui.includes('cursor:pointer'))fail('Requirement brief styling must not imply click/toggle behavior');
+
+// Project cards are rendered by a later script, so guidance must rescan when they are added.
+let observed,onMutation,scheduled=0;
+const noop=()=>{};
+vm.runInNewContext(ui,{
+  window:{},location:{href:'http://127.0.0.1/courses/python.html'},URL,console,clearTimeout:noop,
+  setTimeout(){scheduled++;return 1},fetch:()=>Promise.reject(new Error('not used')),
+  MutationObserver:class{constructor(cb){onMutation=cb}observe(target,options){observed=options}},
+  document:{currentScript:{src:'http://127.0.0.1/assets/practice-guidance.js'},readyState:'loading',documentElement:{},
+    head:{appendChild:noop},addEventListener:noop,getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[],
+    createElement:()=>({setAttribute:noop,style:{}})}
+});
+if(!observed||!observed.childList||!observed.subtree)fail('Guidance must observe the whole document for late content');
+const added=cls=>[{addedNodes:[{nodeType:1,matches:selector=>selector.split(',').includes(cls),querySelector:()=>null}]}];
+let before=scheduled;onMutation(added('.unrelated'));
+if(scheduled!==before)fail('Unrelated nodes must not trigger a guidance rescan');
+onMutation(added('.project-card[data-project]'));
+if(scheduled!==before+1)fail('Late project cards must trigger a guidance rescan');
 const check=spawnSync(process.execPath,['--check',path.join(ROOT,'assets','practice-guidance.js')],{encoding:'utf8'});
 if(check.status!==0)fail('practice-guidance.js syntax error: '+check.stderr);
 
-const expected={courses:62,lessons:800,examples:895,exercises:794,projects:271,quiz:1585};
+const expected={courses:63,lessons:808,examples:900,exercises:807,projects:274,quiz:1610};
 for(const [k,v] of Object.entries(expected))if(counts[k]!==v)fail(`Coverage drift ${k}: ${counts[k]} != ${v}`);
 console.log('Complete exam-style guidance contract passed:',counts);

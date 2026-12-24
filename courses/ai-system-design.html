@@ -70,7 +70,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # system design knowledge: &#39;given THIS product requirement, should I use RAG at
 # all, combined with what else, with what fallback if retrieval finds nothing,
 # and what does this cost at our expected traffic volume&#39;</pre>
-<div class="note"><b>Common mistake:</b> Assuming deep knowledge of one technique (e.g.</div>
+<div class="note"><b>Common mistake:</b> Assuming deep knowledge of one technique (e.g. RAG) means you can design a whole system around it.</div>
 </div></details><details class="lesson" data-lesson="aisd-choosing-approach" >
 <summary><span class="num">02</span><span class="title">Choosing the right approach: prompting vs. RAG vs. fine-tuning vs. traditional ML</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Apply concrete decision criteria to choose between the four major AI approaches for a given requirement</li></ul>
@@ -117,7 +117,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # sensitive-adjacent data, since operational risk of self-hosting badly can be worse
 # very high sustained volume + existing MLOps capability -&gt; self-hosted can
 # become genuinely more cost-effective over time</pre>
-<div class="note"><b>Common mistake:</b> Treating this as a single-factor decision (e.g.</div>
+<div class="note"><b>Common mistake:</b> Treating this as a single-factor decision (e.g. price alone), ignoring latency, privacy, quality and operational effort.</div>
 </div></details><details class="lesson" data-lesson="aisd-sync-async" >
 <summary><span class="num">06</span><span class="title">Synchronous vs. asynchronous AI workflows</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Decide when an AI workflow should block the user&#39;s request versus run in the background</li></ul>
@@ -173,7 +173,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # a third-party AI provider&#39;s rate limiting: THEY set the limits, can change
 # them without notice, and your own legitimate traffic burst can trigger it
 # unpredictably -- requiring a fallback plan you control, since the limit itself isn&#39;t yours to adjust</pre>
-<div class="note"><b>Common mistake:</b> Assuming a third-party AI provider&#39;s rate limits behave like your own API&#39;s, under your control -- they don&#39;t, and a real system needs a genuine fallback plan for when they&#39;re hit, not just.</div>
+<div class="note"><b>Common mistake:</b> Assuming a third-party AI provider&#39;s rate limits are under your control like your own API&#39;s. They are not, so plan a real fallback instead of just retrying and hoping.</div>
 </div></details><details class="lesson" data-lesson="aisd-fallbacks-bad-output" >
 <summary><span class="num">11</span><span class="title">Fallbacks when models produce bad or missing output</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Design specific fallbacks for AI-specific failure modes, distinct from general service failure handling</li></ul>
@@ -196,7 +196,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # low stakes + reversible (e.g. a draft suggestion the user can freely edit)
 # -&gt; full automation is likely fine
 # middle ground -&gt; route only LOW-CONFIDENCE outputs to human review</pre>
-<div class="note"><b>Common mistake:</b> Defaulting to either extreme -- full automation regardless of stakes, or requiring human review for everything regardless of how low-stakes and reversible the action is -- both waste the.</div>
+<div class="note"><b>Common mistake:</b> Choosing an extreme: automating everything whatever the stakes, or reviewing even trivial, reversible actions. One exposes people to risk, the other wastes reviewers.</div>
 </div></details><details class="lesson" data-lesson="aisd-evaluation-in-system" >
 <summary><span class="num">13</span><span class="title">Designing evaluation into the system</span><label class="check"><input type="checkbox" data-complete> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Design what to evaluate and when, at the architecture level, distinct from MLOps&#39;s own evaluation-gate mechanics</li></ul>

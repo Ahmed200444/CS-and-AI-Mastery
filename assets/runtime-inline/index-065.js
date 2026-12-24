@@ -39,7 +39,10 @@ function toggleTheme(){ window.toggleGlobalTheme(); }
   btn.id = 'g-theme-toggle';
   btn.setAttribute('aria-label', 'Toggle light and dark mode');
   btn.setAttribute('data-act', 'toggleGlobalTheme()');
-  btn.innerHTML = saved === 'light' ? '\u2600\ufe0f Light' : '\ud83c\udf19 Dark';
+  // The label names the mode a click switches to, based on the theme the site is actually showing.
+  var shown = 'light';
+  try{ shown = localStorage.getItem('cs-ai-mastery-theme') || localStorage.getItem('theme') || 'light'; }catch(e){}
+  btn.innerHTML = shown === 'dark' ? '\u2600\ufe0f Light' : '\ud83c\udf19 Dark';
   document.addEventListener('DOMContentLoaded', function(){ document.body.appendChild(btn); });
   if(document.readyState === 'complete' || document.readyState === 'interactive'){ document.body.appendChild(btn); }
   // Apply the SAME resolved starting theme to .py-app once it exists (it's
@@ -51,8 +54,8 @@ function toggleTheme(){ window.toggleGlobalTheme(); }
     try{ site = localStorage.getItem('cs-ai-mastery-theme') || localStorage.getItem('theme') || 'light'; }catch(e){}
     if(pyApp){ pyApp.setAttribute('data-theme', site === 'dark' ? 'dark' : 'light'); }
     var icon = document.getElementById('themeicon'), txt = document.getElementById('themetxt');
-    if(icon) icon.textContent = saved === 'light' ? '\ud83c\udf19' : '\u2600\ufe0f';
-    if(txt) txt.textContent = saved === 'light' ? 'Dark mode' : 'Light mode';
+    if(icon) icon.textContent = site === 'dark' ? '\u2600\ufe0f' : '\ud83c\udf19';
+    if(txt) txt.textContent = site === 'dark' ? 'Light mode' : 'Dark mode';
   });
 })();
 

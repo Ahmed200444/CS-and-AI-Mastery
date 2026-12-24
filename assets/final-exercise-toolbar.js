@@ -87,7 +87,7 @@ function normalizeTask(task,index){
   var reset=one(task.querySelectorAll('[data-reset]'));
   if(reset){reset.classList.add('oa-btn');reset.textContent='Reset'}
   var reveal=one(task.querySelectorAll('[data-reveal-solution]'));
-  if(reveal){reveal.classList.add('oa-btn','reveal');if(!/hide/i.test(reveal.textContent))reveal.textContent='Reveal solution'}
+  if(reveal){reveal.classList.add('oa-btn','reveal');if(!/hide|hint/i.test(reveal.textContent))reveal.textContent='Reveal solution'}
   var publish=ensurePublish(task,toolbar);
 
   appendInOrder(toolbar,[run,submit,reset,reveal,publish]);

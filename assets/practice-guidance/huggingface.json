@@ -876,7 +876,7 @@
           "import huggingface_hub",
           "access token",
           "gated model",
-          "huggingface-cli login",
+          "hf auth login",
           "Python"
         ],
         "requirements": [
@@ -1798,7 +1798,7 @@
         "tools": [
           "access token",
           "gated model",
-          "huggingface-cli login",
+          "hf auth login",
           "functions",
           "command-line input/arguments",
           "file/path handling when needed",
@@ -2883,7 +2883,7 @@
         "tools": [
           "access token",
           "gated model",
-          "huggingface-cli login",
+          "hf auth login",
           "Python"
         ],
         "requirements": [
@@ -3328,7 +3328,7 @@
         "tools": [
           "access token",
           "gated model",
-          "huggingface-cli login",
+          "hf auth login",
           "Python"
         ],
         "requirements": [
@@ -3401,7 +3401,7 @@
         "tools": [
           "access token",
           "gated model",
-          "huggingface-cli login",
+          "hf auth login",
           "Python"
         ],
         "requirements": [

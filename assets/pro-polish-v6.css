@@ -341,6 +341,10 @@ html[data-theme="dark"] .single-track-panel-btn{color:var(--st-text)!important}
 /* Older in-page tracks on phones: let the lesson column shrink and scroll wide code or tables inside itself instead of widening the page. */
 @media (max-width:880px){
   body.av4-shell > .app .main,body.av4-shell > .app .layout,body.av4-shell > .app .wrap,body.av4-shell > .app section{min-width:0;max-width:100%}
+  body.av4-shell > .app .main{box-sizing:border-box}
+  body.av4-shell > .app .main :not(pre) > code{overflow-wrap:anywhere}
+  body.av4-shell .cp-path-list{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+  body.av4-shell .cp-path-card{min-width:0;box-sizing:border-box}
   body.av4-shell > .app pre,body.av4-shell > .app .tbl,body.av4-shell > .app table{max-width:100%;overflow-x:auto}
   body.av4-shell > .app .layout,body.av4-shell > .app .content,body.av4-shell > .app .shell{grid-template-columns:minmax(0,1fr)!important}
 }

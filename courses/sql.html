@@ -86,8 +86,8 @@ LIMIT 5;</pre>
 <h3>Key concepts</h3><div class="meta"><span class="pill">primary key</span><span class="pill">foreign key</span><span class="pill">NOT NULL</span><span class="pill">UNIQUE</span><span class="pill">INTEGER</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="candidate">CREATE TABLE orders (
   order_id INTEGER PRIMARY KEY,
-  customer_id INTEGER,   -- a foreign key referencing customers(id)
-  email TEXT NOT NULL UNIQUE
+  customer_id INTEGER NOT NULL REFERENCES customers(id),  -- foreign key
+  order_number TEXT NOT NULL UNIQUE
 );</pre>
 <div class="note"><b>Common mistake:</b> Adding a foreign key column without actually enforcing (or checking) that the referenced row exists -- this silently allows orphaned references.</div>
 </div></details><details class="lesson" data-lesson="sql-joins-basics" >

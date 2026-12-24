@@ -87,7 +87,7 @@ async function runPractice(button,editor,out,lang){
    var sql=await waitFor('CSAISQLRunner','runSource');if(!sql)throw new Error('SQL runner is still loading.');var q=await sql.runSource(code);show(out,'<span class="'+(q.error?'bad':'ok')+'">'+(q.error?'SQL error':'Query complete ✓')+'</span>\n'+esc(q.text||'(no result rows)'));return;
   }
   if(lang==='cpp'){
-   var cpp=await waitFor('CSAICppRunner','runSource',3500);if(!cpp)throw new Error('C++ runner is still loading.');var c=await cpp.runSource(code);show(out,'<span class="'+(c.error?'bad':'ok')+'">'+(c.error?'C++ error':'Run complete ✓')+'</span>\n'+esc(c.text||'(no output)'));return;
+   var cpp=await waitFor('CSAICppRunner','runSource',3500);if(!cpp)throw new Error('C++ runner is still loading.');var c=await cpp.runSource(code,{onStatus:function(t){show(out,esc(t));}});show(out,'<span class="'+(c.error?'bad':'ok')+'">'+(c.error?'C++ error':'Run complete ✓')+'</span>\n'+esc(c.text||'(no output)'));return;
   }
   if(lang==='html'){
    out.classList.add('has-output');out.innerHTML='';var f=document.createElement('iframe');f.className='csai-try-preview';f.setAttribute('sandbox','allow-scripts');f.srcdoc=code;out.appendChild(f);return;

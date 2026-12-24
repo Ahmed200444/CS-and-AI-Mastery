@@ -76,7 +76,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 <summary><span class="num">02</span><span class="title">Model versioning &amp; the model registry</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain what a model registry tracks and why version identity must be explicit</li><li>Apply the industry-focused professional additions in a realistic company workflow: feature store awareness.</li></ul>
 <section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>A model registry tracks every trained model as a versioned artifact -- not just the weights, but the training data version, the code/config that produced it, and its evaluation metrics, all tied to one identifiable version.</p></section>
-<div class="note benchmark-note" data-benchmark-note="true"><b>Professional benchmark addition: </b>These company-use concepts were kept after comparing the course with public syllabi from professional training providers: feature store awareness.</div><h3>Key concepts</h3><div class="meta"><span class="pill">model registry</span><span class="pill">model versioning</span><span class="pill">artifact tracking</span><span class="pill">feature store awareness</span></div>
+<h3>Key concepts</h3><div class="meta"><span class="pill">model registry</span><span class="pill">model versioning</span><span class="pill">artifact tracking</span><span class="pill">feature store awareness</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># what a registry entry actually captures:
 # version: 'fraud-detector-v1.4.2'
 # stage: 'production'
@@ -88,7 +88,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 <summary><span class="num">03</span><span class="title">Reproducible training runs</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Explain what must be fixed/recorded for a training run to be genuinely reproducible</li><li>Apply the industry-focused professional additions in a realistic company workflow: experiment tracking.</li></ul>
 <section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>A reproducible training run means anyone (including future you) can rerun the exact same training process and get the same model -- requiring a fixed random seed, a pinned, recorded version of the training data (not just &#39;the data as of whenever&#39;), and pinned library/dependency versions.</p></section>
-<div class="note benchmark-note" data-benchmark-note="true"><b>Professional benchmark addition: </b>These company-use concepts were kept after comparing the course with public syllabi from professional training providers: experiment tracking.</div><h3>Key concepts</h3><div class="meta"><span class="pill">reproducibility</span><span class="pill">random seeds</span><span class="pill">data versioning</span><span class="pill">dependency pinning</span><span class="pill">experiment tracking</span></div>
+<h3>Key concepts</h3><div class="meta"><span class="pill">reproducibility</span><span class="pill">random seeds</span><span class="pill">data versioning</span><span class="pill">dependency pinning</span><span class="pill">experiment tracking</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># reproducibility requires ALL of these fixed and recorded, not just one:
 # random_seed = 42
 # training_data_version = 'dataset-snapshot-2026-03-01'  -- not 'latest'
@@ -138,7 +138,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 # QLoRA (Hugging Face's own coverage): quantize the frozen base model
 # specifically to make TRAINING fit in less memory -- a different goal,
 # a different point in the model's lifecycle, using the same underlying idea</pre>
-<div class="note"><b>Common mistake:</b> Assuming model weights are the only real memory cost in serving -- KV-cache grows with context length and concurrent request count, and can become the actual bottleneck even when the.</div>
+<div class="note"><b>Common mistake:</b> Assuming model weights are the only serving memory cost. The KV cache grows with context length and concurrent requests and can become the real bottleneck.</div>
 </div></details><details class="lesson" data-lesson="mlops-measuring-inference-performance">
 <summary><span class="num">08</span><span class="title">Measuring and Regression-Testing Inference Performance</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Name the specific metrics used to measure inference performance, and design a regression check for a serving change</li></ul>
@@ -186,7 +186,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--text:#e
 <summary><span class="num">12</span><span class="title">Model monitoring: what to actually track</span><label class="check"><input data-complete="" type="checkbox"/> Complete</label></summary>
 <div class="body"><h3>What you will learn</h3><ul><li>Name the categories of signal a production model monitoring setup should track</li><li>Apply the industry-focused professional additions in a realistic company workflow: data validation / schema checks.</li></ul>
 <section class="lesson-main-explanation" data-main-explanation><h3>Explanation</h3><p>Beyond the drift signals from the previous lesson, production model monitoring typically tracks: prediction distribution (is the model suddenly predicting one class far more often than usual), input feature statistics (are individual features showing unexpected ranges or missing values), latency and error rates (is serving infrastructure itself healthy).</p></section>
-<div class="note benchmark-note" data-benchmark-note="true"><b>Professional benchmark addition: </b>These company-use concepts were kept after comparing the course with public syllabi from professional training providers: data validation / schema checks.</div><h3>Key concepts</h3><div class="meta"><span class="pill">prediction distribution monitoring</span><span class="pill">feature monitoring</span><span class="pill">serving health</span><span class="pill">ground-truth feedback</span><span class="pill">data validation / schema checks</span></div>
+<h3>Key concepts</h3><div class="meta"><span class="pill">prediction distribution monitoring</span><span class="pill">feature monitoring</span><span class="pill">serving health</span><span class="pill">ground-truth feedback</span><span class="pill">data validation / schema checks</span></div>
 <h3>Example</h3><pre class="code" data-example-audit="reference" data-reference-only="true"># monitoring categories, since no ONE metric is enough:
 # prediction distribution -- is the mix of predicted classes shifting unexpectedly?
 # input feature stats -- are individual features drifting or showing nulls?

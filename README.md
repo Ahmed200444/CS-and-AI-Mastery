@@ -8,7 +8,7 @@ An interactive learning platform for computer science, software engineering and 
 | | |
 |---|---|
 | Courses | 63 (62 listed in the catalog; Object-Oriented Programming is taught inside Python) |
-| Lessons | 808, each with an explanation, a runnable example and a check |
+| Lessons | 808, each with an explanation and a check |
 | Practice | 807 exercises, 1,610 knowledge checks and 232 projects (plus course capstones), with four-level project checks |
 | Learning paths | AI Engineer, Computer Engineer and Full-Stack, with phases in dependency order |
 | Code execution | Python, SQL, JavaScript and C++ in the browser; infrastructure topics use safe simulations |

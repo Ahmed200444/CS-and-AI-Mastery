@@ -22,7 +22,7 @@ var MANUAL={
   'fizzbuzz':['Create an empty list to store the answers.','Loop from 1 through n.','Check multiples of both 3 and 5 first, because those numbers also match the individual 3 and 5 conditions.','Add FizzBuzz, Fizz, Buzz, or the number itself to the list.','Return the completed list after the loop.'],
   'word frequency':['Create an empty dictionary for the counts.','Split the text into individual words.','Visit each word one at a time.','If the word already exists in the dictionary, increase its count; otherwise start it at 1.','Return the dictionary when every word has been counted.'],
   'fix a type error':['The values begin as strings, so arithmetic would not behave like normal number addition.','Convert each string to an integer first.','Add the two integers and print the result.'],
-  'write a list comprehension':['Start with an empty result list.','Loop through the numbers normally so each step is easy to see.','Calculate the square of the current number.','Append that square to the result list.'],
+  'write a list comprehension':['Write the value to keep first: n * n.','Then write where n comes from: for n in range(5).','Put both inside square brackets to build the list.'],
   'safe dictionary access':['Check whether the key exists before reading it.','If the key exists, use its value.','Otherwise handle the missing-key case instead of causing a KeyError.'],
   'catch a specific exception':['Put the risky division inside try.','If the division succeeds, use the answer normally.','If b is zero, Python raises ZeroDivisionError and the except block handles only that expected problem.'],
   'fix the mutable default argument bug':['Use None as the default instead of creating a list in the function definition.','When no list is supplied, create a fresh list inside the function.','Append the new item to that fresh list and return it.','This prevents data from one call leaking into later calls.']
@@ -83,6 +83,7 @@ function explanationFor(item,index,task,solution){
 function solutionText(panel){var pre=panel&&panel.querySelector('pre'),plain=panel&&panel.querySelector('.plain');return pre?pre.textContent:(plain?plain.textContent:'')}
 function addExplanationToTask(task,index){
  var panel=task.querySelector('[data-solution-panel]');if(!panel||panel.querySelector('[data-solution-explanation]'))return;
+ if(panel.querySelector('.oa-solution-head span')&&/^Hint/.test(panel.querySelector('.oa-solution-head span').textContent))return; // a hint is not an answer to explain
  var item=exercises[index]||{},steps=explanationFor(item,index,task,solutionText(panel));
  var box=document.createElement('div');box.setAttribute('data-solution-explanation','');box.className='oa-explanation';
  box.innerHTML='<div class="oa-explanation-title">Why this works</div><ol>'+steps.map(function(step){return'<li>'+esc(step)+'</li>'}).join('')+'</ol>';
