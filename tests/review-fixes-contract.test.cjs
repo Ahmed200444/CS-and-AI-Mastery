@@ -58,6 +58,19 @@ for(const [f,code] of tracks)assert.match(code,/cxOptionOrder\(l\.id, l\.choices
 // 4. Circles of radius 2 and 1: 3.14159*4 + 3.14159*1 = 15.70795.
 const index=read('index.html');assert.ok(index.includes('15.70795')&&!index.includes('15.71795'));
 
+// 6. Phones: course padding stays inside the screen, long file names wrap, and only one theme button shows.
+const polish=read('assets/pro-polish-v6.css');
+for(const rule of ['.app .main{box-sizing:border-box}',':not(pre) > code{overflow-wrap:anywhere}','minmax(min(280px,100%),1fr)'])assert(polish.includes(rule),'phone rule missing: '+rule);
+for(const [hasDock,directOpen,expected] of [[true,false,0],[false,false,1],[true,true,1]]){
+const added=[],track={hidden:false},dock={},direct={hidden:!directOpen};
+const element=()=>({dataset:{},setAttribute(){},addEventListener(){},remove(){}});
+const byId=id=>id==='g-theme-toggle'?(hasDock?dock:null):id==='csai-direct-course-view'?direct:id==='trackBox'?track:null;
+const box={window:{TRACK_REGISTRY:{sql:{containerId:'trackBox'}},addEventListener(){}},location:{hash:'#sql'},localStorage:storage(),MutationObserver:function(){this.observe=function(){}},requestAnimationFrame(){},setTimeout(){},getComputedStyle:e=>({display:e===direct&&!directOpen?'none':'block',visibility:'visible'}),
+document:{readyState:'complete',documentElement:{dataset:{}},head:{appendChild(){}},body:{appendChild:e=>added.push(e)},createElement:element,getElementById:byId,querySelectorAll:()=>[],addEventListener(){}}};
+vm.createContext(box);vm.runInContext(read('assets/course-theme-toggle.js'),box);
+assert.strictEqual(added.length,expected,'extra theme button: dock '+hasDock+', full-screen course '+directOpen);
+}
+
 // 5. Files are copied for offline use before the page reads them. A late copy throws and saves nothing.
 (async()=>{
 const saved=[],listeners={};

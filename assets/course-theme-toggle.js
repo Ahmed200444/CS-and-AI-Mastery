@@ -110,7 +110,10 @@ function scan(){
   addStyle();
   removeOldTopToggle();
   var existing=document.getElementById(FLOAT_ID);
-  if(!courseVisible()){
+  // The bottom dock already has a theme button; only the full-screen course view covers it.
+  var direct=document.getElementById('csai-direct-course-view');
+  var docked=document.getElementById('g-theme-toggle')&&(!direct||direct.hidden||getComputedStyle(direct).display==='none');
+  if(docked||!courseVisible()){
     if(existing)existing.remove();
     return;
   }
