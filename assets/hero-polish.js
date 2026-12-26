@@ -1,5 +1,25 @@
 (function(){
 'use strict';
+// Dashboard hero: a real exercise from the Python course ("Word frequency"), shown as a notebook
+// cell with the code going in and the result coming out. The output is what this code returns.
+
+var EXERCISE=''+
+  '<div class="av4-code-visual lab-cell">'+
+    '<div class="lab-cell-head"><strong>Word frequency</strong><span>Python exercise</span></div>'+
+    '<p class="lab-cell-task">Return a dict mapping each word in a string to its count.</p>'+
+    '<div class="lab-cell-row"><span class="lab-cell-gutter">In</span><pre><code>'+
+      '<b>def</b> word_count(text):\n'+
+      '    count = {}\n'+
+      '    <b>for</b> w <b>in</b> text.split():\n'+
+      '        count[w] = count.get(w, 0) + 1\n'+
+      '    <b>return</b> count\n\n'+
+      'word_count(<i>"to be or not to be"</i>)'+
+    '</code></pre></div>'+
+    '<div class="lab-cell-row lab-cell-out"><span class="lab-cell-gutter">Out</span><pre><code>'+
+      '{\'to\': 2, \'be\': 2, \'or\': 1, \'not\': 1}'+
+    '</code></pre></div>'+
+    '<a class="lab-cell-link" href="courses/python.html">Open the Python course</a>'+
+  '</div>';
 
 function decorateHero(){
   var hero=document.querySelector('#hub .av4-hero');
@@ -9,23 +29,7 @@ function decorateHero(){
   var art=hero.querySelector('.av4-hero-art');
   if(!art)return false;
   if(art.querySelector('.av4-code-visual'))return true;
-  art.setAttribute('aria-hidden','true');
-  art.innerHTML=''+
-    '<div class="av4-code-visual">'+
-      '<div class="av4-code-head">'+
-        '<span class="av4-code-dots"><i></i><i></i><i></i></span>'+
-        '<span class="av4-code-file">practice.py</span>'+
-        '<span class="av4-code-lang">PY</span>'+
-      '</div>'+
-      '<div class="av4-code-body">'+
-        '<span class="av4-code-line"><span class="av4-code-kw">def</span> <span class="av4-code-fn">solve</span>(<span class="av4-code-name">problem</span>):</span>'+
-        '<span class="av4-code-line av4-code-indent"><span class="av4-code-name">result</span> = <span class="av4-code-call">practice</span>(problem)</span>'+
-        '<span class="av4-code-line av4-code-indent"><span class="av4-code-kw">return</span> result</span>'+
-        '<span class="av4-code-line"><span class="av4-code-comment"># learn · test · build</span></span>'+
-      '</div>'+
-      '<span class="av4-code-cpp">PYTHON READY</span>'+
-      '<div class="av4-code-status"><span class="av4-code-ready"></span><b>Python ready</b><span>•</span><span>Runner cached</span><span class="av4-code-run">Run ↵</span></div>'+
-    '</div>';
+  art.innerHTML=EXERCISE;
   return true;
 }
 

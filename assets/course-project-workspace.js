@@ -52,7 +52,7 @@ function findProjectSection(){return Array.from(document.querySelectorAll('secti
 function render(){
  addStyle();
  var hero=document.querySelector('.hero'),meta=hero&&hero.querySelector('.meta');
- if(meta&&!meta.querySelector('.evergreen-location')){var b=document.createElement('button');b.type='button';b.className='evergreen-location';b.innerHTML='🌱 Evergreen Learning: Active — inside every lesson → Evergreen Mastery Lab';b.addEventListener('click',function(){var lab=document.querySelector('[data-evergreen-lab]');if(lab){var lesson=lab.closest('.lesson');if(lesson)lesson.open=true;lab.scrollIntoView({behavior:'smooth',block:'start'})}});meta.appendChild(b)}
+ if(meta&&!meta.querySelector('.evergreen-location')){var b=document.createElement('button');b.type='button';b.className='evergreen-location';b.innerHTML='Review lab in every lesson';b.addEventListener('click',function(){var lab=document.querySelector('[data-evergreen-lab]');if(lab){var lesson=lab.closest('.lesson');if(lesson)lesson.open=true;lab.scrollIntoView({behavior:'smooth',block:'start'})}});meta.appendChild(b)}
  var section=findProjectSection();if(!section||section.dataset.projectWorkspace==='1')return;section.dataset.projectWorkspace='1';section.classList.add('project-section');section.innerHTML='<h2>Projects</h2><p class="project-intro">Build, run/check, review the output, and publish your project without leaving the course.</p><div class="project-stack">'+(projects.length?projects.map(renderProject).join(''):'<p class="muted">No separate projects are listed.</p>')+'</div>';bind(section)
 }
 

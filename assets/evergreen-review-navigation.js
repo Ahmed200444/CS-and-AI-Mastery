@@ -45,7 +45,7 @@ function enhance(){
  var badge=ensureBadge();
  if(!badge)return false;
  var due=dueLessons();
- var text=due.length?('🌱 '+due.length+' lesson'+(due.length===1?'':'s')+' due for review → Open review'):'🌱 Evergreen active — no reviews due → Open Mastery Lab';
+ var text=due.length?(''+due.length+' lesson'+(due.length===1?'':'s')+' due. Open review'):'No reviews due. Open the Mastery Lab';
  var aria=due.length?(due.length+' lesson'+(due.length===1?' is':'s are')+' due for Evergreen review. Open the first due lesson.'):'Evergreen review is active. No lessons are due yet. Open the first Evergreen Mastery Lab.';
  if(badge.textContent!==text)badge.textContent=text;
  badge.setAttribute('aria-label',aria);

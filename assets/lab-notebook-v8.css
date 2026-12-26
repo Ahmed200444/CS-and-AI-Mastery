@@ -1,0 +1,188 @@
+/* Lab notebook v8: the final visual layer. Loads after recruiter-polish-v7.
+   Visual only: routes, ids, course content and stored progress are not changed.
+   One neutral grey ramp, one blue, IBM Plex (SIL OFL 1.1), line icons from lab-icons-v8.svg. */
+
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url("fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2")}
+
+/* ---------- Tokens ---------- */
+html[data-theme="light"],html[data-theme="light"] body,html:not([data-theme="dark"]) body[data-theme="light"]{
+  --st-bg:#f4f5f6;--st-surface:#ffffff;--st-surface-2:#eceef0;--st-text:#1b1e22;--st-muted:#565c65;--st-border:#dcdfe3;
+  --st-accent:#1f5fbf;--st-accent-soft:#e6eef9;--st-accent-text:#1a51a3;--st-on-accent:#ffffff;--st-good:#2d7048;
+}
+html[data-theme="dark"],html[data-theme="dark"] body,body[data-theme="dark"]{
+  --st-bg:#141618;--st-surface:#1b1d20;--st-surface-2:#25282c;--st-text:#e7e9eb;--st-muted:#a1a7af;--st-border:#2f3338;
+  --st-accent:#82b1f2;--st-accent-soft:#1f2c3d;--st-accent-text:#a3c6f7;--st-on-accent:#10151c;--st-good:#7cc79a;
+}
+html.csai-unified-design{
+  --lab-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --lab-mono:"IBM Plex Mono",ui-monospace,Consolas,Menlo,monospace;
+  scrollbar-color:var(--st-border) transparent;
+}
+html.csai-unified-design,html.csai-unified-design body,html.csai-unified-design body[data-theme]{
+  --v7-grad:linear-gradient(var(--st-accent),var(--st-accent));--v7-ring:var(--st-accent);--v7-glow:transparent}
+
+/* ---------- Type ---------- */
+html.csai-unified-design body,
+html.csai-unified-design body :is(h1,h2,h3,h4,button,input,select,summary),
+html.csai-unified-design body :is(.av4-side,.av4-topbar,.av4-home,.av4-mobile-nav,.wrap,.hub-wrap,.cx-wrap,.scr-wrap,#csai-dock,#csai-catalog-recovery){font-family:var(--lab-sans)!important}
+html.csai-unified-design body{font-synthesis:none}
+html.csai-unified-design body :is(h1,h2,h3,h4){font-weight:600!important;letter-spacing:normal}
+html.csai-unified-design body h1{letter-spacing:-.02em!important}
+html.csai-unified-design body :is(button,.av4-btn,.scr-btn,summary,.pill,.av4-pill,.scr-tag,.cx-pill){font-weight:500!important}
+html.csai-unified-design body :is(.kicker,.av4-kicker,.scr-kicker,.av4-side-label,.ai-path-kicker,.csai-course-continue-label,.csai-resume-kicker,.csai-cn-kicker){
+  text-transform:none!important;letter-spacing:normal!important;font-weight:500!important;color:var(--st-muted)!important;font-size:.8125rem!important}
+html.csai-unified-design ::selection{background:var(--st-accent-soft);color:var(--st-text)}
+html.csai-unified-design body :focus-visible{outline:2px solid var(--st-accent);outline-offset:2px}
+
+/* ---------- Icons ---------- */
+.lab-i{width:18px;height:18px;flex:none;display:inline-block;vertical-align:-.2em;color:inherit}
+/* Emoji in icon slots stay invisible until lab-notebook-v8.js swaps them for line icons. */
+html.csai-unified-design :is(.hero-icon,.scr-icon):not([data-lab-icon]){visibility:hidden}
+
+/* ---------- Sidebar and top bar ---------- */
+html.adaptive-v4-live .av4-side{padding:16px 12px;box-shadow:none!important}
+html.adaptive-v4-live .av4-brand{gap:12px;padding:8px 8px 16px;font-weight:600;font-size:.9375rem;line-height:1.25;letter-spacing:normal}
+html.adaptive-v4-live .av4-brand-mark{width:36px;height:36px;border-radius:8px;background:var(--st-accent)!important;background-image:none!important;color:var(--st-on-accent)!important}
+html.adaptive-v4-live .av4-nav{gap:2px;margin-top:12px}
+html.adaptive-v4-live .av4-nav button{display:flex;align-items:center;gap:12px;min-height:40px;padding:8px 12px;border-radius:8px;font-size:.875rem;color:var(--st-muted)!important;transition:background-color .15s,color .15s}
+html.adaptive-v4-live .av4-nav button:hover{transform:none!important;color:var(--st-text)!important}
+html.adaptive-v4-live .av4-nav button.on{color:var(--st-accent-text)!important}
+html.adaptive-v4-live .av4-nav button.on::before{display:none!important}
+html.adaptive-v4-live .av4-side-foot{left:12px;right:12px;bottom:12px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html.adaptive-v4-live .av4-side-card{padding:16px;border-radius:12px;background:var(--st-surface-2)!important;border:0!important;box-shadow:none!important}
+html.adaptive-v4-live .av4-side-num strong{font-weight:600}
+html.adaptive-v4-live .av4-side-bar{height:4px;background:var(--st-border)!important}
+html.adaptive-v4-live .av4-btn{min-height:40px;padding:8px 16px;border-radius:8px;font-size:.875rem;transition:background-color .15s,border-color .15s,color .15s}
+html.adaptive-v4-live .av4-btn:hover{transform:none!important;box-shadow:none!important}
+html.adaptive-v4-live .av4-btn.primary{background:var(--st-accent)!important;background-image:none!important;color:var(--st-on-accent)!important}
+html.adaptive-v4-live .av4-btn.primary:hover{background:var(--st-accent-text)!important}
+
+/* ---------- Hero: a sentence beside a real exercise, on the page itself ---------- */
+html.adaptive-v4-live .av4-hero{min-height:0!important;padding:16px 0 40px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+html.csai-unified-design .av4-hero .v7-hero-fx{display:none!important}
+html.adaptive-v4-live .av4-hero-row{grid-template-columns:minmax(0,1fr) minmax(0,520px)!important;gap:56px!important}
+html.adaptive-v4-live .av4-hero h1{font-size:clamp(2rem,3.2vw,3rem)!important;line-height:1.1!important;margin:0 0 16px!important;max-width:14em!important}
+html.adaptive-v4-live .av4-hero p{font-size:1.0625rem!important;line-height:1.6!important;max-width:34em!important;margin:0!important}
+html.adaptive-v4-live .av4-hero-art,html.adaptive-v4-live body[data-theme] .av4-hero-art{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;transform:none!important;background:var(--st-surface)!important;border:1px solid var(--st-border)!important;border-radius:12px!important;box-shadow:none!important;color:var(--st-text)!important}
+html.adaptive-v4-live .av4-code-visual.lab-cell{height:auto;color:var(--st-text)!important;font-family:var(--lab-sans);transform:none!important;transition:none!important}
+.lab-cell-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 20px 0;font-size:1rem}
+.lab-cell-head strong{font-weight:600}
+.lab-cell-head span{color:var(--st-muted);font-size:.8125rem}
+html.adaptive-v4-live .av4-hero .lab-cell-task{padding:4px 20px 16px;font-size:.9375rem!important;color:var(--st-muted)}
+.lab-cell-row{display:grid;grid-template-columns:52px minmax(0,1fr);border-top:1px solid var(--st-border)}
+.lab-cell-gutter{padding:14px 0 14px 20px;color:var(--st-accent-text);font:400 .8125rem/1.65 var(--lab-mono)}
+html.adaptive-v4-live .lab-cell pre{margin:0!important;padding:14px 20px 14px 8px!important;overflow-x:auto;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html.adaptive-v4-live .lab-cell :is(pre,code){font:400 .8125rem/1.65 var(--lab-mono)!important;color:var(--st-text)!important;background:transparent!important}
+html.adaptive-v4-live .lab-cell code b{font-weight:400;color:var(--st-accent-text)!important}
+.lab-cell code i{font-style:normal;color:var(--st-good)}
+.lab-cell-out{background:var(--st-surface-2)}
+.lab-cell-link{display:flex;align-items:center;min-height:48px;padding:0 20px;border-top:1px solid var(--st-border);color:var(--st-accent-text);font-size:.875rem;font-weight:500;text-underline-offset:3px}
+
+/* ---------- Totals: one quiet row ---------- */
+html.adaptive-v4-live .av4-stats{gap:0;margin:0 0 40px;border-block:1px solid var(--st-border)}
+html.adaptive-v4-live .av4-stat{padding:16px 24px 16px 0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important}
+html.adaptive-v4-live .av4-stat::after,html.adaptive-v4-live .v7-spot{display:none!important}
+html.adaptive-v4-live .av4-stat strong{font-size:1.5rem;font-weight:600;letter-spacing:normal}
+html.adaptive-v4-live .av4-stat span{font-weight:500;font-size:.875rem;margin-top:4px}
+html.adaptive-v4-live .av4-stat small{font-size:.8125rem}
+
+/* ---------- Sections and cards ---------- */
+html.adaptive-v4-live .av4-section-head{margin:40px 0 16px}
+html.adaptive-v4-live .av4-section-head h2{font-size:1.375rem;padding-bottom:0!important}
+html.adaptive-v4-live .av4-section-head h2::after{display:none!important}
+html.adaptive-v4-live .av4-section-head p{font-size:.9375rem}
+html.adaptive-v4-live :is(.av4-path-card,.av4-mini-course){border-radius:12px;padding:20px;box-shadow:none!important;transition:border-color .15s}
+html.adaptive-v4-live .av4-path-card{min-height:0}
+html.adaptive-v4-live :is(.av4-path-card .emoji,.av4-mini-course .icon){width:auto;height:24px;display:block;margin:0 0 12px;background:transparent!important;color:var(--st-muted);transform:none!important}
+html.adaptive-v4-live :is(.av4-path-card .emoji,.av4-mini-course .icon) .lab-i{width:22px;height:22px}
+html.adaptive-v4-live .av4-path-card h3{margin:0 0 8px;font-size:1.125rem}
+html.adaptive-v4-live .av4-mini-course h3{font-size:1rem}
+html.adaptive-v4-live :is(.av4-path-card,.av4-mini-course) p{font-size:.875rem;line-height:1.55}
+html.adaptive-v4-live .av4-path-card .av4-btn{align-self:flex-start}
+html.adaptive-v4-live .av4-pills{gap:0 12px}
+html.adaptive-v4-live .av4-pill{padding:0;border:0!important;background:transparent!important;font-size:.8125rem;font-variant-numeric:tabular-nums}
+
+/* ---------- Course list ---------- */
+html[data-theme] #csai-catalog-recovery :is(.scr-hero,.scr-card,.scr-empty){border-radius:12px;box-shadow:none!important}
+html[data-theme] #csai-catalog-recovery .scr-hero{padding:8px 0 0;background:transparent!important;border:0!important}
+html[data-theme] #csai-catalog-recovery .scr-kicker{display:none}
+html[data-theme] #csai-catalog-recovery .scr-icon{color:var(--st-muted);line-height:1}
+html[data-theme] #csai-catalog-recovery .scr-icon .lab-i{width:22px;height:22px}
+html[data-theme] #csai-catalog-recovery .scr-num{background:transparent!important;color:var(--st-muted)!important;font-weight:400;font-variant-numeric:tabular-nums}
+html[data-theme] #csai-catalog-recovery .scr-tags{gap:4px 12px}
+html[data-theme] #csai-catalog-recovery .scr-tag{padding:0;background:transparent!important;color:var(--st-muted)!important;font-size:.8125rem}
+html[data-theme] #csai-catalog-recovery .scr-count{font-weight:500}
+html[data-theme] #csai-catalog-recovery .scr-btn{min-height:40px;border-radius:8px}
+
+/* ---------- Course pages ---------- */
+html.csai-unified-design body.av4-course-page main.wrap{animation:none!important}
+html.csai-unified-design body.av4-course-page .hero > .kicker{display:none}
+html.csai-unified-design body.av4-course-page .hero{border-radius:12px!important}
+html.csai-unified-design body.av4-course-page main.wrap .hero h1{font-size:clamp(1.75rem,3vw,2.5rem)!important;margin-top:0}
+html.csai-unified-design body.av4-course-page main.wrap .hero .hero-icon,
+html.csai-unified-design body.av4-course-page main.wrap .hero:hover .hero-icon{transform:none!important;color:var(--st-muted);margin-right:.35em}
+html.csai-unified-design body.av4-course-page .hero-icon .lab-i{width:.8em;height:.8em;vertical-align:-.06em}
+html.csai-unified-design body.av4-course-page main.wrap .hero .pill:hover{transform:none}
+html.csai-unified-design body.av4-course-page .csai-cn a.active::before{display:none}
+html.csai-unified-design body.av4-course-page .csai-cn .n{font-weight:500!important}
+html[data-theme] .csai-learning-question{border-left:0!important;border-radius:8px!important}
+
+/* ---------- Bottom tools ---------- */
+html.csai-unified-design #csai-dock :is(button,a){border-radius:8px!important;min-height:40px}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width:1180px) and (min-width:901px){html.adaptive-v4-live .av4-hero-row{grid-template-columns:minmax(0,1fr) minmax(0,420px)!important;gap:32px!important}}
+@media (max-width:900px){
+  html.adaptive-v4-live .av4-hero{padding:16px 0 32px!important}
+  html.adaptive-v4-live .av4-hero-row{align-items:stretch!important;gap:24px!important}
+}
+@media (max-width:600px){
+  html.adaptive-v4-live .av4-stats{grid-template-columns:1fr 1fr}
+  html.adaptive-v4-live .lab-cell :is(pre,code){font-size:.75rem!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html.csai-unified-design body :is(.av4-btn,.av4-nav button,.av4-path-card,.av4-mini-course){transition:none!important}
+}
+
+/* ---------- Older home sections, path pages and catalog fallback ---------- */
+html.csai-unified-design body :is(.hub-career-eyebrow,.ul-path-kicker,.cx-card-tag,.cx-flag,.cx-section-h,.ai-path-priority,.hub-career-badge,.lv-kicker,.csai-study-number,.csai-quick-kicker,.csai-editable-badge){
+  text-transform:none!important;letter-spacing:normal!important;font-weight:500!important}
+html.csai-unified-design body :is(.hub-career-eyebrow,.ul-path-kicker,.lv-kicker,.csai-quick-kicker){color:var(--st-muted)!important;font-size:.8125rem!important}
+html.csai-unified-design body :is(.csai-editable-badge,.evergreen-course-status,.lesson-run-btn){font-family:var(--lab-sans)!important;font-weight:500!important}
+html.adaptive-v4-live #hub :is(.hub-career-section,.hub-card){box-shadow:none!important;border-radius:12px!important}
+html.adaptive-v4-live #hub .hub-career-card{background:transparent!important;border-radius:8px!important;transform:none!important}
+html.adaptive-v4-live #hub .hub-career-card:hover{background:var(--st-surface-2)!important}
+html.adaptive-v4-live #hub :is(.hub-career-icon,.hub-card-icon){width:auto!important;height:auto!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--st-muted)!important}
+html.adaptive-v4-live #hub .hub-card-icon{justify-content:flex-start;margin-bottom:12px}
+html.adaptive-v4-live #hub .hub-card-icon .lab-i{width:22px;height:22px}
+html.adaptive-v4-live #hub .hub-career-arrow{display:none}
+html.adaptive-v4-live #hub .hub-career-badge{background:transparent!important;border:0!important;padding:0!important;color:var(--st-muted)!important}
+html.adaptive-v4-live #hub .hub-cta{align-self:flex-start;width:auto!important;padding:10px 16px!important;border-radius:8px!important;font-size:.875rem!important;transform:none!important}
+html.adaptive-v4-live .av4-mini-all{align-items:flex-start!important;justify-content:flex-start!important;text-align:left}
+html.adaptive-v4-live .av4-mini-all p{font-weight:400}
+html.adaptive-v4-live .av4-path-card .emoji{margin-top:0}
+html.adaptive-v4-live body .pmw-hub-link{border-radius:12px!important;margin-top:16px}
+html[data-theme] body.av4-shell :is(#aiPathTrack,#cePathTrack,#fsPathTrack,#coursesTrack,#companyPathsTrack){background:var(--st-bg)!important;background-image:none!important}
+html[data-theme] #coursesTrack :is(.av4-catalog-title,.cx-card),html[data-theme] body[data-theme] #coursesTrack :is(.av4-catalog-title,.cx-card){background:var(--st-surface)!important;background-image:none!important;box-shadow:none!important;border-color:var(--st-border)!important;border-radius:12px!important}
+html[data-theme] #coursesTrack .cx-card::before{display:none!important}
+html[data-theme] .cx-card-icon{background:transparent!important;color:var(--st-muted)!important;border:0!important;box-shadow:none!important;width:24px!important}
+html[data-theme] .cx-hero [data-lab-icon] .lab-i{width:28px;height:28px;color:var(--st-muted)}
+html[data-theme] :is(.ai-path-phase,.ai-path-course-card,.cx-hero){box-shadow:none!important}
+/* The Home button and workshop button follow the one accent, with readable text in both themes. */
+html[data-theme] body.av4-course-page .top a:last-child,html[data-theme] body.av4-course-page .top a.home{color:var(--st-on-accent)!important;-webkit-text-fill-color:var(--st-on-accent)!important}
+html.csai-unified-design body .evergreen-course-status{border-radius:8px!important}
+html[data-theme="dark"] .ok{color:var(--st-good)!important}
+html[data-theme] .pmw-link{border:1px solid var(--st-border)!important}
+html[data-theme] body .pmw-link a.pmw-link-main{background:var(--st-accent)!important;color:var(--st-on-accent)!important;font-weight:500}
+html[data-theme] body a.pmw-hub-link{background:var(--st-surface)!important;border-color:var(--st-border)!important;color:var(--st-text)!important}
+
+/* Dark mode: older navy surfaces join the neutral ramp. */
+html[data-theme].csai-unified-design{background:var(--st-bg)!important}
+html[data-theme] body.av4-shell nav.av4-mobile-nav{background:var(--st-surface)!important}
+html[data-theme] body #g-theme-toggle[id],html[data-theme] body[data-theme] .csai-filter-button{background:var(--st-surface)!important;color:var(--st-text)!important;border-color:var(--st-border)!important}
+html[data-theme] body #csai-catalog-recovery .scr-grid{background:transparent!important}
+html[data-theme="dark"] body :is(.ai-path-summary,.ai-path-milestone-btn,.web-track-toggle,.fsp-overall,.fsp-milestone,.fsp-stage-badge){background:var(--st-surface)!important;border-color:var(--st-border)!important}
+html[data-theme="dark"] body.av4-shell main.main{background:var(--st-bg)!important}

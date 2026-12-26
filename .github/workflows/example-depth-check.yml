@@ -164,6 +164,7 @@ jobs:
           node scripts/inject-learning-practice.cjs &&
           node scripts/inject-course-projects.cjs &&
           node --check assets/recruiter-polish-v7.js &&
-          node scripts/inject-recruiter-polish-v7.cjs
+          node scripts/inject-recruiter-polish-v7.cjs &&
+          node scripts/inject-lab-notebook-v8.cjs
       - name: Production build final repository contracts
         run: npm test
