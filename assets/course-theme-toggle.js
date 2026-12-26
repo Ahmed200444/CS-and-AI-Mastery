@@ -42,7 +42,7 @@ function applyTheme(theme){
   updateButton(document.getElementById(FLOAT_ID));
 }
 
-function labelFor(theme){ return theme==='dark'?'☀️ Light':'🌙 Dark'; }
+function labelFor(theme){ return theme==='dark'?'Light mode':'Dark mode'; }
 function ariaFor(theme){ return theme==='dark'?'Switch to light mode':'Switch to dark mode'; }
 
 function updateButton(button){

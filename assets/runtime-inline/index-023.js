@@ -59,7 +59,7 @@
           + '<p style="margin:0 0 8px;color:var(--sub);font-size:.9rem">'+esc(c.description||c.blurb||'')+'</p>'
           + '<p style="margin:0 0 8px;font-size:.85rem">'+esc(stage.why)+'</p>'
           + '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--sub)">'
-            + '<span>&#9202; '+esc(String(c.estimatedHours||'?'))+'h estimated</span>'
+            + '<span>'+esc(String(c.estimatedHours||'?'))+'h estimated</span>'
             + '<span>'+esc(pctLabel)+'</span>'
           + '</div>'
           + '<div class="cx-bar" style="margin-top:8px"><span style="width:'+k.pct+'%"></span></div>'

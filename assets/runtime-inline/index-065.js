@@ -16,7 +16,7 @@ window.toggleGlobalTheme = function(){
   if(pyApp) pyApp.setAttribute('data-theme', next);
   try{ localStorage.setItem('g_theme', next); }catch(e){}
   var btn = document.getElementById('g-theme-toggle');
-  if(btn) btn.innerHTML = next === 'light' ? '\u2600\ufe0f Light' : '\ud83c\udf19 Dark';
+  if(btn) btn.innerHTML = next === 'light' ? 'Light mode' : 'Dark mode';
   var icon = document.getElementById('themeicon'), txt = document.getElementById('themetxt');
   if(icon) icon.textContent = next === 'light' ? '\ud83c\udf19' : '\u2600\ufe0f';
   if(txt) txt.textContent = next === 'light' ? 'Dark mode' : 'Light mode';
@@ -42,7 +42,7 @@ function toggleTheme(){ window.toggleGlobalTheme(); }
   // The label names the mode a click switches to, based on the theme the site is actually showing.
   var shown = 'light';
   try{ shown = localStorage.getItem('cs-ai-mastery-theme') || localStorage.getItem('theme') || 'light'; }catch(e){}
-  btn.innerHTML = shown === 'dark' ? '\u2600\ufe0f Light' : '\ud83c\udf19 Dark';
+  btn.innerHTML = shown === 'dark' ? 'Light mode' : 'Dark mode';
   document.addEventListener('DOMContentLoaded', function(){ document.body.appendChild(btn); });
   if(document.readyState === 'complete' || document.readyState === 'interactive'){ document.body.appendChild(btn); }
   // Apply the SAME resolved starting theme to .py-app once it exists (it's
